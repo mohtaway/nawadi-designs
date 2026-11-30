@@ -1281,6 +1281,279 @@ header.top p{max-width:86ch}
   .fp-act .btn{flex:1 1 auto;width:auto}
   .fp-inv-bar .btn{flex:1 1 auto}
 }
+/* ===== v23: club feedback updates ===== */
+.kid-card{font-size:.82rem;font-weight:500;color:var(--p-muted)}
+.pill.exc{background:#f1e9f9;color:#6a2c91;border-radius:8px;line-height:1.35;padding:3px 9px}
+.rf-exc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rf-wks .act .btn-exc{height:auto;min-height:38px;padding:7px 10px;white-space:normal;line-height:1.35;text-align:center}
+.rc-extra{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;padding-top:8px;margin-top:4px;border-top:1px dashed var(--p-line)}
+.rc-extra:empty{display:none}
+.rc-na-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rc-na-bar .state.no{width:auto;justify-content:flex-start;text-align:start;padding:7px 12px;font-size:.82rem}
+.rc-exc-box{background:#faf8fc;border:1px solid #d9c3e2;border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:start}
+.rc-exc-box .rc-exc-h{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rc-row .rc-exc-box .inp{max-width:none;height:44px}
+.rc-row .rc-exc-box textarea.inp{height:76px}
+.rl-st{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+@container (max-width:600px){
+  .rf-wks .act .btn-exc{min-height:44px}
+  .rc-row>.rc-extra{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:10px 0 12px;margin-top:0;border-bottom:0;border-top:1px dashed var(--p-line)}
+  .rc-row>.rc-extra:empty{display:none}
+  .rc-na-bar{flex-direction:column;align-items:stretch}
+  .rc-na-bar .state.no{width:100%}
+  .rc-na-bar .btn{width:100%}
+  .rc-exc-box{grid-template-columns:1fr;padding:12px}
+  .rl-st{align-items:flex-end}
+}
+/* ===== v24: partial refund corrections ===== */
+.rc-exc-note{font-size:.8rem;color:var(--p-muted);font-weight:500}
+.rc-pick.is-dis{cursor:default;opacity:.6}
+.pf-exc-save-note{flex:1 1 100%;margin:4px 0 0;font-size:.8rem;color:var(--p-muted)}
+/* v25: child card headings and payment refund presentation. */
+.kid-h{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name end" "meta end";align-items:start;gap:7px 16px}
+.kid-name{grid-area:name;display:flex;align-items:center;gap:8px;min-width:0}
+.kid-name h3{min-width:0;overflow-wrap:anywhere}
+.kid-name .pill{flex:none}
+.kid-meta{grid-area:meta;display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;margin:0}
+.kid-meta>span+span::before{content:none}
+.kid-card{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+.kid-card bdi{font-weight:600;font-variant-numeric:tabular-nums;color:var(--p-ink)}
+.kid-end{grid-area:end;display:grid;gap:3px;text-align:end;margin:0;white-space:nowrap}
+.kid-end .left{font-weight:500;color:var(--p-muted)}
+.rc-row.pf-row{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.55fr) minmax(0,.72fr) minmax(0,.84fr);gap:8px}
+.rc-row.pf-row.has-share{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.55fr) minmax(0,.72fr) minmax(0,.84fr) minmax(0,.85fr)}
+.pf-row .rc-extra{gap:10px}
+.pf-row .rc-na-bar{justify-content:flex-start;gap:8px 12px}
+.pf-row .rc-na-bar .state.no{width:auto}
+.pf-row .rc-na-bar .btn{height:auto;min-height:38px;white-space:normal;padding-block:6px}
+.pf-row .rc-exc-h{display:grid;justify-items:start;gap:4px}
+.pf-row .rc-exc-cap{white-space:nowrap}
+.pf-summary{margin:14px 20px 18px}
+.pf-summary .rc-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0;overflow:hidden;border:1px solid var(--p-line);border-radius:12px}
+.pf-summary .rc-sum.is-exc{grid-template-columns:minmax(0,1fr)}
+.pf-summary .rc-sum .tile{padding:10px 14px;min-width:0;border:0;border-radius:0;background:#fff}
+.pf-summary .rc-sum .tile.main{background:var(--p-grey-bg);color:var(--p-ink)}
+.pf-summary .tile+.tile{border-inline-start:1px solid var(--p-line)}
+.pf-summary .tile.main dd{font-size:1.06rem;font-weight:700}
+.pf-amount{white-space:nowrap}
+.pf-request-inline:empty{display:none}
+@container (max-width:600px){
+  .kid-h{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "meta" "end";gap:7px}
+  .kid-meta{gap:4px 12px}
+  .kid-end{text-align:start;justify-items:start}
+  .pf-row .rc-na-bar{align-items:stretch}
+  .pf-row .rc-na-bar .btn,.pf-row .rc-na-bar .state.no{width:100%;min-height:44px}
+  .pf-row .rc-exc-box{padding:10px 0;border:0;background:transparent}
+  .pf-row .rc-exc-box .inp,.pf-row input.inp{min-height:44px}
+  .pf-summary{margin:12px 14px 14px}
+  .pf-summary .rc-sum .tile{padding:9px 10px;flex-direction:column;align-items:flex-start}
+}
+.inp[aria-invalid="true"]~.pf-bound{display:none}
+@container (max-width:600px){
+  .rc-row.pf-row:not(.rc-th){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+  .pf-row:not(.rc-th)>span,.pf-row:not(.rc-th)>label:not(.rc-pick){flex-direction:column;align-items:flex-start;gap:3px;justify-content:center;min-width:0}
+  .pf-row .rc-pick,.pf-row>.rc-extra{grid-column:1/-1}
+  .pf-row .rc-pick{justify-content:flex-start}
+  .pf-row .rc-pick i{display:none}
+}
+
+/* ---------- v26: audit fixes ---------- */
+/* a final "no refund" (three attended days or more) is dark pink; grey stays for what is only unavailable for now */
+.state.no.fin,.rf-na-box.fin{background:#f6e8eb;color:#8a2946}
+/* amount-refund page: the exception block is one box: its tag and its cancel button in one line, then the two fields */
+.pf-row .rc-exc-box{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:12px 14px;padding:14px 16px}
+.pf-row .rc-exc-box .rc-exc-h{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-start;gap:6px 10px;flex-wrap:wrap}
+.pf-row .rc-exc-h .btn{margin-inline-start:auto}
+.pf-summary:empty{display:none}
+.pf-bound.is-over{color:var(--p-red);font-weight:600}
+.rl-m{font-weight:500}
+@container (min-width:601px) and (max-width:991px){
+  .paycard:not(.rf-paycard) .pay-b .kv:not(.total){border-bottom:0;padding:6px 0}
+  .paycard:not(.rf-paycard) .pay-b .kv.total{margin-top:10px}
+}
+@container (max-width:600px){
+  /* one dashed line under the name, none between the cells, so the lines never double or stop half way */
+  .rc-row.pf-row:not(.rc-th){gap:0 12px;padding-block:4px 12px}
+  .pf-row:not(.rc-th)>span,.pf-row:not(.rc-th)>label:not(.rc-pick){border-bottom:0;min-height:0;padding:8px 0 0}
+  .pf-row:not(.rc-th)>.pf-share{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px dashed var(--p-line)}
+  .pf-row>.rc-extra{margin-top:12px;padding:12px 0 0}
+  .pf-row .rc-exc-box{grid-template-columns:minmax(0,1fr);padding:0;gap:12px}
+  .pf-row .rc-exc-h .btn{width:auto;min-height:40px}
+  .pf-row .rc-exc-note{flex:1 1 100%;order:3}
+  /* the card number takes the first line; branch, group and subscription share the next */
+  .kid-meta .kid-card{flex:1 1 100%}
+}
+
+/* ---------- v27: week card = header over one strip of four equal cells (as in the built page) ---------- */
+.wk,.wk.done,.wk.na,.wk.pend,.rf-wks .wk,.rf-wks .wk.open{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px;background:#fff}
+.wk.open,.rf-wks .wk.open{border-color:var(--p-purple);box-shadow:0 0 0 1px var(--p-purple)}
+.wk.pend{border-color:#efd09a}
+.wk-h{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;min-height:44px}
+.wk-title{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wk-tl{display:flex;align-items:center;gap:10px}
+.wk-tl h3{margin:0;font-size:1.02rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk-tl .pill{min-width:5.6rem;justify-content:center;text-align:center}
+.wk-note{font-size:.8rem;color:var(--p-muted)}
+.wk-acts{display:flex;gap:8px;flex:none}
+.wk-acts .btn{height:40px;min-width:176px;padding:0 14px;font-size:.86rem}
+.wk-acts .btn-g{min-width:120px}
+.wk-picked{height:40px;min-width:176px;display:inline-flex;align-items:center;justify-content:center;color:var(--p-purple);font-weight:700;font-size:.86rem}
+.wk-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border:1px solid var(--p-line);border-radius:10px;overflow:hidden;background:#fafbfd}
+.wk-strip>div{padding:10px 14px;min-width:0;border-inline-start:1px solid var(--p-line);display:flex;flex-direction:column;justify-content:center;gap:2px}
+.wk-strip>div:first-child{border-inline-start:0}
+.wk-strip dt{font-size:.76rem;color:var(--p-muted)}
+.wk-strip dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk-strip>.wk-res{border-inline-start-color:transparent}
+.wk-res dt{color:inherit}
+.wk-res dd{font-size:1.08rem;font-weight:700}
+.wk-res dd small{display:block;font-size:.74rem;font-weight:500}
+.wk-res .cur,.wk-res .amt{color:inherit}
+.wk-res.t-green{background:var(--p-green-bg);color:var(--p-green)}
+.wk-res.t-blue{background:var(--p-blue-bg);color:var(--p-blue)}
+.wk-res.t-pink{background:#f6e8eb;color:#8a2946}
+.wk-res.t-amber{background:var(--p-amber-bg);color:var(--p-amber)}
+.wk-res.t-grey{background:var(--p-grey-bg);color:#4a5568}
+.wk .panel{margin:0}
+@container (max-width: 991px){
+  .wk-acts .btn,.wk-picked{min-width:150px}
+}
+@container (max-width: 600px){
+  .wk{padding:12px}
+  .wk-h{flex-direction:column;align-items:stretch;gap:10px}
+  .wk-tl{justify-content:space-between}
+  .wk-acts{flex-direction:column}
+  .wk-acts .btn,.wk-picked{width:100%;min-width:0;height:44px}
+  .wk-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wk-strip>div{padding:8px 10px}
+  .wk-strip dd{font-size:.86rem}
+  .wk-strip>.wk-res{grid-column:1/-1;border-inline-start:0;border-top:1px solid var(--p-line);flex-direction:row;align-items:center;justify-content:space-between}
+  .wk-res dd{font-size:1.05rem;text-align:end}
+}
+
+/* ---------- v28: guardians list on phone: option أ, the whole row opens the file ---------- */
+.g-np,.g-chev{display:none}
+@container (max-width:600px){
+  .pay-list .gl-row:not(.gl-th){position:relative;grid-template-columns:minmax(0,1fr) 18px;grid-template-areas:"n a" "m a" "k a" "s a";gap:2px 10px;padding:13px 16px;align-items:center}
+  .pay-list .gl-row:not(.gl-th):active{background:#f7f3f8}
+  .pay-list .gl-row .g-n{grid-area:n}
+  .pay-list .gl-row .g-n b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.96rem}
+  .pay-list .gl-row .g-n small{display:none}
+  .pay-list .gl-row .g-np{display:inline-flex}
+  .pay-list .gl-row .g-m{grid-area:m;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;text-align:start;justify-items:start;font-size:.8rem;color:var(--p-muted)}
+  .pay-list .gl-row .g-m b{font-weight:400;color:var(--p-muted)}
+  .pay-list .gl-row .g-m small{font-size:.8rem}
+  .pay-list .gl-row .g-m small::before{content:'·';margin-inline-end:6px}
+  .pay-list .gl-row .g-k{grid-area:k;font-size:.82rem}
+  .pay-list .gl-row .g-s{grid-area:s;display:block;font-size:.8rem}
+  .pay-list .gl-row .g-s .pill{display:none}
+  .pay-list .gl-row .g-s small{font-size:.8rem}
+  .pay-list .gl-row .g-s small::before{content:'الموظف: '}
+  .pay-list .gl-row .g-s.z,.pay-list .gl-row .g-s:not(:has(small)){display:none}
+  .pay-list .gl-row .g-act{grid-area:a;position:static;margin:0;justify-content:center}
+  .pay-list .gl-row .g-act .btn{position:static;width:18px;min-width:0;height:18px;padding:0;border:0;background:none;box-shadow:none;color:#a0a7b8}
+  .pay-list .gl-row .g-act .btn>svg:not(.g-chev),.pay-list .gl-row .g-open-t{display:none}
+  .pay-list .gl-row .g-chev{display:block;width:18px;height:18px}
+}
+
+/* ---------- v28: kid card on phone: meta in two short lines, actions in one row ---------- */
+@container (max-width:600px){
+  .kid-meta{gap:2px 0}
+  .kid-meta>span:not(.kid-card)+span::before{content:"·";margin-inline:6px;color:var(--p-muted)}
+  .kid-end{display:flex;flex-wrap:wrap;gap:0;text-align:start;font-size:.84rem}
+  .kid-end .left::before{content:"·";margin-inline:6px;font-weight:400}
+  .kid-end .left{font-weight:600;color:var(--p-ink)}
+  .kact{display:flex;flex-wrap:wrap;gap:8px}
+  .kact>.btn{flex:1 1 0;min-width:0;height:40px}
+  .kact>.btn.wide{flex:1 1 100%}
+  .kmenu-w{flex:none;grid-column:auto}
+  .kmenu-w .more{width:44px;height:40px;padding:0;justify-content:center}
+  .kmenu-w .more .more-t,.kmenu-w .more svg{display:none}
+  .kmenu-w .more::before{content:"⋯";font-size:1.3rem;line-height:1;font-weight:700}
+  .kmenu{inset-inline:auto 0;min-width:210px}
+}
+
+/* ---------- v28: week picker on phone: two columns so the list is half as long ---------- */
+@container (max-width:600px){
+  .wgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .wopt{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;column-gap:6px;row-gap:0;min-height:42px;padding:6px 8px;font-size:.8rem}
+  .wopt span{white-space:normal;line-height:1.3}
+  .wopt small{grid-column:2;margin:0;font-size:.7rem;line-height:1.2}
+}
+
+/* ---------- v28: invoice summary: guardian on one line, one short line per child ---------- */
+.sum-to{justify-content:flex-start;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--p-line);margin-bottom:2px}
+.sum-to span{font-size:.84rem}
+.sum-l{align-items:baseline}
+.sum-l .c-a{font-weight:600;font-variant-numeric:tabular-nums}
+.tot .grand dd{white-space:nowrap}
+@container (max-width:600px){ .pay-list .gl-row:not(.gl-th){cursor:pointer} .sum-b{padding:12px 14px 14px} }
+
+/* ---------- v28: invoice lines: one text size, dates side by side, prices side by side ---------- */
+.pk .inp.locked{font-weight:600}
+.pk .inp.locked .lk{font-size:.74rem}
+.pk .fld>span{font-size:.8rem}
+@container (max-width:600px){
+  .pk-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pk .inp{height:44px;font-size:.88rem;padding:0 10px}
+  .pk .inp.locked{gap:6px}
+  .pk .inp.locked .lockv{font-size:.88rem;overflow:hidden;text-overflow:ellipsis}
+  .pk .inp.locked .lk{font-size:0;gap:0}
+  .seg3 label{min-height:44px;font-size:.86rem}
+  .pk-h b{font-size:.95rem}
+  .pk input[type=date]{padding:0 8px;font-size:.86rem}
+}
+
+/* ---------- v28: payment page, subscription box: one line per child, no gap around the code link ---------- */
+.pub-c{gap:10px}
+.pub-c .sum-l{padding:8px 0 12px}
+.pub-c .addcode{min-height:36px;font-size:.86rem}
+.pub-c .tot{padding-top:0}
+/* v29: partial refund card on phone: one line per detail, label on the right and value on the left */
+@container (max-width:600px){
+  .rc-row.pf-row:not(.rc-th){display:flex;flex-direction:column;align-items:stretch;gap:0;padding:4px 16px 14px}
+  .rc-row.pf-row:not(.rc-th)>.rc-pick{min-height:44px;padding:6px 0;border-bottom:1px solid var(--p-line);justify-content:flex-start}
+  .rc-row.pf-row:not(.rc-th)>span,.rc-row.pf-row:not(.rc-th)>label:not(.rc-pick){display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:44px;margin:0;padding:6px 0;border:0;border-bottom:1px dashed var(--p-line);font-size:.88rem;text-align:end}
+  .rc-row.pf-row:not(.rc-th)>span>i,.rc-row.pf-row:not(.rc-th)>label>i{display:inline;font-size:.84rem;color:var(--p-muted);text-align:start}
+  .rc-row.pf-row:not(.rc-th)>label:not(.rc-pick) .inp{width:88px;max-width:88px;height:40px;min-height:40px;padding:0 8px;text-align:center;font-size:.95rem}
+  .rc-row.pf-row:not(.rc-th)>label .ferr-in{flex:1 1 100%}
+  .rc-row.pf-row:not(.rc-th)>.rc-pick>i{display:none}
+  .rc-row.pf-row:not(.rc-th)>.pf-share{margin:0;padding:6px 0;border-top:0}
+  .rc-row.pf-row:not(.rc-th)>.pf-share .c-a{font-weight:700}
+  .rc-row.pf-row:not(.rc-th)>.rc-extra{margin-top:12px;padding:0;border-top:0}
+  .rc-row.pf-row:not(.rc-th)>.rc-extra:empty{display:none}
+  .rc-row.pf-row:not(.rc-th)>*:nth-last-child(1 of :not(.rc-extra:empty)){border-bottom:0}
+  .pf-row .rc-na-bar{gap:8px}
+  .pf-row .rc-na-bar .state.no{justify-content:center;text-align:center;min-height:44px}
+}
+/* v29: all payments list on phone: number and status on one line, guardian and amount side by side, one action */
+@container (max-width:600px){
+  .pm-row:not(.pm-th){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id st" "who net" "who m" "act act";gap:4px 14px;align-items:start;padding:14px 16px}
+  .pm-row:not(.pm-th)>*{order:0;min-width:0}
+  .pm-row>.pm-id{grid-area:id;display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+  .pm-row>.pm-id small{color:var(--p-muted);font-size:.78rem}
+  .pm-row>.pm-st{grid-area:st;justify-self:end;text-align:end}
+  .pm-row>.pm-st .pm-req{text-align:end}
+  .pm-row>.pm-who{grid-area:who;margin-top:4px;display:flex;flex-direction:column;gap:1px}
+  .pm-row>.pm-who small{color:var(--p-muted);font-size:.78rem;line-height:1.5}
+  .pm-row>.pm-who .pm-g,.pm-row>.pm-who>b{min-height:0;font-size:.95rem}
+  .pm-row>.pm-net{grid-area:net;margin-top:4px;display:block;text-align:end;justify-self:end}
+  .pm-row>.pm-net i{display:none}
+  .pm-row>.pm-net b{font-size:1rem}
+  .pm-row>.pm-net .pm-det{display:block;white-space:normal;max-width:150px;margin-top:2px}
+  .pm-row>.pm-m{grid-area:m;display:block;justify-self:end;text-align:end;color:var(--p-muted);font-size:.78rem}
+  .pm-row>.pm-m i{display:none}
+  .pm-row>.pm-base,.pm-row>.pm-disc,.pm-row>.pm-tax,.pm-row>.pm-type{display:none!important}
+  .pm-row>.pm-act{grid-area:act;margin-top:10px}
+  .pm-row>.pm-act .btn{width:100%;min-height:40px}
+}
+/* v29: empty date fields show an Arabic hint in place of the browser's own (Safari reverses its letters) */
+.dwrap{position:relative;display:block;min-width:0;width:100%}
+.fld>span.dwrap{font-size:inherit;color:inherit;font-weight:inherit;white-space:normal}
+.dwrap>.inp{width:100%}
+.dph{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);color:var(--p-muted);font-size:.9rem;line-height:1;white-space:nowrap;pointer-events:none}
+.dwrap>input[data-empty]:not(:focus)::-webkit-datetime-edit{opacity:0}
+.is-cr .dph{inset-inline-start:38px}
+.dwrap>input:focus+.dph,.dwrap>input:not([data-empty])+.dph{display:none}
 </style>
 
 <div class="wrap">
@@ -1318,24 +1591,25 @@ header.top p{max-width:86ch}
 
   <section class="notes">
 
-
     <div>
       <h3>ما في هذا النموذج</h3>
       <ul>
         <li>صفحة المدفوعات ومنها «استرداد» في صف الدفعة.</li>
-        <li>صفحة استرداد الأسبوع: الأسابيع وقيمة كل أسبوع وأيام الحضور وصافي الاسترداد.</li>
+        <li>صفحة استرداد الأسبوع: الأسابيع (من الأحد إلى الأربعاء) وقيمة كل أسبوع وأيام الحضور وصافي الاسترداد.</li>
         <li>مطابقة الاسترداد حين تتأخر نتيجة بوابة الدفع أو تابي.</li>
-        <li>استرداد مبلغ الدفعة بحساب أيام الحضور وهو موجود اليوم.</li>
+        <li>استرداد مبلغ الدفعة (الاسترداد الجزئي للاشتراك الشهري والأسبوعي) بالقاعدة المعتمدة.</li>
       </ul>
     </div>
     <div>
       <h3>قاعدة الحساب</h3>
       <ul>
+        <li>الأسبوع أربعة أيام من الأحد إلى الأربعاء وأعلى قيمة لأيام الحضور في الأسبوع 4.</li>
         <li>قيمة الأسبوع = صافي المدفوع عن الابن ÷ عدد أسابيعه. الهللات الباقية من القسمة تُضاف إلى الأسبوع الأخير.</li>
-        <li>لم يحضر الابن أو الأسبوع لم يبدأ: تُسترد قيمة الأسبوع كاملة.</li>
-        <li>حضر يوماً واحداً: يُخصم 150 ر.س. حضر يومين: يُخصم 300 ر.س.</li>
-        <li>حضر ثلاثة أيام فأكثر: لا استرداد لهذا الأسبوع.</li>
-        <li>يمكن استرداد مبلغ أقل من المحسوب مع كتابة السبب ولا يمكن استرداد أكثر منه.</li>
+        <li>سعر اليوم ثابت 150.00 ر.س لكل ابن في استرداد الأسبوع وفي الاسترداد الجزئي للاشتراك الشهري والأسبوعي.</li>
+        <li>لم يحضر الابن أو الأسبوع لم يبدأ: تُسترد كامل القيمة. حضر يوماً واحداً: يُخصم 150 ر.س. حضر يومين: يُخصم 300 ر.س.</li>
+        <li>حضر ثلاثة أيام فأكثر: غير قابل للاسترداد ويبقى خيار «استرداد استثنائي» بكتابة المبلغ وسبب الاسترداد.</li>
+        <li>سبب الاسترداد مطلوب في كل عملية استرداد ويظهر في سجل الإدارة فقط ولا يظهر لولي الأمر.</li>
+        <li>في استرداد الأسبوع يمكن استرداد مبلغ أقل من المحسوب ولا يمكن استرداد أكثر منه إلا باسترداد استثنائي عند الحضور ثلاثة أيام فأكثر.</li>
       </ul>
     </div>
     <div>
@@ -1345,10 +1619,9 @@ header.top p{max-width:86ch}
         <li><b>مقترح:</b> استرداد التحويل البنكي بإرفاق الإيصال. اليوم تُكتب بيانات الآيبان والبنك واسم المستفيد.</li>
         <li><b>مقترح في صفحة استرداد الأسبوع:</b> خطوات مرقّمة للموظف ولوحة حسبة وتنفيذ جانبية ثابتة على الكمبيوتر وتحديد مسبق لطريقة الدفع الأصلية مع خيار تغييرها ونافذة تأكيد قبل التنفيذ وإظهار إجمالي المسترد والمتبقي في بطاقة الدفعة.</li>
         <li><b>موجود اليوم:</b> صفحة المدفوعات بأرقامها وفلاترها واسترداد مبلغ الدفعة وطلبات الاسترداد المعلّقة. صفحة «طلبات الاسترداد المعلقة» نفسها ليست معروضة فيُفتح الطلب المحفوظ هنا من «استرداد» في صف دفعته.</li>
-        <li><b>مقترح:</b> الطلب المعلّق يُفتح بمبلغه كما حُفظ ويبقى مبلغه عند تعديل أيام الحضور أو المتدربين حتى يُكتب مبلغ آخر ويتغير توزيعه فقط. اليوم يرجع المبلغ إلى المقترح عند هذا التعديل.</li>
-        <li>إذا كان نوع اشتراك المتدرب غير محدد أو تغيّر بعد الدفعة، تعرض اللوحة تنبيهاً ولا تقترح مبلغاً ويُدخل المبلغ يدوياً. هذه الحالة غير معروضة في النموذج.</li>
+        <li><b>مقترح:</b> الطلب المعلّق يُفتح بمبلغه كما تم حفظه ويبقى مبلغه عند تعديل أيام الحضور أو المتدربين حتى يُكتب مبلغ آخر ويتغير توزيعه فقط. اليوم يرجع المبلغ إلى المقترح عند هذا التعديل.</li>
         <li>بعد استرداد أسبوع من دفعة لا يُنفَّذ منها استرداد مبلغ وبعد استرداد مبلغ منها لا يُسترد منها أسبوع.</li>
-        <li>لا تُعرض شاشة «الحالي» للمقارنة: صفحة استرداد الأسبوع جديدة والصفحتان الموجودتان اليوم (المدفوعات واسترداد مبلغ الدفعة) معروضتان بمحتواهما الحالي.</li>
+        <li>لا تُعرض شاشة «الحالي» للمقارنة: صفحة استرداد الأسبوع جديدة والصفحتان الموجودتان اليوم (المدفوعات واسترداد مبلغ الدفعة) معروضتان بمحتواهما الحالي المحدَّث بالقاعدة المعتمدة.</li>
         <li>النموذج يعرض ما يراه المدير العام والاسترداد له وحده كما هو اليوم.</li>
       </ul>
     </div>
@@ -1358,23 +1631,23 @@ header.top p{max-width:86ch}
       <ul>
         <li>الأسماء والأرقام والأسعار أمثلة للتوضيح: 400 ر.س للأسبوع في كل الفروع والضريبة صفر.</li>
         <li>في اللوحة يُقرأ السعر من جدول كل فرع بحسب عدد الأسابيع وتُضاف ضريبة الفرع إن وُجدت.</li>
-
         <li>الطباعة والتحميل وإرفاق الملفات ورسائل الواتساب والبريد تُعرض برسالة توضيحية ولا تُنفَّذ.</li>
         <li>لا يُنفَّذ في النموذج أي دفع أو استرداد حقيقي.</li>
         <li>خط الصفحة يُحمَّل من الإنترنت عند فتحها. إذا فُتح الملف بلا اتصال يظهر خط بديل ولا يتغير شيء آخر.</li>
-        <li><b>مقترح:</b> المبلغ المقترح في استرداد مبلغ الدفعة يُطرح منه ما استُرد سابقاً من الدفعة نفسها. اليوم تقترح اللوحة المحسوب كاملاً وترفض عند التنفيذ ما يتجاوز المتبقي.</li>
+        <li><b>مقترح:</b> المبلغ المقترح في استرداد مبلغ الدفعة يُطرح منه ما تم استرداده سابقاً من الدفعة نفسها. اليوم تقترح اللوحة المحسوب كاملاً وترفض عند التنفيذ ما يتجاوز المتبقي.</li>
       </ul>
     </div>
     <div>
       <h3>الألوان ومعناها</h3>
       <ul>
-        <li><b>البنفسجي:</b> الإجراء الأساسي والروابط والأزرار الثانوية بإطار بنفسجي فاتح.</li>
+        <li><b>البنفسجي:</b> الإجراء الأساسي والروابط والأزرار الثانوية بإطار بنفسجي فاتح ووسم «استرداد استثنائي».</li>
         <li><b>الأخضر:</b> ساري أو مكتمل: اشتراك نشط، أسبوع جاري، دفعة مكتملة، عملية نجحت.</li>
         <li><b>الأزرق:</b> عملية استرداد تمت في سجل الاسترداد وبطاقة الأسبوع.</li>
         <li><b>البرتقالي:</b> دفعة مستردة جزئياً.</li>
         <li><b>الأصفر:</b> معلّق بانتظار إجراء.</li>
         <li><b>الكهرماني:</b> يحتاج متابعة: قيد التحقق ومطابقة بوابة الدفع وتنبيه يُراجَع قبل الحفظ.</li>
         <li><b>الرمادي:</b> منتهي أو ملغي أو غير متاح أو دفعة مستردة كاملة.</li>
+        <li><b>الوردي الغامق:</b> لا استرداد لحضور ثلاثة أيام فأكثر.</li>
         <li><b>إطار بلا تعبئة:</b> لم يحِن بعد: أسبوع قادم أو فاتورة بانتظار الدفع.</li>
         <li><b>الأحمر:</b> المرفوض والأخطاء والإجراء الذي لا يُتراجع عنه.</li>
         <li>القائمة الجانبية والشريط العلوي منقولان كما هما من اللوحة الحالية وليسا ضمن التصميم. منها تنبيه «تذكيرات الدفع» الأحمر.</li>
@@ -1391,7 +1664,7 @@ const DEV={laptop:{w:1280},ipad:{w:820},phone:{w:375}};
 const vwW=window.innerWidth||1280;
 let dev=vwW<700?'phone':vwW<1100?'ipad':'laptop', gw='ok', age='new', lk='ok';
 const MODE='refund', RF=MODE==='refund';
-const TODAY='2026-11-26';
+const TODAY='2026-11-25', DAY_PRICE=150;
 const sv=(p,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" aria-hidden="true">${p}</svg>`;
 const I={
  card:sv('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'),
@@ -1437,8 +1710,8 @@ function rng(a,b,yr=true){const x=D(a),y=D(b);
   if(x.getFullYear()!==y.getFullYear()) return `${fd(a)} – ${fd(b)}`;
   const tail=`${y.getDate()} ${MON[y.getMonth()]}${yr?' '+y.getFullYear():''}`;
   return x.getMonth()===y.getMonth()?`${x.getDate()} – ${tail}`:`${x.getDate()} ${MON[x.getMonth()]} – ${tail}`;}
-/* club weeks: Sunday to Thursday */
-const WEEKS=Array.from({length:12},(_,i)=>{const a=addD('2026-11-08',7*i),b=addD(a,4);return {i,a,b,d:rng(a,b),s:rng(a,b,false),t:b<TODAY?'ended':a<=TODAY?'running':'upcoming'};});
+/* club weeks: Sunday to Wednesday (4 days) */
+const WEEKS=Array.from({length:12},(_,i)=>{const a=addD('2026-11-08',7*i),b=addD(a,3);return {i,a,b,d:rng(a,b),s:rng(a,b,false),t:b<TODAY?'ended':a<=TODAY?'running':'upcoming'};});
 const wkLbl=n=>n===1?'أسبوع واحد':n===2?'أسبوعان':n+' أسابيع';
 const PRICE=n=>400*n;
 const PLANS={monthly:{l:'شهري',p:1600,d:30},weekly:{l:'أسبوعي',p:450,d:7}};
@@ -1460,7 +1733,7 @@ const MSHORT={card:'بطاقة',tabby:'تابي',bank:'تحويل بنكي',cash
 const METHODS={card:'بطاقة الدفع (Telr)',tabby:'تابي',bank:'تحويل بنكي',cash:'نقدي'};
 const MHINT={card:'يُعاد المبلغ تلقائياً إلى بطاقة ولي الأمر عبر بوابة الدفع.',tabby:'يُعاد المبلغ تلقائياً إلى حساب ولي الأمر في تابي.',bank:'',cash:''};
 const RF_MHINT={card:'يُسترد المبلغ إلى البطاقة التي دُفع بها عبر بوابة الدفع.',tabby:'يُسترد المبلغ إلى حساب ولي الأمر في تابي.',bank:'يُحوَّل المبلغ إلى حساب ولي الأمر مع إرفاق إيصال التحويل.',cash:'يُسلَّم المبلغ نقداً لولي الأمر ويُسجَّل الاسترداد فوراً.'};
-const attTxt=a=>a===0?'لم يحضر':a===1?'حضور يوم واحد':a===2?'حضور يومين':'حضور '+a+' أيام';
+const attTxt=a=>a===0?'لم يحضر':a===1?'يوم واحد':a===2?'يومان':a+' أيام';
 const kidsTxt=n=>n===1?'ابن واحد':n===2?'ابنان':n+' أبناء';
 const wks=(...a)=>a.map(([w,att])=>({w,att}));
 const BASE={
@@ -1469,10 +1742,10 @@ const BASE={
   2:{id:2,name:'سعد القحطاني',mobile:'0500000002',mobile2:'',email:'saad@example.com',nid:'1000000002',member:'10232',staff:true,staffId:'1000000090'},
   3:{id:3,name:'خالد الحربي',mobile:'0500000003',mobile2:'',email:'khaled@example.com',nid:'1000000003',member:'',staff:true,staffId:'1000000003'}},
  KID:{
-  salem:{id:'salem',gid:1,n:'سالم أحمد',nid:'1100000011',birth:'2016-03-14',gender:'ذكر',level:'ابتدائي',grade:'الرابع الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-08',end:'2026-12-03',card:'20451',issued:'2026-11-05',photo:false},
-  khaled:{id:'khaled',gid:1,n:'خالد أحمد',nid:'1100000012',birth:'2013-07-02',gender:'ذكر',level:'متوسط',grade:'الأول المتوسط',branch:'فرع الشمال',group:'المجموعة أ',type:'monthly',st:'active',start:'2026-11-22',end:'2026-12-21',card:'20452',issued:'2026-11-22',photo:false},
-  fahad:{id:'fahad',gid:2,n:'فهد سعد',nid:'1100000021',birth:'2017-01-20',gender:'ذكر',level:'ابتدائي',grade:'الثالث الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-15',end:'2026-12-03',card:'20453',issued:'2026-11-12',photo:false},
-  omar:{id:'omar',gid:3,n:'عمر خالد',nid:'1100000031',birth:'2015-10-09',gender:'ذكر',level:'ابتدائي',grade:'الخامس الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-22',end:'2026-12-03',card:'20454',issued:'2026-11-19',photo:false}},
+  salem:{id:'salem',gid:1,n:'سالم أحمد',nid:'1100000011',birth:'2016-03-14',gender:'ذكر',level:'ابتدائي',grade:'الرابع الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-08',end:'2026-12-02',card:'NWD-020451',issued:'2026-11-05',photo:false},
+  khaled:{id:'khaled',gid:1,n:'خالد أحمد',nid:'1100000012',birth:'2013-07-02',gender:'ذكر',level:'متوسط',grade:'الأول المتوسط',branch:'فرع الشمال',group:'المجموعة أ',type:'monthly',st:'active',start:'2026-11-22',end:'2026-12-21',card:'NWD-020452',issued:'2026-11-22',photo:false},
+  fahad:{id:'fahad',gid:2,n:'فهد سعد',nid:'1100000021',birth:'2017-01-20',gender:'ذكر',level:'ابتدائي',grade:'الثالث الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-15',end:'2026-12-02',card:'NWD-020453',issued:'2026-11-12',photo:false},
+  omar:{id:'omar',gid:3,n:'عمر خالد',nid:'1100000031',birth:'2015-10-09',gender:'ذكر',level:'ابتدائي',grade:'الخامس الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-22',end:'2026-12-02',card:'NWD-020454',issued:'2026-11-19',photo:false}},
  PAY:{
   1:{id:1,gid:1,date:'2026-11-05',st:'done',pm:'card',base:1600,disc:0,code:'',paid:1600,ref:'040029158',lines:[{kid:'salem',label:'4 أسابيع',base:1600,amount:1600,weeks:wks([0,0],[1,3],[2,1],[3,0])}]},
   2:{id:2,gid:2,date:'2026-11-12',st:'done',pm:'tabby',base:1200,disc:0,code:'',paid:1200,lines:[{kid:'fahad',label:'3 أسابيع',base:1200,amount:1200,weeks:wks([1,2],[2,0],[3,0])}]},
@@ -1486,7 +1759,7 @@ const BASE={
 let S, DB;
 function fresh(){
   DB=JSON.parse(JSON.stringify(BASE));
-  return {screen:RF?'pays':'list',gid:1,pid:1,kid:'salem',open:null,less:false,amt:'',note:'',method:'',methodOpen:false,scrollToPanel:false,rfile:false,err:{},busy:false,
+  return {screen:RF?'pays':'list',gid:1,pid:1,kid:'salem',open:null,exc:false,less:false,amt:'',note:'',method:'',methodOpen:false,scrollToPanel:false,rfile:false,err:{},busy:false,
     refunds:{'1-salem-0':{s:'ok',amt:400,m:'cash',date:'2026-11-15',o:0}},attempts:0,seq:0,banner:null,fb:null,vref:'',vrej:false,verr:'',
     nav:false,payOpen:false,profOpen:false,q:'',ge:'',more:null,dlg:null,dlgY:0,f:RF?{pt:'',ps:'',pfrom:'',pto:'',pq:''}:{},pf:null,fileFrom:null,pp:null,payFlights:[],gatewayResults:[],backgroundResult:false,viewStale:false,invoicePid:null,invoiceWasLatest:true,kidEditBase:null,kseq:0,iseq:0,kidBack:'file',nvStash:null,origin:null,done:{file:false,refund:false,inv:false,paid:false,gnew:false,pays:false}};
 }
@@ -1497,7 +1770,7 @@ const lineOf=(P,kid)=>P.lines.find(l=>l.kid===kid);
 const lnFrom=l=>l.weeks.length?WEEKS[l.weeks[0].w].a:l.from;
 const lnTo=l=>l.weeks.length?WEEKS[l.weeks[l.weeks.length-1].w].b:l.to;
 const spanDays=(a,b)=>Math.round((D(b)-D(a))/864e5)+1;
-const nextCard=()=>String(Math.max(20450,...Object.values(DB.KID).map(k=>+k.card||0))+1);
+const nextCard=()=>{const max=Math.max(20450,...Object.values(DB.KID).map(k=>parseInt(String(k.card||'').replace(/\D/g,''),10)||0));return 'NWD-'+String(max+1).padStart(6,'0');};
 function nidDup(nid,skipGid=null,skipKid=null){
   const og=Object.values(DB.G).find(x=>x.id!==skipGid&&x.nid===nid);
   if(og) return 'رقم الهوية مسجّل لولي الأمر '+esc(og.name)+'.';
@@ -1509,7 +1782,7 @@ const lnWhen=l=>l.type==='weeks'&&!l.weeks.length?'لم تُحدَّد الأس�
 function wkOf(P,kid){const l=lineOf(P,kid); if(!l||!l.weeks.length) return [];
   /* as the dashboard does: the amount is split in halalas and the remainder goes on the last week, so the weeks add up to the paid amount exactly */
   const n=l.weeks.length, tot=Math.round(l.amount*100), sh=Math.floor(tot/n);
-  return l.weeks.map((x,i)=>{const share=(i===n-1?tot-sh*(n-1):sh)/100, ded=x.att>=3?share:Math.min(share,x.att*150);return {...WEEKS[x.w],att:x.att,share,ded,net:r2(Math.max(0,share-ded))};});}
+  return l.weeks.map((x,i)=>{const share=(i===n-1?tot-sh*(n-1):sh)/100, att=Math.min(4,x.att), ded=att>=3?share:Math.min(share,att*DAY_PRICE);return {...WEEKS[x.w],att,share,ded,net:r2(Math.max(0,share-ded))};});}
 const pendOf=pid=>Object.entries(S.refunds).find(([k,r])=>k.startsWith(pid+'-')&&r.s==='pend');
 /* what came back for one child from one payment */
 function kidRef(pid,kid){let t=0;Object.entries(S.refunds).forEach(([k,r])=>{if(k.startsWith(pid+'-'+kid+'-')&&r.s==='ok')t+=r.amt;});DB.LREF.forEach(l=>{if(l.pid!==pid||l.s!=='ok') return; const ks=l.kids||[l.kid]; if(l.alloc) t+=l.alloc[kid]||0; else if(ks.includes(kid)) t+=l.amt/ks.length;});return r2(t);}
@@ -1586,13 +1859,13 @@ function refundPid(kid){const W=kidWeeks(kid).filter(w=>DB.PAY[w.pid].paid>0); i
   const ok=W.filter(w=>!w.review&&!(S.refunds[`${w.pid}-${kid}-${w.idx}`]&&S.refunds[`${w.pid}-${kid}-${w.idx}`].s==='ok')); if(!ok.length) return null;
   const av=ok.find(w=>w.net>0); return (av||ok[0]).pid;}
 /* a rejected attempt leaves the week free again, and stays in the refund log */
-function rejLog(k,r){const [pid,kid,i]=k.split('-'); DB.LREF.push({pid:+pid,kid,wk:wkOf(DB.PAY[pid],kid)[+i].s,amt:r.amt,m:r.m,date:TODAY,s:'rej',o:++S.seq});}
+function rejLog(k,r){const [pid,kid,i]=k.split('-'); DB.LREF.push({pid:+pid,kid,wk:wkOf(DB.PAY[pid],kid)[+i].s,amt:r.amt,m:r.m,note:r.note||'',exc:!!r.exc,date:TODAY,s:'rej',o:++S.seq});}
 const refMethods=P=>P.pm==='card'?['card','bank','cash']:P.pm==='tabby'?['tabby','bank','cash']:['bank','cash'];
 const defRefMethod=P=>{const ms=refMethods(P); return ms.includes(P.pm)?P.pm:ms[0];};
 const pendSum=pid=>r2(Object.entries(S.refunds).reduce((t,[k,r])=>t+(k.startsWith(pid+'-')&&r.s==='pend'?r.amt:0),0));
 function logOf(g){const out=[];
   Object.entries(S.refunds).forEach(([k,r])=>{const [pid,kid,i]=k.split('-');const P=DB.PAY[pid]; if(!P||P.gid!==g) return;
-    out.push({pid:+pid,kid,wk:wkOf(P,kid)[+i].s,amt:r.amt,m:r.m,s:r.s,date:r.date,o:r.o||0,less:!!r.less,rc:!!r.rc,note:r.note||'',ref:r.ref||''});});
+    out.push({pid:+pid,kid,wk:wkOf(P,kid)[+i].s,amt:r.amt,m:r.m,s:r.s,date:r.date,o:r.o||0,less:!!r.less,exc:!!r.exc,rc:!!r.rc,note:r.note||'',ref:r.ref||''});});
   DB.LREF.forEach(l=>{if(DB.PAY[l.pid].gid===g) out.push({wk:null,...l});});
   return out.sort((a,b)=>b.o-a.o);}
 function applyPaid(P){P.lines.forEach(l=>{const K=DB.KID[l.kid]; const to=lnTo(l); if(!K.card){K.card=nextCard();K.issued=P.date||TODAY;} if(!K.start) K.start=lnFrom(l); if(!K.type) K.type=l.type||'weeks'; if(to>K.end){K.end=to;K.manualEnd=false;} if(K.st!=='active') K.st='active';});}
@@ -1605,7 +1878,14 @@ const hintOr=(p,h)=>Er(p)||(h?`<span class="calc">${h}</span>`:'');
 /* bank transfer refund: the transfer receipt is attached, no account details are typed */
 const rcpHTML=(has,act,id,hint)=>`<div class="attach">${has?`<span class="chipx">${L('receipt.jpg')}<button data-act="${act}x" id="${id}x" aria-label="إزالة إيصال التحويل">✕</button></span>`:`<button class="btn btn-o" data-act="${act}" id="${id}"${S.err[id.replace(/^f-/,'')]?' aria-invalid="true"':''}>${I.clip}إرفاق الإيصال</button>`}<small>${hint||''}صورة أو ملف PDF بحجم لا يتجاوز 5 ميجابايت.</small></div>`;
 const rcptLbl=()=>{const T=nvTot(); return T.total>0||!T.Ls.length?'رقم الإيصال *':'رقم الإيصال (اختياري)';};
-function inp(label,p,o={}){return `<label class="fld ${o.cls||''}"><span>${label}</span><input class="inp" id="${fid(p)}" data-f="${p}"${o.type?` type="${o.type}"`:''}${o.ltr?' dir="ltr"':''}${o.mode?` inputmode="${o.mode}"`:''}${o.live?` data-live="${o.live}"`:''}${o.pd?` data-pd="${o.pd}"`:''}${o.r?' data-r':''}${o.ph?` placeholder="${esc(o.ph)}"`:''} value="${esc(S.f[p]??'')}"${av(p)}>${hintOr(p,o.hint)}</label>`;}
+function inp(label,p,o={}){const v=S.f[p]??'', dt=o.type==='date';
+  const field=`<input class="inp" id="${fid(p)}" data-f="${p}"${o.type?` type="${o.type}"`:''}${o.ltr?' dir="ltr"':''}${o.mode?` inputmode="${o.mode}"`:''}${o.live?` data-live="${o.live}"`:''}${o.pd?` data-pd="${o.pd}"`:''}${o.r?' data-r':''}${o.ph?` placeholder="${esc(o.ph)}"`:''}${dt&&!v?' data-empty':''} value="${esc(v)}"${av(p)}>`;
+  /* an empty date shows our own Arabic hint: Safari draws its built-in one with the letters reversed */
+  return `<label class="fld ${o.cls||''}"><span>${label}</span>${dt?`<span class="dwrap">${field}<span class="dph" aria-hidden="true">يوم / شهر / سنة</span></span>`:field}${hintOr(p,o.hint)}</label>`;}
+/* keeps the hint in step with the date as it is typed, picked or cleared */
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target; if(t&&t.type==='date') t.toggleAttribute('data-empty',!t.value);},true));
+/* Chrome puts its calendar icon beside the text, Safari puts it on the far side */
+if(navigator.userAgentData) document.documentElement.classList.add('is-cr');
 function sel(label,p,opts,o={}){const v=String(S.f[p]??'');return `<label class="fld ${o.cls||''}"><span>${label}</span><select class="inp" id="${fid(p)}" data-f="${p}"${o.r?' data-r':''}${av(p)}>${o.empty?`<option value="">${o.empty}</option>`:''}${opts.map(([k,t])=>`<option value="${esc(k)}"${String(k)===v?' selected':''}>${t}</option>`).join('')}</select>${hintOr(p,o.hint)}</label>`;}
 function ta(label,p,o={}){return `<label class="fld ${o.cls||''}"><span>${label}</span><textarea class="inp" id="${fid(p)}" data-f="${p}"${o.ph?` placeholder="${esc(o.ph)}"`:''}${av(p)}>${esc(S.f[p]??'')}</textarea>${hintOr(p,o.hint)}</label>`;}
 const lockF=(label,v,note,cls='')=>`<div class="fld ${cls}"><span>${label}</span><div class="inp locked"><span class="lockv">${v}</span><span class="lk">${I.lock}${note}</span></div></div>`;
@@ -1621,10 +1901,10 @@ function listHTML(){
   const ids=Object.keys(DB.G).map(Number).filter(id=>{const g=DB.G[id], es=gStaff(g); if(S.ge==='self'&&es!=='self') return false; if(S.ge==='linked'&&!hasStaffDisc(g)) return false; if(S.ge==='none'&&es!=='') return false; return !q||norm(g.name).includes(q)||(qd&&(g.mobile.includes(qd)||(g.mobile2||'').includes(qd)||g.nid.includes(qd)))||(g.email&&g.email.toLowerCase().includes(q));});
   const rows=ids.map(id=>{const g=DB.G[id], ks=gKids(id);
     const es=gStaff(g), emp=es==='linked'?STAFF[g.staffId]:null;
-    return `<div class="gl-row" role="row"><span class="g-n two"><b>${g.name}</b>${g.email?`<small>${L(esc(g.email))}</small>`:''}</span><span class="g-m two"><b>${L(g.mobile)}</b><small><i>الهوية</i> ${L(g.nid)}</small></span>
+    return `<div class="gl-row" role="row" data-act="file" data-g="${id}"><span class="g-n two"><b>${g.name}${es?`<span class="pill ${SPILL[es][1]} g-np">${SPILL[es][0]}</span>`:''}</b>${g.email?`<small>${L(esc(g.email))}</small>`:''}</span><span class="g-m two"><b>${L(g.mobile)}</b><small><i>الهوية</i> ${L(g.nid)}</small></span>
       <span class="g-k">${ks.length?`<b>${kidsTxt(ks.length)}</b> · ${ks.map(k=>k.n).join('، ')}`:'لا أبناء بعد'}</span>
       <span class="g-s${es?'':' z'}">${es?`<span class="pill ${SPILL[es][1]}">${SPILL[es][0]}</span>${emp?`<small>${emp.n} (${emp.job})</small>`:''}`:'—'}</span>
-      <span class="g-act"><button class="btn btn-sm btn-o" data-act="file" data-g="${id}" id="open-${id}">${I.folder}فتح الملف</button></span></div>`;}).join('');
+      <span class="g-act"><button class="btn btn-sm btn-o" data-act="file" data-g="${id}" id="open-${id}" aria-label="فتح ملف ${esc(g.name)}">${I.folder}<span class="g-open-t">فتح الملف</span><svg class="g-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></span></div>`;}).join('');
   return `<div class="p-head row"><h1 tabindex="-1">أولياء الأمور</h1><button class="btn btn-p" data-act="gnew" id="gnew">${I.plus}إضافة ولي أمر</button></div>
   ${fbAt('list')}
   <section class="card pay-list">
@@ -1712,20 +1992,23 @@ function kidCard(K){
   const lnMode=lnP?payRefMode(lnP):'', lnHint=lnMode==='amount'?' يتم استرداد مبلغه من «استرداد الدفعة» في صف الدفعة أسفل الصفحة.':lnMode==='week'?' يتم استرداد مبلغه من «استرداد» في صف الدفعة أسفل الصفحة.':lnMode==='pend'?' في الدفعة استرداد قيد التحقق وتُسجَّل مطابقته من «مطابقة الاسترداد» في صف الدفعة.':'';
   /* a refund of the payment amount that is not linked to a week stops week refunds for that payment */
   const blk=W.length&&!rp?DB.LREF.filter(x=>(x.kids?x.kids.includes(kid):x.kid===kid)&&x.s==='ok').slice(-1)[0]:null;
-  const blkHint=blk&&DB.PAY[blk.pid]&&payRefMode(DB.PAY[blk.pid])==='amount'?' يتم استرداد مبلغها من «استرداد الدفعة» في صف الدفعة أسفل الصفحة.':'';
+  const blkHint=blk&&DB.PAY[blk.pid]&&payRefMode(DB.PAY[blk.pid])==='amount'?' المتبقي يُسترد من «استرداد الدفعة» في الفواتير والدفعات.':'';
   return `<article class="kid" id="kid-${kid}">
-    <div class="kid-h"><h3>${K.n}</h3><span class="pill ${stp[1]}">${stp[0]}</span>${K.st==='cancelled'?'':kidEndOf(K)?`<span class="kid-end">${kidEndOf(K)<TODAY?'انتهى في ':'ينتهي في '}${NW(fd(kidEndOf(K)))}${K.st==='active'&&leftTxt(kidEndOf(K))&&leftTxt(kidEndOf(K))!=='ينتهي اليوم'?` · <b class="left">${leftTxt(kidEndOf(K))}</b>`:''}</span>`:K.end?`<span class="kid-end">لا أسابيع مدفوعة متبقية</span>`:''}</div>
-    <p class="kid-meta"><span>${K.branch}</span><span>${K.group||'بدون مجموعة'}</span>${K.type?`<span>الاشتراك: ${kidSub(K)}</span>`:''}</p>
+    <div class="kid-h">
+      <div class="kid-name"><h3>${K.n}</h3><span class="pill ${stp[1]}">${stp[0]}</span></div>
+      <p class="kid-meta"><span class="kid-card"><span>رقم البطاقة</span><bdi dir="ltr">${K.card?esc(K.card):'—'}</bdi></span><span>${K.branch}</span><span>${K.group||'بدون مجموعة'}</span>${K.type?`<span>الاشتراك: ${kidSub(K)}</span>`:''}</p>
+      ${K.st==='cancelled'?'':kidEndOf(K)?`<div class="kid-end"><span>${kidEndOf(K)<TODAY?'انتهى في ':'ينتهي في '}${NW(fd(kidEndOf(K)))}</span>${K.st==='active'&&leftTxt(kidEndOf(K))&&leftTxt(kidEndOf(K))!=='ينتهي اليوم'?`<span class="left">${leftTxt(kidEndOf(K))}</span>`:''}</div>`:K.end?`<div class="kid-end">لا أسابيع مدفوعة متبقية</div>`:''}
+    </div>
     ${fbAt('kid:'+kid)}
     ${W.length?`<div><span class="kw-cap">${K.st==='cancelled'?'أسابيع الاشتراك الملغي (للسجل)':'الأسابيع وحالتها'}</span><ul class="wchips">${chips}</ul></div>`
       :ln&&K.st==='cancelled'?`<p class="knote">تم إلغاء اشتراكه بعد استرداد مبلغ الدفعة. يبدأ اشتراك جديد بإصدار «فاتورة جديدة» من أعلى الملف.</p>`
       :ln?`<p class="knote">الدفعة الأخيرة اشتراك ${ln.label} يغطي ${NW(rng(lnFrom(ln),lnTo(ln)))} وليست له أسابيع.${lnHint}</p>`
       :K.st==='new'&&!pi?`<p class="knote">لم يبدأ اشتراكه بعد. يبدأ بإصدار «فاتورة جديدة» من أعلى الملف.</p>`:pi?'':`<p class="knote">لا توجد دفعة مكتملة لهذا الابن بعد.</p>`}
     ${!K.manualEnd&&kidCover(K)&&kidEndOf(K)!==K.end&&K.st!=='cancelled'?`<p class="knote">بعد الاسترداد ${kidEndOf(K)?'تنتهي الأسابيع المدفوعة في '+NW(fd(kidEndOf(K))):'لم يبقَ له أسبوع مدفوع'}. الأسبوع المسترد قبل بدايته يعود متاحاً في «فاتورة جديدة».</p>`:''}
-    ${blk?`<p class="knote">استرداد الأسبوع غير متاح لهذه الدفعة لأن فيها استرداداً سابقاً غير مرتبط بأسبوع (${NW(F(blk.amt)+' ر.س')} في ${NW(fd(blk.date))}).${blkHint}</p>`:''}
+    ${blk?`<p class="knote">استرداد الأسبوع غير متاح: في الدفعة استرداد سابق غير مرتبط بأسبوع (${NW(F(blk.amt)+' ر.س')}، ${NW(fd(blk.date))}).${blkHint}</p>`:''}
     ${pi?`<p class="knote wait">${I.clock}<span>فاتورة ${L('#'+pi.id)} بانتظار الدفع: ${lineOf(pi,kid).label} (${lnWhen(lineOf(pi,kid))}).</span></p>`:''}
     <div class="kact">${refBtn}${hasInv?b('invoice','الفاتورة'):''}${b('kidedit','بيانات الابن')}<span class="sp"></span>
-      ${K.st==='new'?'':`<div class="kmenu-w"><button class="btn btn-sm btn-g more" data-act="more" data-k="${kid}" aria-haspopup="menu" aria-expanded="${open}" id="more-${kid}">إجراءات أخرى${I.down}</button>
+      ${K.st==='new'?'':`<div class="kmenu-w"><button class="btn btn-sm btn-g more" data-act="more" data-k="${kid}" aria-haspopup="menu" aria-expanded="${open}" id="more-${kid}" aria-label="إجراءات أخرى"><span class="more-t">إجراءات أخرى</span>${I.down}</button>
       ${open?`<div class="kmenu" role="menu">${mi('mcard','بطاقة العضوية')}${mi('transfer','نقل')}<hr>${K.st==='cancelled'||K.st==='expired'?mi('renew','إعادة تفعيل الاشتراك'):mi('term','إنهاء الاشتراك','danger')}</div>`:''}</div>`}</div>
   </article>`;
 }
@@ -1749,8 +2032,8 @@ function logRow(l){
   const st=l.s==='ok'?['مسترد','part']:l.s==='req'?['طلب معلّق','hold']:l.s==='rej'?['مرفوض','rej']:['قيد التحقق','pend'];
   return `<div class="rl-row" role="row"><span class="rl-date two"><b>${fd(l.date)}</b><small>دفعة ${L('#'+l.pid)}</small></span>
     <span class="rl-who two"><b>${(l.kids||[l.kid]).map(k=>DB.KID[k].n).join('، ')}</b><small>${l.wk?'أسبوع '+l.wk:'من مبلغ الدفعة'}</small>${l.alloc&&(l.kids||[]).length>1?`<small class="rl-split">${l.kids.map(k=>DB.KID[k].n.split(' ')[0]+' '+NW(F(l.alloc[k]))).join(' · ')}</small>`:''}</span>
-    <span class="rl-amt two"><b>${R(l.amt)}</b>${l.less?`<small>أقل من المحسوب${l.note?': '+esc(l.note):''}</small>`:l.note?`<small>${esc(l.note)}</small>`:''}${l.ref?`<small>المرجع ${L(esc(l.ref))}</small>`:''}<small class="ph">${MSHORT[l.m]}</small>${l.rc?`<small class="ph">${rcLnk}</small>`:''}</span>
-    <span class="rl-st"><span class="pill ${st[1]}">${st[0]}</span>${l.s==='req'?`<small class="rl-req"><button class="lnk" data-act="prefund" data-p="${l.pid}" data-req="1" id="reqdo-${l.pid}">تنفيذ الطلب</button><button class="lnk danger" data-act="reqdel" data-o="${l.o}">حذف</button></small>`:''}</span><span class="rl-m">${MSHORT[l.m]}${l.rc?`<small>${rcLnk}</small>`:''}</span></div>`;
+    <span class="rl-amt two"><b>${R(l.amt)}</b>${l.less?`<small>أقل من المحسوب</small>`:''}${l.note?`<small>السبب: ${esc(l.note)}</small>`:''}${l.ref?`<small>المرجع ${L(esc(l.ref))}</small>`:''}<small class="ph">${MSHORT[l.m]}</small>${l.rc?`<small class="ph">${rcLnk}</small>`:''}</span>
+    <span class="rl-st"><span class="pill ${st[1]}">${st[0]}</span>${l.exc?`<span class="pill exc">استرداد استثنائي</span>`:''}${l.s==='req'?`<small class="rl-req"><button class="lnk" data-act="prefund" data-p="${l.pid}" data-req="1" id="reqdo-${l.pid}">تنفيذ الطلب</button><button class="lnk danger" data-act="reqdel" data-o="${l.o}">حذف</button></small>`:''}</span><span class="rl-m">${MSHORT[l.m]}${l.rc?`<small>${rcLnk}</small>`:''}</span></div>`;
 }
 function fileHTML(){
   const g=DB.G[S.gid], ks=gKids(S.gid), ps=gPays(S.gid), log=logOf(S.gid);
@@ -1786,22 +2069,29 @@ function fileHTML(){
 const E=f=>S.err[f]?`<span class="ferr-in" role="alert">${I.info}${S.err[f]}</span>`:'';
 const inv=f=>S.err[f]?'aria-invalid="true"':'';
 const isWeekRefundable=(P,w,i)=>{const r=S.refunds[key(i)]; return !r&&!reqOf(P.id)&&!P.review&&w.net>0;};
+const isWeekExceptionEligible=(P,w,i)=>{const r=S.refunds[key(i)]; return !r&&!reqOf(P.id)&&!P.review&&w.share>0&&w.net<=0&&w.att>=3;};
+const excMaxOf=(P,w)=>r2(Math.min(w.share,Math.max(0,P.paid-refSum(P.id)-heldSum(P.id))));
 const rfStep=(n,t,h='')=>`<div class="rf-step"><span class="rf-step-n" aria-hidden="true">${n}</span><h2>${t}</h2>${h?`<span class="rf-step-hint">${h}</span>`:''}</div>`;
 const mIcon=m=>m==='bank'?I.bank:m==='cash'?I.cash:I.card;
 function week(w,i){
   const P=DB.PAY[S.pid], W=wkOf(P,S.kid), r=S.refunds[key(i)], isOpen=S.open===i, pend=pendOf(S.pid);
-  const openW=S.open!==null?W[S.open]:null, activeOpen=openW!==null&&isWeekRefundable(P,openW,S.open);
-  let act;
-  if(r&&r.s==='ok') act=`<div class="state ok">${I.ok}<div>مسترد<small>${fd(r.date)} · ${MSHORT[r.m]}</small>${r.less?'<small>مبلغ أقل من المحسوب</small>':''}</div></div>`;
-  else if(r&&r.s==='pend') act=`<div class="state pend">${I.clock}<div>قيد التحقق<small>بانتظار المطابقة</small></div></div>`;
-  else if(isOpen) act=`<div class="state open">محدد للحسبة</div>`;
-  else if(reqOf(P.id)) act=`<div class="state no">${I.ban}<div>غير متاح حالياً<small>لهذه الدفعة طلب استرداد معلّق</small></div></div>${!activeOpen&&!pend?`<button class="btn btn-sm btn-g" data-act="open" data-i="${i}">عرض السبب</button>`:''}`;
-  else if(P.review) act=`<div class="state no">${I.ban}<div>غير متاح حالياً<small>استرداد سابق من الدفعة</small></div></div>${!activeOpen&&!pend?`<button class="btn btn-sm btn-g" data-act="open" data-i="${i}">عرض السبب</button>`:''}`;
-  else if(w.share<=0) act=`<div class="state no">${I.ban}<div>غير قابل للاسترداد<small>قيمة الأسبوع صفر ولا مبلغ يُسترد</small></div></div>${!activeOpen&&!pend?`<button class="btn btn-sm btn-g" data-act="open" data-i="${i}">عرض الحسبة</button>`:''}`;
-  else if(w.net<=0) act=`<div class="state no">${I.ban}<div>غير قابل للاسترداد<small>الحضور ثلاثة أيام فأكثر</small></div></div>${!activeOpen&&!pend?`<button class="btn btn-sm btn-g" data-act="open" data-i="${i}">عرض الحسبة</button>`:''}`;
-  else if(pend) act=`<div class="state wait">يُتاح الاسترداد بعد مطابقة العملية المعلّقة</div>`;
-  else if(activeOpen) act=`<div class="state wait">يُتاح بعد إكمال الاسترداد المفتوح أو إغلاقه</div>`;
-  else act=`<button class="btn btn-p" data-act="open" data-i="${i}">استرداد هذا الأسبوع</button>`;
+  const openW=S.open!==null?W[S.open]:null, activeOpen=openW!==null&&(isWeekRefundable(P,openW,S.open)||(S.exc&&isWeekExceptionEligible(P,openW,S.open)));
+  const excElig=isWeekExceptionEligible(P,w,i), free=!activeOpen&&!pend;
+  const calcBtn=l=>free?`<button class="btn btn-g" data-act="open" data-i="${i}">${l}</button>`:'';
+  /* one state for the card: the pill, a short note under the date, the result cell and the action */
+  let pill=[TLBL[w.t],w.t], note='', acts='', tone='grey', lbl='صافي الاسترداد', val=w.net, sub='';
+  if(r&&r.s==='ok'){pill=['مسترد','part'];tone='blue';lbl='المبلغ المسترد';val=r.amt;note=fd(r.date)+' · '+MSHORT[r.m]+(r.exc?' · استرداد استثنائي':'');
+    if(r.less) sub=`<small>من أصل ${NW(F(w.net)+' ر.س')}</small>`;}
+  else if(r&&r.s==='pend'){pill=['قيد التحقق','pend'];tone='amber';lbl='المبلغ المرسل للمطابقة';val=r.amt;note='بانتظار المطابقة'+(r.exc?' · استرداد استثنائي':'');}
+  else if(reqOf(P.id)){note='غير متاح حالياً: لهذه الدفعة طلب استرداد معلّق';}
+  else if(P.review){note='غير متاح حالياً: استرداد سابق من الدفعة غير مرتبط بأسبوع';acts=free?`<button class="btn btn-g" data-act="prefund" data-p="${P.id}">استرداد مبلغ الدفعة</button>`:'';}
+  else if(w.share<=0){note='قيمة الأسبوع صفر ولا مبلغ يُسترد';}
+  else if(w.net<=0){tone='pink';lbl='لا استرداد';note='الحضور ثلاثة أيام فأكثر';
+    acts=free?`<button class="btn btn-o btn-exc" data-act="openexc" data-i="${i}" id="exc-${i}">استرداد استثنائي</button>`:'';}
+  else if(pend){note='يُتاح الاسترداد بعد مطابقة العملية المعلّقة';}
+  else if(activeOpen&&!isOpen){note='يُتاح بعد إكمال الاسترداد المفتوح أو إغلاقه';}
+  else{tone='green';acts=`<button class="btn btn-p" data-act="open" data-i="${i}">استرداد هذا الأسبوع</button>`;}
+  if(isOpen&&!r) acts=`<span class="wk-picked">✓ ${excElig&&S.exc?'محدد للاسترداد الاستثنائي':'محدد للاسترداد'}</span>`;
   let panel='';
   if(r&&r.s==='pend'){
     const tab=r.m==='tabby';
@@ -1816,34 +2106,48 @@ function week(w,i){
     </div>`;
   }
   const cls=['wk',r&&r.s==='ok'?'done':'',(w.net<=0||P.review)&&!r?'na':'',isOpen?'open':'',r&&r.s==='pend'?'pend':''].join(' ');
-  const net=r?r.amt:w.net;
   return `<article class="${cls}" id="wk-${i}">
-    <div class="wk-info"><div class="wk-top"><h3>${NW(w.d)}</h3><span class="pill ${w.t}">${TLBL[w.t]}</span></div>
-      <dl class="mets"><div><dt>قيمة الأسبوع</dt><dd>${R(w.share)}</dd></div><div><dt>أيام الحضور</dt><dd>${w.att}</dd></div><div><dt>خصم الحضور</dt><dd>${RN(w.ded)}</dd></div></dl></div>
-    <div class="wk-side"><div class="net"><span>${r&&r.s==='ok'?'المبلغ المسترد':r?'المبلغ المرسل للمطابقة':'صافي الاسترداد'}</span><strong>${R(net)}</strong>${r&&r.less?`<small>من أصل ${F(w.net)}</small>`:''}</div>
-      <div class="act">${act}</div></div>
+    <div class="wk-h"><div class="wk-title"><div class="wk-tl"><h3>${NW(w.d)}</h3><span class="pill ${pill[1]}">${pill[0]}</span></div>${note?`<span class="wk-note">${note}</span>`:''}</div>
+      ${acts?`<div class="wk-acts">${acts}</div>`:''}</div>
+    <dl class="wk-strip"><div><dt>قيمة الأسبوع</dt><dd>${R(w.share)}</dd></div><div><dt>أيام الحضور</dt><dd>${attTxt(w.att)}</dd></div><div><dt>خصم الحضور</dt><dd>${RN(w.ded)}</dd></div>
+      <div class="wk-res t-${tone}"><dt>${lbl}</dt><dd>${R(val)}${sub}</dd></div></dl>
     ${panel}
   </article>`;
 }
 /* a result message belongs to one payment and is shown with that payment only */
 const bnOf=()=>S.banner&&(S.banner.pid===undefined||S.banner.pid===S.pid)?S.banner:null;
-function cfmAmtOk(w){const a=S.less?num(S.amt):w.net; return isFinite(a)&&a>0&&(S.less?a<w.net:true);}
-function cfmWhy(w){
-  if(!S.less||cfmAmtOk(w)) return '';
+function cfmAmtOk(w,excMax){
+  if(S.exc){const a=num(S.amt); return isFinite(a)&&a>0&&a<=excMax+0.001;}
+  const a=S.less?num(S.amt):w.net; return isFinite(a)&&a>0&&(S.less?a<w.net:true);
+}
+function cfmWhy(w,excMax){
+  if(S.exc){
+    if(cfmAmtOk(w,excMax)) return '';
+    if(!String(S.amt||'').trim()) return 'يتفعّل زر التأكيد بعد إدخال مبلغ أكبر من 0 وحتى '+F(excMax)+' ر.س.';
+    const a=num(S.amt);
+    if(isFinite(a)&&a>excMax) return 'المبلغ يتجاوز الحد الأقصى ('+F(excMax)+' ر.س). يُدخل مبلغ لا يتجاوز الحد.';
+    return 'المبلغ غير صالح. يُدخل مبلغ أكبر من صفر وحتى '+F(excMax)+' ر.س.';
+  }
+  if(!S.less||cfmAmtOk(w,excMax)) return '';
   if(!String(S.amt||'').trim()) return 'يتفعّل زر التأكيد بعد إدخال مبلغ أقل من '+F(w.net)+' ر.س.';
   const a=num(S.amt);
   if(isFinite(a)&&a>=w.net) return 'المبلغ يساوي أو يتجاوز المحسوب ('+F(w.net)+' ر.س). يُدخل مبلغ أقل أو يُلغى خيار المبلغ الأقل.';
   return 'المبلغ غير صالح. يُدخل مبلغ أكبر من صفر وأقل من '+F(w.net)+' ر.س.';
 }
-function cfmLabel(w){
-  const a=S.less?num(S.amt):w.net;
-  return cfmAmtOk(w)?'تأكيد استرداد '+F(a)+' ر.س':'تأكيد استرداد الأسبوع';
+function cfmBtnLabel(w,excMax){
+  if(S.exc) return cfmAmtOk(w,excMax)?'مراجعة وتأكيد استرداد '+F(num(S.amt))+' ر.س':'مراجعة وتأكيد الاسترداد الاستثنائي';
+  if(S.less) return cfmAmtOk(w,excMax)?'مراجعة وتأكيد استرداد '+F(num(S.amt))+' ر.س':'مراجعة وتأكيد الاسترداد';
+  return 'مراجعة وتأكيد الاسترداد';
+}
+function cfmLabel(w,excMax){
+  const a=S.exc||S.less?num(S.amt):w.net;
+  return cfmAmtOk(w,excMax)?'تأكيد استرداد '+F(a)+' ر.س':'تأكيد استرداد الأسبوع';
 }
 function weeksArea(){
   const P=DB.PAY[S.pid], W=wkOf(P,S.kid);
   const bn=bnOf(), pz=RF||S.origin==='pays';
   const b=bn?`<div class="alert ${bn.k}" role="status">${bn.k==='ok'?I.ok:bn.k==='pend'?I.clock:I.info}<span>${bn.t}${bn.k!=='info'?`<button class="lnk" data-act="tofile" id="tofile">${pz?'العودة إلى المدفوعات':'العودة إلى ملف ولي الأمر'}</button>`:''}</span><button class="x" data-act="dismiss" aria-label="إغلاق الرسالة">✕</button></div>`:'';
-  return b+`<div class="wk-cap"><span>${wkLbl(W.length)}</span><span>قيمة الأسبوع ${F(W.length?W[0].share:0)} ر.س${W.length>1&&W[W.length-1].share!==W[0].share?' والأخير '+F(W[W.length-1].share)+' ر.س':''}</span></div>`+W.map(week).join('');
+  return b+`<div class="wk-cap"><span>${wkLbl(W.length)}</span></div>`+W.map(week).join('');
 }
 function payCard(P){const g=DB.G[P.gid];
   return `<section class="card paycard ${S.payOpen?'is-open':''}" data-stick>
@@ -1884,25 +2188,24 @@ function refundSideHTML(P){
   const W=wkOf(P,S.kid), pend=pendOf(S.pid);
   if(S.open===null||!W[S.open]){
     if(pend) return `<section class="card rf-calc-card" id="rf-panel"><div class="rf-empty is-pend">${I.clock}<span>في هذه الدفعة استرداد بمبلغ <b>${NW(F(pend[1].amt)+' ر.س')}</b> قيد التحقق. تُسجَّل نتيجة المطابقة في بطاقة الأسبوع أولاً.</span></div></section>`;
-    return `<section class="card rf-calc-card" id="rf-panel"><div class="rf-empty">${I.info}<span>اختيار أسبوع من القائمة لعرض حسبته</span></div></section>`;
+    return `<section class="card rf-calc-card" id="rf-panel"><div class="rf-empty">${I.info}<span>اختيار أسبوع من القائمة لاسترداده</span></div></section>`;
   }
-  const w=W[S.open], can=isWeekRefundable(P,w,S.open);
-  const invHTML=`<dl class="rf-inv">
-    <div><dt>قيمة الأسبوع</dt><dd>${R(w.share)}</dd></div>
-    <div><dt>أيام الحضور</dt><dd>${attTxt(w.att)}</dd></div>
-    <div><dt>خصم الحضور</dt><dd>${RN(w.ded)}</dd></div>
-    <div class="rf-inv-sep" aria-hidden="true"></div>
-    <div class="rf-inv-net${can?'':' is-na'}"><dt>صافي الاسترداد</dt><dd>${R(w.net)}</dd></div>
-  </dl>
-  <span class="calc">خصم الحضور 150 ر.س عن كل يوم حضور ولا يُسترد شيء عند حضور ثلاثة أيام فأكثر.</span>`;
-  if(!can){
+  const w=W[S.open], can=isWeekRefundable(P,w,S.open), excElig=isWeekExceptionEligible(P,w,S.open), excMax=excElig?excMaxOf(P,w):0;
+  const inExc=excElig&&S.exc;
+  const liveOk=(inExc||S.less)&&cfmAmtOk(w,excMax);
+  const netLbl=inExc&&liveOk?'مبلغ الاسترداد الاستثنائي':S.less&&liveOk?'المبلغ المراد استرداده':'صافي الاسترداد';
+  const netVal=liveOk?num(S.amt):w.net;
+  const invHTML=inExc?'':`<dl class="rf-inv">
+    <div class="rf-inv-net${can||inExc?'':' is-na'}"><dt id="rf-net-lbl">${netLbl}</dt><dd id="rf-net-val">${R(netVal)}</dd></div>
+  </dl>`;
+  if(!can&&!inExc){
     const why=reqOf(P.id)?'غير متاح حالياً: لهذه الدفعة طلب استرداد معلّق.'
       :P.review?`غير متاح حالياً: في الدفعة استرداد سابق غير مرتبط بأسبوع. يُسترد منها من <button class="lnk" data-act="prefund" data-p="${P.id}">استرداد مبلغ الدفعة</button>.`
       :w.share<=0?'قيمة الأسبوع صفر ولا مبلغ يُسترد.'
-      :'هذا الأسبوع غير قابل للاسترداد لأن عدد أيام الحضور ثلاثة أيام فأكثر.';
+      :'غير قابل للاسترداد: الحضور ثلاثة أيام فأكثر.';
     return `<section class="card rf-calc-card" id="rf-panel">
       <div class="rf-calc-h"><h3 tabindex="-1" id="ph">أسبوع ${NW(w.d)}</h3><span class="pill ${w.t}">${TLBL[w.t]}</span></div>
-      <div class="rf-calc-b">${invHTML}<div class="rf-na-box" id="rf-na-why">${I.ban}<span>${why}</span></div><button class="btn btn-g" data-act="cancel">إغلاق</button></div>
+      <div class="rf-calc-b">${invHTML}<div class="rf-na-box${!reqOf(P.id)&&!P.review&&w.share>0?' fin':''}" id="rf-na-why">${I.ban}<span>${why}</span></div><div class="rf-acts">${excElig&&excMax>0?`<button class="btn btn-o" data-act="startexc" id="startexc">استرداد استثنائي</button>`:''}<button class="btn btn-g" data-act="cancel">إغلاق</button></div></div>
     </section>`;
   }
   const m=S.method||defRefMethod(P);
@@ -1910,13 +2213,18 @@ function refundSideHTML(P){
     <div class="rf-calc-h"><h3 tabindex="-1" id="ph">أسبوع ${NW(w.d)}</h3><span class="pill ${w.t}">${TLBL[w.t]}</span></div>
     <div class="rf-calc-b">
       ${invHTML}
-      <div class="sep"></div>
+      ${inExc?`<div class="rf-exc-head"><span class="pill exc">استرداد استثنائي</span></div>
+      <div class="fld"><span>المبلغ (ر.س)</span>
+        <input class="inp" id="amt" value="${esc(S.amt)}" inputmode="decimal" dir="ltr" placeholder="حتى ${F(excMax)}" ${inv('amt')} aria-label="المبلغ">
+        ${E('amt')||`<span class="calc">الحد الأقصى ${F(excMax)} ر.س (${excMax<w.share?'المتبقي من الدفعة':'كامل قيمة الأسبوع'}).</span>`}
+      </div>`
+      :`<div class="sep"></div>
       <label class="chk"><input type="checkbox" id="less" ${S.less?'checked':''}> استرداد مبلغ أقل من المحسوب</label>
       ${S.less?`<div class="fld"><span>مبلغ الاسترداد (ر.س)</span>
         <input class="inp" id="amt" value="${esc(S.amt)}" inputmode="decimal" dir="ltr" placeholder="أقل من ${F(w.net)}" ${inv('amt')} aria-label="مبلغ الاسترداد">
         ${E('amt')||`<span class="calc">يُدخل مبلغ أكبر من صفر وأقل من ${F(w.net)} ر.س وهو المبلغ المحسوب.</span>`}
-      </div>
-      <label class="fld"><span>سبب استرداد مبلغ أقل (مطلوب)</span><textarea class="inp" id="note" ${inv('note')} placeholder="مثال: اتفاق مع ولي الأمر">${esc(S.note)}</textarea>${E('note')}</label>`:''}
+      </div>`:''}`}
+      <label class="fld"><span>سبب الاسترداد (مطلوب)</span><textarea class="inp" id="note" ${inv('note')} placeholder="${inExc?'مثال: قرار إدارة النادي':'مثال: انسحاب المتدرب أو اتفاق مع ولي الأمر'}">${esc(S.note)}</textarea>${E('note')}</label>
       <div class="sep"></div>
       <div class="fld">
         <span>طريقة الاسترداد</span>
@@ -1930,8 +2238,8 @@ function refundSideHTML(P){
       </div>
       ${m==='bank'?`<div class="fld"><span>إيصال التحويل (مطلوب)</span>${rcpHTML(S.rfile,'rcp','rfile')}${E('rfile')}</div>`:''}
       <div class="rf-acts">
-        <button class="btn btn-p" id="cfm-btn" data-act="askconfirm" ${busyHere()||!cfmAmtOk(w)?'disabled':''}>${busyHere()?'<span class="spin"></span> جاري الإرسال إلى بوابة الدفع…':'مراجعة وتأكيد الاسترداد'}</button>
-        <span class="calc" id="cfm-why"${cfmWhy(w)?'':' hidden'}>${cfmWhy(w)}</span>
+        <button class="btn btn-p" id="cfm-btn" data-act="askconfirm" ${busyHere()||!cfmAmtOk(w,excMax)?'disabled':''}>${busyHere()?'<span class="spin"></span> جاري الإرسال إلى بوابة الدفع…':cfmBtnLabel(w,excMax)}</button>
+        <span class="calc" id="cfm-why"${cfmWhy(w,excMax)?'':' hidden'}>${cfmWhy(w,excMax)}</span>
         <button class="btn btn-g" data-act="cancel" ${busyHere()?'disabled':''}>إلغاء</button>
       </div>
     </div>
@@ -1946,7 +2254,7 @@ function refundHTML(){
           ${refundPayCard(P)}
         </div>
         <div class="rf-wks">
-          ${rfStep(2,'الأسابيع في هذه الدفعة','اختيار أسبوع لعرض حسبته')}
+          ${rfStep(2,'الأسابيع في هذه الدفعة','اختيار أسبوع لاسترداده')}
           <section class="card">
             <div class="wk-sec-h"><h2>${DB.KID[S.kid].n}</h2><p class="sub">استرداد مبلغ أسبوع واحد من هذه الدفعة ويُحسب من قيمة الأسبوع وأيام الحضور.</p>
               ${P.lines.filter(l=>l.weeks.length).length>1?`<label class="fld kidpick"><span>في هذه الدفعة أكثر من ابن. الأسابيع المعروضة للابن:</span><select class="inp" id="kidpick">${P.lines.filter(l=>l.weeks.length).map(l=>`<option value="${l.kid}"${l.kid===S.kid?' selected':''}>${DB.KID[l.kid].n}</option>`).join('')}</select></label>`:''}
@@ -1955,81 +2263,156 @@ function refundHTML(){
           </section>
         </div>
         <div class="rf-side" data-stick>
-          ${rfStep(3,'الحسبة وتنفيذ الاسترداد')}
+          ${rfStep(3,'تنفيذ الاسترداد')}
           ${refundSideHTML(P)}
         </div>
         ${log?`<div class="rf-log">${log}</div>`:''}
       </div>`;
 }
 
-/* ---------- refund of a payment amount (page that exists today) ---------- */
-/* as the dashboard does: the day price is rounded first, then the attended days are taken off the child's share; only the chosen children count */
-function pfRows(P){return P.lines.map(l=>{
-  const days=l.weeks.length?spanDays(lnFrom(l),lnTo(l)):l.days, entered=latin(S.f['pa.'+l.kid]).trim();
+/* ---------- refund of a payment amount (partial refund: fixed 150/day, 3+ days non-refundable, admin exception) ---------- */
+function pfTrainingDays(line){
+  const count=(from,to)=>{
+    let total=0;
+    for(let date=D(from), end=D(to);date<=end;date.setDate(date.getDate()+1)){
+      if(date.getDay()<=3) total++;
+    }
+    return total;
+  };
+  return line.weeks.length
+    ?line.weeks.reduce((total,entry)=>total+count(WEEKS[entry.w].a,WEEKS[entry.w].b),0)
+    :count(lnFrom(line),lnTo(line));
+}
+function pfRows(P){const payRoom=r2(Math.max(0,P.paid-refSum(P.id)-heldSum(P.id))); return P.lines.map(l=>{
+  const days=pfTrainingDays(l), entered=latin(S.f['pa.'+l.kid]).trim();
   const att=/^\d+$/.test(entered)&&Number(entered)<=days?Number(entered):null;
-  /* An invalid visible entry has no refund quote. A valid quote never exceeds the child's remaining payment. */
-  const rate=r2(l.amount/days), cost=att===null?null:r2(rate*att), prev=kidRef(P.id,l.kid), room=r2(Math.max(0,l.amount-prev));
-  return {l,days,att,rate,cost,room,on:S.f['ps.'+l.kid]!==false,ref:cost===null?null:r2(Math.min(room,Math.max(0,l.amount-cost-prev)))};
+  /* Fixed daily rate 150.00; 3+ days attended = non-refundable (0.00) unless admin exception is opened. */
+  const rate=DAY_PRICE, prev=kidRef(P.id,l.kid), room=r2(Math.max(0,l.amount-prev)), excCap=r2(Math.min(room,payRoom));
+  const noRef=att!==null&&att>=3, on=S.f['ps.'+l.kid]!==false;
+  const excOn=on&&noRef&&excCap>0&&!!S.f['pe.'+l.kid];
+  const excAmt=excOn?num(S.f['pea.'+l.kid]):NaN;
+  const excValid=excOn&&isFinite(excAmt)&&excAmt>0&&excAmt<=excCap+0.001;
+  const cost=att===null?null:noRef?room:r2(Math.min(room,DAY_PRICE*att));
+  const ref=att===null?null:noRef?(excOn?(excValid?r2(excAmt):0):0):r2(Math.min(room,Math.max(0,l.amount-cost-prev)));
+  /* Normal refund max is the computed amount; full child share is allowed only in admin exception. */
+  const effRoom=att===null?0:noRef?(excOn?excCap:0):ref;
+  return {l,days,att,rate,cost,room,excCap,effRoom,noRef,excOn,excAmt,excValid,on,ref};
 });}
 const refundQuoteAmount=value=>value===null?'—':R(value);
 /* the refund is split between the chosen children in halalas, by what is refundable for each, and adds up to the amount exactly */
-function pfAlloc(T,v){const sel=T.sel, tot=Math.round(v*100), cap=sel.map(x=>Math.round(x.room*100)); let w=sel.map(x=>Math.round(x.ref*100)); if(!w.some(n=>n>0)) w=cap.slice();
+function pfAlloc(T,v){const sel=T.sel, tot=Math.round(v*100), cap=sel.map(x=>Math.round(x.effRoom*100)); let w=sel.map(x=>Math.round((x.ref||0)*100)); if(!w.some(n=>n>0)) w=cap.slice();
   const sw=w.reduce((a,n)=>a+n,0)||1, out=sel.map((x,i)=>Math.min(cap[i],Math.floor(tot*w[i]/sw))); let left=tot-out.reduce((a,n)=>a+n,0);
   for(let i=sel.length-1;left>0&&i>=0;i--){const add=Math.min(left,cap[i]-out[i]); out[i]+=add; left-=add;}
   return Object.fromEntries(sel.map((x,i)=>[x.l.kid,out[i]/100]));}
 function pfTot(P){
   const rows=pfRows(P), sel=rows.filter(x=>x.on), invalid=sel.find(x=>x.att===null);
-  const max=Math.max(0,Math.min(r2(P.paid-refSum(P.id)-heldSum(P.id)),r2(sel.reduce((a,x)=>a+x.room,0))));
+  const max=Math.max(0,Math.min(r2(P.paid-refSum(P.id)-heldSum(P.id)),r2(sel.reduce((a,x)=>a+x.effRoom,0))));
   const sug=invalid?null:Math.min(max,r2(sel.reduce((a,x)=>a+x.ref,0)));
-  return {rows,sel,invalid,max,sug,cost:invalid?null:r2(sel.reduce((a,x)=>a+x.cost,0)),
-    rate:sel.length?r2(sel.reduce((a,x)=>a+x.rate,0)/sel.length):0};
+  const excRow=sel.find(x=>x.excOn), excKid=excRow?excRow.l.kid:'';
+  const hasExc=!!excKid, allExc=sel.length>0&&sel.every(x=>x.excOn);
+  const allNoRefNoExc=sel.length>0&&!invalid&&sel.every(x=>x.noRef&&!x.excOn);
+  return {rows,sel,invalid,max,sug,cost:invalid?null:r2(sel.reduce((a,x)=>a+x.cost,0)),rate:DAY_PRICE,excKid,hasExc,allExc,allNoRefNoExc};
 }
 const reqOf=pid=>DB.LREF.find(l=>l.pid===pid&&l.s==='req');
 const paDef=l=>String(l.weeks.length?l.weeks.reduce((x,w)=>x+w.att,0):l.att);
 /* each chosen child's part of the typed amount, shown before anything is saved or carried out */
-function pfSplitIn(P){const T=pfTot(P);
-  if(T.invalid) return 'يظهر المبلغ المقترح والتوزيع بعد تصحيح أيام الحضور.';
-  const v=num(S.f.pamt), what=S.f.pauto==='a'?'أيام الحضور':'المتدربين المحدَّدين', pre=!S.f.pauto?'':S.f.pkeep?'بقي مبلغ الاسترداد كما تم حفظه في الطلب <b>'+NW(F(v)+' ر.س')+'</b> بعد تعديل '+what+' والمقترح الآن '+NW(F(T.sug)+' ر.س')+'. ':'تغيّر مبلغ الاسترداد إلى المقترح <b>'+NW(F(T.sug)+' ر.س')+'</b> بعد تعديل '+what+'. ';
-  if(!T.sel.length) return pre+'يُحدَّد متدرب واحد على الأقل ليظهر نصيبه من المبلغ.';
-  if(!(v>0&&v<=T.max+0.001)) return pre+'يظهر هنا نصيب كل متدرب بعد إدخال مبلغ لا يتجاوز الحد الأقصى.';
-  if(T.sel.length===1){const out=T.rows.filter(x=>!x.on).map(x=>DB.KID[x.l.kid].n); return pre+'هذا المبلغ كله من اشتراك <b>'+DB.KID[T.sel[0].l.kid].n+'</b>'+(out.length?' ولا شيء منه من اشتراك '+out.join(' و'):'')+'.';}
-  const al=pfAlloc(T,r2(v)); return pre+'نصيب كل متدرب من هذا المبلغ: '+T.sel.map(x=>`<b>${DB.KID[x.l.kid].n}</b> ${NW(F(al[x.l.kid])+' ر.س')}`).join('، ')+'. '+(v>T.sug+0.001?'المبلغ أعلى من المقترح: يُوزَّع بنسبة القابل للاسترداد لكل منهم ولا يتجاوز نصيب أي متدرب المتبقي مما دُفع عنه وما زاد يُضاف إلى من بقي له متسع.':'يُوزَّع بنسبة القابل للاسترداد لكل منهم ويتغير بتغيير أيام الحضور أو المتدربين المحدَّدين.');}
+function pfSplitIn(P){
+  const T=pfTot(P), v=num(S.f.pamt);
+  const what=S.f.pauto==='a'?'أيام الحضور':'المتدربين المحدَّدين';
+  const kept=S.f.pauto&&S.f.pkeep?'بقي مبلغ الطلب المعلّق محفوظاً بعد تعديل '+what+'. ':'';
+  if(T.rows.length<2||T.invalid||T.hasExc||!(v>0&&v<=T.max+0.001)) return kept;
+  if(T.sel.length===1) return kept+'هذا المبلغ كله من اشتراك <b>'+DB.KID[T.sel[0].l.kid].n+'</b>.';
+  const allocation=pfAlloc(T,r2(v));
+  return kept+'نصيب كل متدرب: '+T.sel.map(x=>NW(`<b>${DB.KID[x.l.kid].n}</b> ${pfMoney(allocation[x.l.kid])}`)).join('، ')+'.';
+}
 const RLHEAD=`<div class="rl-row rl-th" role="row"><span>التاريخ والدفعة</span><span>الابن والأسبوع</span><span>المبلغ</span><span>الحالة</span><span>الطريقة</span></div>`;
 /* what was refunded, asked for or refused on this one payment, with its reason and reference */
 function payLog(P){const log=logOf(P.gid).filter(l=>l.pid===P.id), fb=fbAt('plog'); if(!log.length&&!fb) return '';
   return `<section class="card fsec" id="sec-plog"><div class="sec-h"><h2>سجل استرداد هذه الدفعة</h2><span class="cnt">${log.length}</span></div>${fb?`<div class="sec-fb">${fb}</div>`:''}
     ${log.length?`<div role="table">${RLHEAD}${log.map(logRow).join('')}</div>`:''}</section>`;}
-/* the attended days are typed: the page follows each key without being redrawn, so a press on a button right after is not lost */
-function pfLive(){const P=DB.PAY[S.pid], T=pfTot(P), set=(id,h)=>{const el=stNew.querySelector('#'+id); if(el) el.innerHTML=h;};
-  T.rows.forEach(x=>set('pr-'+x.l.kid,refundQuoteAmount(x.ref))); set('pt-rate',R(T.rate)); set('pt-cost',refundQuoteAmount(T.cost)); set('pt-sug',refundQuoteAmount(T.sug));
-  const a=stNew.querySelector('#'+fid('pamt')); if(a&&a.value!==S.f.pamt){a.value=S.f.pamt;a.removeAttribute('aria-invalid');const er=a.parentElement.querySelector('.ferr-in'); if(er) er.remove();}
-  set('pfsplit',pfSplitIn(P)); fit();}
+function pfRowExtra(x,blk,excKid){
+  if(!x.on||!x.noRef) return '';
+  const kid=x.l.kid, multi=DB.PAY[S.pid].lines.length>1;
+  if(x.excOn&&!blk) return `<div class="rc-exc-box" id="pfexc-box-${kid}">
+      <div class="rc-exc-h"><span class="pill exc">استرداد استثنائي</span>${multi?'<span class="rc-exc-note">لابن واحد في كل عملية</span>':''}<button type="button" class="btn btn-sm btn-g" data-act="pfexcoff" data-k="${kid}" id="pfexcoff-${kid}">إلغاء الاستثناء</button></div>
+      <label class="fld"><span>مبلغ الاسترداد (ر.س) *</span><input class="inp" id="${fid('pea.'+kid)}" data-f="pea.${kid}" inputmode="decimal" dir="ltr" value="${esc(S.f['pea.'+kid]??'')}"${av('pea.'+kid)}>${Er('pea.'+kid)}<span class="calc pf-bound rc-exc-cap">الحد الأقصى ${pfMoney(x.excCap)}</span></label>
+      <label class="fld"><span>سبب الاسترداد (مطلوب)</span><textarea class="inp" id="${fid('pen.'+kid)}" data-f="pen.${kid}" placeholder="مثال: قرار إدارة النادي"${av('pen.'+kid)}>${esc(S.f['pen.'+kid]??'')}</textarea>${Er('pen.'+kid)}</label>
+    </div>`;
+  const control=blk||excKid||x.excCap<=0?'':`<button type="button" class="btn btn-sm btn-o" data-act="pfexc" data-k="${kid}" id="pfexc-${kid}">استرداد استثنائي</button>`;
+  return `<div class="rc-na-bar"><div class="state no fin">${I.ban}<span>لا استرداد (الحضور ثلاثة أيام فأكثر)</span></div>${control}</div>`;
+}
+const pfMoney=value=>value===null?'—':`<span class="pf-amount">${R(value)}</span>`;
+const pfAmtHint=T=>'الحد الأقصى '+F(T.max)+' ر.س';
+/* the line under the amount field follows what is typed: it turns into the reason as soon as the amount passes the limit */
+function pfAmtLive(T){const h=stNew.querySelector('#pamt-hint'); if(!h) return; const v=num(S.f.pamt), over=isFinite(v)&&v>T.max+0.001;
+  h.textContent=over?'المبلغ أعلى من الحد الأقصى '+F(T.max)+' ر.س':pfAmtHint(T); h.classList.toggle('is-over',over);}
+const pfShowExecution=T=>T.hasExc||(!T.allNoRefNoExc&&(T.invalid||!T.sel.length||T.max>0));
+const pfQuote=x=>x.noRef?'—':pfMoney(x.ref);
+function pfSummary(T){
+  const tile=(label,id,value,main=false)=>`<div class="tile${main?' main':''}"><dt>${label}</dt><dd id="${id}">${pfMoney(value)}</dd></div>`;
+  /* the exception amount is the field itself, and a payment with nothing refundable has nothing to sum */
+  if(T.hasExc||T.allNoRefNoExc) return '';
+  const eligible=T.sel.filter(x=>x.att!==null&&!x.noRef);
+  const discount=T.invalid||!eligible.length?null:eligible.reduce((sum,x)=>sum+x.att*DAY_PRICE,0);
+  return `<dl class="rc-sum">${tile('خصم الحضور','pt-cost',discount)}${tile('المبلغ المقترح للاسترداد','pt-sug',T.sug,true)}</dl>`;
+}
+function pfRequest(rq,inline=false){
+  if(!rq) return '';
+  const del=`<button class="lnk danger" data-act="reqdel" data-o="${rq.o}" id="${inline?'reqdel-inline':'reqdel'}">حذف الطلب</button>`;
+  return inline
+    ?`<div class="sec-fb"><p class="fhint">لهذه الدفعة طلب استرداد معلّق. ${del}</p></div>`
+    :`<div class="sec-fb"><div class="alert info" id="reqnote">${I.info}<span>لهذه الدفعة طلب استرداد معلّق محفوظ في ${NW(fd(rq.date))}: <b>${NW(F(rq.amt)+' ر.س')}</b> (${MSHORT[rq.m]}). ${del}</span></div></div>`;
+}
+function pfLive(opts={}){
+  const P=DB.PAY[S.pid], blk=pfBlock(P), T=pfTot(P);
+  const set=(id,h)=>{const el=stNew.querySelector('#'+id);if(el) el.innerHTML=h;};
+  T.rows.forEach(x=>{
+    set('pr-'+x.l.kid,pfQuote(x));
+    if(!opts.keepExtra) set('pe-'+x.l.kid,pfRowExtra(x,blk,T.excKid));
+  });
+  set('pf-summary',pfSummary(T));
+  const execution=stNew.querySelector('#pf-execution'), show=!!pfShowExecution(T);
+  execution.hidden=!show;
+  const req=S.f.req?reqOf(P.id):null;
+  set('pf-inline',show?'':pfRequest(!blk&&req,true));
+  const a=stNew.querySelector('#'+fid('pamt'));
+  if(a&&a.value!==S.f.pamt){
+    a.value=S.f.pamt;a.removeAttribute('aria-invalid');
+    const er=a.parentElement.querySelector('.ferr-in');if(er) er.remove();
+  }
+  pfAmtLive(T);
+  set('pfsplit',pfSplitIn(P));
+  fit();stick();
+}
 function prefundHTML(){
   const P=DB.PAY[S.pid], T=pfTot(P), ms=refMethods(P), m=S.f.pmethod, rq=S.f.req?DB.LREF.find(l=>l.o===S.f.req&&l.s==='req'):null, blk=pfBlock(P);
+  const split=T.rows.length>1, rowClass=split?'pf-row has-share':'pf-row', show=pfShowExecution(T);
   return head('استرداد مبلغ الدفعة','استرداد دفعة '+L('#'+P.id))+`
   <div class="p-grid">
     ${payCard(P)}
     <div class="fstack">
-      <section class="card fsec"><div class="sec-h"><h2>حساب الاسترداد الجزئي</h2><p class="sub">المبلغ المقترح هو اشتراك كل متدرب محدد بعد خصم أيام حضوره.</p></div>
-        <div role="table"><div class="rc-row rc-th" role="row"><span>المتدرب</span><span>نوع الاشتراك</span><span>الفترة</span><span>إجمالي الأيام</span><span>أيام الحضور</span><span>سعر اليوم</span><span>القابل للاسترداد</span></div>
-        ${T.rows.map(x=>`<div class="rc-row" role="row"><label class="rc-pick"><i>المتدرب</i><input type="checkbox" data-f="ps.${x.l.kid}" data-r id="${fid('ps.'+x.l.kid)}"${x.on?' checked':''}><b>${DB.KID[x.l.kid].n}</b></label><span><i>نوع الاشتراك</i>${x.l.label}</span><span><i>الفترة</i>${NW(rng(lnFrom(x.l),lnTo(x.l)))}</span><span><i>إجمالي الأيام</i>${x.days}</span>
-          <label><i>أيام الحضور</i><input class="inp" id="${fid('pa.'+x.l.kid)}" data-f="pa.${x.l.kid}" inputmode="numeric" dir="ltr" value="${esc(S.f['pa.'+x.l.kid]??'')}" aria-label="أيام الحضور" ${inv('pa.'+x.l.kid)}>${Er('pa.'+x.l.kid)}</label>
-          <span><i>سعر اليوم</i><span class="c-a">${R(x.rate)}</span></span><span><i>القابل للاسترداد</i><span class="c-a" id="pr-${x.l.kid}">${refundQuoteAmount(x.ref)}</span></span></div>`).join('')}</div>
-        ${Er('pkids')?`<div class="sec-fb">${Er('pkids')}</div>`:''}<dl class="rc-sum"><div class="tile"><dt>متوسط سعر اليوم</dt><dd id="pt-rate">${R(T.rate)}</dd></div><div class="tile"><dt>تكلفة الحضور</dt><dd id="pt-cost">${refundQuoteAmount(T.cost)}</dd></div><div class="tile main"><dt>المبلغ المقترح للاسترداد</dt><dd id="pt-sug">${refundQuoteAmount(T.sug)}</dd></div></dl>
+      <section class="card fsec" id="pf-calculation"><div class="sec-h"><h2>حساب الاسترداد الجزئي</h2><p class="sub">سعر اليوم ${pfMoney(DAY_PRICE)} ويُخصم عن كل يوم حضور.</p></div>
+        <div role="table"><div class="rc-row rc-th ${rowClass}" role="row"><span>المتدرب</span><span>نوع الاشتراك</span><span>الفترة</span><span>أيام التدريب</span><span>أيام الحضور</span>${split?'<span>القابل للاسترداد</span>':''}</div>
+        ${T.rows.map(x=>`<div class="rc-row ${rowClass}" role="row"><label class="rc-pick${T.hasExc&&!x.excOn?' is-dis':''}"><i>المتدرب</i><input type="checkbox" data-f="ps.${x.l.kid}" data-r id="${fid('ps.'+x.l.kid)}"${x.on?' checked':''}${T.hasExc?' disabled':''}><b>${DB.KID[x.l.kid].n}</b></label><span><i>نوع الاشتراك</i>${x.l.label}</span><span><i>الفترة</i>${NW(rng(lnFrom(x.l),lnTo(x.l)))}</span><span><i>أيام التدريب</i><bdi dir="ltr">${x.days}</bdi></span>
+          <label><i>أيام الحضور</i><input class="inp" id="${fid('pa.'+x.l.kid)}" data-f="pa.${x.l.kid}" inputmode="numeric" dir="ltr" max="${x.days}" value="${esc(S.f['pa.'+x.l.kid]??'')}" aria-label="أيام الحضور" ${inv('pa.'+x.l.kid)}>${Er('pa.'+x.l.kid)}</label>
+          ${split?`<span class="pf-share"><i>القابل للاسترداد</i><span class="c-a" id="pr-${x.l.kid}">${pfQuote(x)}</span></span>`:''}
+          <div class="rc-extra" id="pe-${x.l.kid}">${pfRowExtra(x,blk,T.excKid)}</div></div>`).join('')}</div>
+        ${Er('pkids')?`<div class="sec-fb">${Er('pkids')}</div>`:''}<div class="pf-summary" id="pf-summary" aria-live="polite">${pfSummary(T)}</div>
+        <div class="pf-request-inline" id="pf-inline">${show?'':pfRequest(!blk&&rq,true)}</div>
       </section>
-      <section class="card fsec"><div class="sec-h"><h2>تنفيذ الاسترداد</h2></div>
+      <section class="card fsec" id="pf-execution"${show?'':' hidden'}><div class="sec-h"><h2>تنفيذ الاسترداد</h2></div>
         ${fbAt('pf')?`<div class="sec-fb">${fbAt('pf')}</div>`:''}
         ${blk?`<div class="sec-fb"><div class="alert info" role="status" id="pfblock">${I.info}<span>${blk}</span></div></div>`:''}
-        ${rq&&!blk?`<div class="sec-fb"><div class="alert info" id="reqnote">${I.info}<span>لهذه الدفعة طلب استرداد معلّق محفوظ في ${NW(fd(rq.date))}: <b>${NW(F(rq.amt)+' ر.س')}</b> (${MSHORT[rq.m]}). بياناته معبّأة أدناه ويُنفَّذ من «تنفيذ الاسترداد الآن». <button class="lnk danger" data-act="reqdel" data-o="${rq.o}" id="reqdel">حذف الطلب</button></span></div></div>`:''}
+        ${pfRequest(!blk&&rq)}
         <div class="fcard-b"><div class="fgrid">
-          ${inp('مبلغ الاسترداد (ر.س) *','pamt',{ltr:true,mode:'decimal',hint:'الحد الأقصى '+F(T.max)+' ر.س'+(P.lines.length>1?' وهو المتبقي مما دُفع عن المتدربين المحدَّدين.':'.')})}
-          ${sel('طريقة الاسترداد *','pmethod',ms.map(k=>[k,METHODS[k]]),{r:true,empty:'اختيار طريقة الاسترداد',cls:'c2 half-md',hint:m?MHINT[m]:'تتوفر «بطاقة الدفع» أو «تابي» فقط إذا كانت الدفعة مدفوعة بها.'})}
-          <p class="pf-split c3" id="pfsplit" role="status">${pfSplitIn(P)}</p>
+          ${T.hasExc?'':`<label class="fld"><span>مبلغ الاسترداد (ر.س) *</span><input class="inp" id="${fid('pamt')}" data-f="pamt" dir="ltr" inputmode="decimal" value="${esc(S.f.pamt??'')}"${av('pamt')}>${Er('pamt')}<span class="calc pf-bound" id="pamt-hint">${pfAmtHint(T)}</span></label>`}
+          ${sel('طريقة الاسترداد *','pmethod',ms.map(k=>[k,METHODS[k]]),{r:true,empty:'اختيار طريقة الاسترداد',cls:T.hasExc?'c3':'c2 half-md',hint:m?MHINT[m]:'تتوفر «بطاقة الدفع» أو «تابي» فقط إذا كانت الدفعة مدفوعة بها.'})}
           ${m==='bank'?`<div class="fld c3"><span>إيصال التحويل</span>${rcpHTML(S.f.prfile,'prcp',fid('prfile'),'مطلوب لتنفيذ الاسترداد. ')}${Er('prfile')}</div>`:''}
-          ${ta('سبب الانسحاب / ملاحظات','pnote',{cls:'c3'})}
+          ${T.allExc?'':ta('سبب الاسترداد (مطلوب)','pnote',{cls:'c3',ph:'مثال: انسحاب المتدرب'})}
+          <p class="pf-split c3" id="pfsplit" role="status">${pfSplitIn(P)}</p>
           <p class="fhint c3">يصبح المتدرب المحدد «ملغي» ويخرج من مجموعته ما لم تغطّه دفعة مكتملة أخرى.</p>
         </div></div>
-        <div class="fcard-f"><button class="btn btn-p" data-act="pfdo" id="pfdo"${blk?' disabled':''}>تنفيذ الاسترداد الآن</button><button class="btn btn-o" data-act="pfsave" id="pfsave"${blk?' disabled':''}>${rq?'تحديث الطلب المعلّق':'حفظ كطلب معلّق'}</button><button class="btn btn-g" data-act="tofile">رجوع</button></div>
+        <div class="fcard-f"><button class="btn btn-p" data-act="pfdo" id="pfdo"${blk?' disabled':''}>تنفيذ الاسترداد الآن</button><button class="btn btn-o" data-act="pfsave" id="pfsave"${blk||T.hasExc?' disabled':''}>${rq?'تحديث الطلب المعلّق':'حفظ كطلب معلّق'}</button><button class="btn btn-g" data-act="tofile">رجوع</button>${T.hasExc?'<p class="pf-exc-save-note" id="pfsave-note">الاسترداد الاستثنائي يُنفَّذ مباشرة ولا يُحفظ كطلب معلّق.</p>':''}</div>
       </section>
       ${payLog(P)}
     </div>
@@ -2165,9 +2548,9 @@ function sumInner(){const g=DB.G[S.gid], T=nvTot(), link=S.f.mode==='link';
   S.invoiceQuote=invoiceQuote(T);
   return `<div class="sec-h"><h2>ملخص الفاتورة</h2></div>
   <div class="sum-b">
-    <p class="sum-to"><span>ولي الأمر</span><b>${g.name}</b></p>
-    ${T.Ls.length?T.Ls.map(l=>`<div class="sum-l"><div><b>${DB.KID[l.kid].n}</b><small>${l.label}</small><small>${lnWhen(l)}</small>${l.auto?`<small class="s-auto">${ALBL[l.auto.k]}</small>`:''}</div><span class="c-a">${l.auto?R(l.table):(priceCh(l.base,l.table)?`<s>${F(l.table)}</s>`:'')+(l.base>0?R(l.base):'—')}</span></div>`).join(''):`<p class="sum-e">لم يُحدَّد أي ابن بعد.</p>`}
-    <dl class="tot"><div><dt>المجموع</dt><dd>${R(T.base)}</dd></div>${autoRows(T.Ls)}${T.c?`<div><dt>الخصم (${L(S.f.code)})</dt><dd>${RN(T.cd)}</dd></div>`:''}<div class="grand"><dt>الإجمالي</dt><dd>${R(T.total)}</dd></div></dl>
+    <p class="sum-to"><span>ولي الأمر:</span> <b>${g.name}</b></p>
+    ${T.Ls.length?T.Ls.map(l=>`<div class="sum-l"><div><b>${DB.KID[l.kid].n}</b><small>${l.label} · ${lnWhen(l)}</small>${l.auto?`<small class="s-auto">${ALBL[l.auto.k]}</small>`:''}</div><span class="c-a">${l.auto?R(l.table):(priceCh(l.base,l.table)?`<s>${F(l.table)}</s>`:'')+(l.base>0?R(l.base):'—')}</span></div>`).join(''):`<p class="sum-e">لم يُحدَّد أي ابن بعد.</p>`}
+    <dl class="tot">${T.base!==T.total?`<div><dt>المجموع</dt><dd>${R(T.base)}</dd></div>`:''}${autoRows(T.Ls)}${T.c?`<div><dt>الخصم (${L(S.f.code)})</dt><dd>${RN(T.cd)}</dd></div>`:''}<div class="grand"><dt>الإجمالي</dt><dd>${R(T.total)}</dd></div></dl>
     ${T.c&&!T.cOn&&T.Ls.length?`<p class="sum-n" id="codeoff">${T.Ls[0].pol==='staff'&&!T.Ls[0].auto?`لم يُحتسب كود الخصم: يُطبَّق على أول ابن في الفاتورة (${DB.KID[T.Ls[0].kid].n}) وهو مسجّل ضمن خصم الموظف ولا يجتمع معه كود خصم.`:`لم يُحتسب كود الخصم: يُطبَّق على أول ابن في الفاتورة (${DB.KID[T.Ls[0].kid].n}) وعليه ${ALBL[T.Ls[0].pol]||'خصم تلقائي'} ولا يجتمع خصمان على الابن نفسه.`}</p>`:T.c&&T.Ls.length>1?`<p class="sum-n">كود الخصم يُحتسب مرة واحدة، على أول ابن في الفاتورة.</p>`:''}
   </div>
   <div class="sum-a"><button class="btn btn-p" data-act="nvcreate" id="nvcreate">${link?'إنشاء الفاتورة وإرسال الرابط':'تسجيل الدفعة وإصدار الفاتورة'}</button><button class="btn btn-g" data-act="tofile">إلغاء</button></div>`;}
@@ -2191,11 +2574,11 @@ function pkHTML(K){const f=S.f,p=`k.${K.id}.`,on=!!f[p+'on'], pi=pendInv(K.id);
         <div class="wgrid">${list.map(w=>{const u=used.has(w.i), c=!!f[p+'w.'+w.i], dis=u||(full&&!c);
           return `<label class="wopt${c?' on':''}${dis?' dis':''}"><input type="checkbox" data-f="${p}w.${w.i}" data-r id="${fid(p+'w.'+w.i)}"${c?' checked':''}${dis?' disabled':''}><span>${w.s}</span>${u?'<small>مسجّل</small>':''}</label>`;}).join('')}</div>${Er(p+'weeks')}</div>`;}
     else{const pl=PLANS[t], from=okDate(f[p+'from'])?f[p+'from']:'';
-      pick=`<div class="pk-row">${inp('تاريخ البداية',p+'from',{type:'date',r:true})}${lockF('تاريخ النهاية',from?fd(addD(from,pl.d-1)):'—',pl.d+' يوماً')}</div>`;}
+      pick=`<div class="pk-row">${inp('تاريخ البداية',p+'from',{type:'date',r:true})}${lockF('تاريخ النهاية',from?fd(addD(from,pl.d-1)):'—',pl.d===7?'7 أيام':pl.d+' يوماً')}</div>`;}
     body=`<div class="pk-b2">
-      <div class="fld"><span id="${fid(p+'type')}-l">نوع الاشتراك</span><div class="seg3" role="radiogroup" aria-labelledby="${fid(p+'type')}-l">${[['weeks','بالأسابيع',''],['weekly','أسبوعي','7 أيام'],['monthly','شهري','30 يوماً']].map(([k,l,d])=>`<label class="${t===k?'on':''}"><input type="radio" name="${fid(p+'type')}" value="${k}" data-f="${p}type" data-r id="${fid(p+'type')}-${k}"${t===k?' checked':''}><span>${l}${d?` <small>(${d})</small>`:''}</span></label>`).join('')}</div></div>
+      <div class="fld"><span id="${fid(p+'type')}-l">نوع الاشتراك</span><div class="seg3" role="radiogroup" aria-labelledby="${fid(p+'type')}-l">${[['weeks','بالأسابيع',''],['weekly','أسبوعي',''],['monthly','شهري','']].map(([k,l,d])=>`<label class="${t===k?'on':''}"><input type="radio" name="${fid(p+'type')}" value="${k}" data-f="${p}type" data-r id="${fid(p+'type')}-${k}"${t===k?' checked':''}><span>${l}${d?` <small>(${d})</small>`:''}</span></label>`).join('')}</div></div>
       ${pick}
-      <div class="pk-row">${lockF('سعر الجدول',F(table)+' ر.س','من جدول الفرع')}${inp('السعر في الفاتورة (ر.س)',p+'amt',{ltr:true,mode:'decimal',live:'sum',pd:K.id})}</div>
+      <div class="pk-row">${lockF('سعر الجدول',F(table)+' ر.س','')}${inp('السعر في الفاتورة (ر.س)',p+'amt',{ltr:true,mode:'decimal',live:'sum',pd:K.id})}</div>
       ${nvOverlap(K)?`<p class="pk-warn" id="ov-${K.id}">${I.info}<span>تتداخل هذه المدة مع اشتراك مدفوع للابن حتى ${NW(fd(nvOverlap(K)))}. ${t==='weeks'?'تُراجَع الأسابيع المحددة':'يُقترح أن تبدأ في '+NW(fd(addD(nvOverlap(K),1)))} حتى لا يُدفع عن الأيام نفسها مرتين.</span></p>`:''}
       <div class="pd" id="pd-${K.id}">${pdHTML(K)}</div>
     </div>`;}
@@ -2229,7 +2612,7 @@ function newInvHTML(){
             <label class="opt ${link?'on':''}"><input type="radio" name="mode" value="link" data-f="mode" data-r id="f-mode-link" ${link?'checked':''}><span><b>رابط دفع لولي الأمر</b><small>يُرسل الرابط إلى ولي الأمر ويدفع من جواله بالطريقة التي يختارها.</small></span></label>
             <label class="opt ${!link?'on':''}"><input type="radio" name="mode" value="desk" data-f="mode" data-r id="f-mode-desk" ${!link?'checked':''}><span><b>دفع حضوري في الفرع</b><small>يُسجَّل المبلغ المستلم فوراً ويُضاف الاشتراك مباشرة.</small></span></label>
           </div>
-          ${link?`<div class="sendto">${I.send}<span>يُرسل الرابط إلى <b>${L(g.mobile)}</b> برسالة واتساب${g.email?` وإلى <b>${L(esc(g.email))}</b> بالبريد الإلكتروني`:''}.${first?` يبقى الرابط صالحاً حتى نهاية يوم ${NW(fd(first))} وهو بداية أول أسبوع في الفاتورة ويتوقف بعده.`:''}</span></div>
+          ${link?`<div class="sendto">${I.send}<span>يُرسل بواتساب إلى <b>${L(g.mobile)}</b>${g.email?' وبالبريد':''}${first?`، وصالح حتى ${NW(fd(first))}`:''}.</span></div>
           <div><span class="kw-cap">طرق الدفع المتاحة لولي الأمر في الرابط</span>
             <div class="chkrow"><label class="chk"><input type="checkbox" data-f="ocard" id="f-ocard" ${f.ocard?'checked':''}> البطاقة (مدى، فيزا، ماستركارد، Apple Pay)</label><label class="chk"><input type="checkbox" data-f="otabby" id="f-otabby" ${f.otabby?'checked':''}> تابي</label></div>${Er('offer')}</div>
           <div class="fgrid">${notes}</div>`
@@ -2284,7 +2667,7 @@ function ppTot(P){const code=P.code||S.pp.code, c=CODES[code], auto=r2(P.lines.r
 function payPageHTML(){
   const pp=S.pp, P=ppP(), g=DB.G[P.gid];
   const top=`<div class="pub-top"><b>نوادي الأجيال</b><span>نهتم بمن هم أهم</span></div>`;
-  const lines=P.lines.map(l=>`<div class="sum-l"><div><b>${DB.KID[l.kid].n}</b><small>${l.label}، ${NW(DB.KID[l.kid].branch)}</small><small>${lnWhen(l)}</small></div><span class="c-a">${R(l.auto?l.table:l.base)}</span></div>`).join('');
+  const lines=P.lines.map(l=>`<div class="sum-l"><div><b>${DB.KID[l.kid].n}</b><small>${NW(DB.KID[l.kid].branch)} · ${l.label} · ${lnWhen(l)}</small></div><span class="c-a">${R(l.auto?l.table:l.base)}</span></div>`).join('');
   const state=(ic,h,p)=>`<div class="pub">${top}<div class="pub-wrap"><section class="card pub-state">${ic}<h1>${h}</h1><p>${p}</p></section></div></div>`;
   if(pp.ok) return `<div class="pub">${top}<div class="pub-wrap"><section class="card pub-c pub-done"><span class="okmark">${I.check}</span><h1>تم الدفع بنجاح</h1><p>تم استلام مبلغ ${F(P.paid)} ر.س عن ${P.sample?'الفاتورة':'الفاتورة رقم '+P.id} وتم تفعيل الاشتراك.</p>
     <dl class="tot">${P.lines.map(l=>`<div><dt>${DB.KID[l.kid].n} · ${l.label}</dt><dd>${lnWhen(l)}</dd></div>`).join('')}</dl></section></div></div>`;
@@ -2301,7 +2684,7 @@ function payPageHTML(){
        :pp.code?`<div><span class="chipx">كود الخصم ${L(pp.code)} · ${CODES[pp.code].label}<button data-act="ppcodex" aria-label="إزالة كود الخصم" id="ppcodex">✕</button></span></div>`
        :pp.codeOpen?`<div class="coup"><div class="couprow"><input class="inp" id="ppcode" dir="ltr" placeholder="كود الخصم" aria-label="كود الخصم" value="${esc(pp.codeIn)}"${pp.codeErr?' aria-invalid="true"':''}><button class="btn btn-o" data-act="ppcode">تطبيق</button></div>${pp.codeErr?`<span class="ferr-in" role="alert">${I.info}${pp.codeErr}</span>`:''}</div>`
        :`<button class="addcode" data-act="ppcodeopen" id="ppcodeopen">إضافة كود خصم</button>`}
-      <dl class="tot"><div><dt>المجموع</dt><dd>${R(P.base)}</dd></div>${autoRows(P.lines)}${T.cOn?`<div><dt>الخصم</dt><dd>${RN(T.cd)}</dd></div>`:''}<div class="grand"><dt>الإجمالي</dt><dd>${R(T.total)}</dd></div></dl>
+      <dl class="tot">${P.base!==T.total?`<div><dt>المجموع</dt><dd>${R(P.base)}</dd></div>`:''}${autoRows(P.lines)}${T.cOn?`<div><dt>الخصم</dt><dd>${RN(T.cd)}</dd></div>`:''}<div class="grand"><dt>الإجمالي</dt><dd>${R(T.total)}</dd></div></dl>
     </section>
     <section class="card pub-c"><h2>طريقة الدفع</h2>
       ${one?`<div class="pub-static">${I.card}<div>${OPT[m][0]}<small>${OPT[m][1]}</small></div></div>`
@@ -2347,9 +2730,10 @@ function dlgHTML(){
     b=`<dl class="rf-dlg-sum">
       <div><dt>الابن</dt><dd>${DB.KID[d.kid].n}</dd></div>
       <div><dt>الأسبوع</dt><dd>${NW(w.d)}</dd></div>
+      ${d.exc?`<div><dt>نوع الاسترداد</dt><dd><span class="pill exc">استرداد استثنائي</span></dd></div>`:''}
       <div class="is-amt"><dt>المبلغ</dt><dd>${R(d.amt)}${d.less?`<small>أقل من المحسوب (${F(w.net)} ر.س)</small>`:''}</dd></div>
       <div><dt>طريقة الاسترداد</dt><dd>${METHODS[d.m]}${d.m==='bank'?'<small>إيصال التحويل مرفق</small>':''}</dd></div>
-      ${d.less&&d.note?`<div><dt>السبب</dt><dd>${esc(d.note)}</dd></div>`:''}
+      ${d.note?`<div><dt>السبب</dt><dd>${esc(d.note)}</dd></div>`:''}
     </dl>`;
     ft=`<button class="btn btn-p" data-act="confirm" id="dlg-rfcfm"${S.busy||S.flight?' disabled':''}>تأكيد استرداد ${F(d.amt)} ر.س</button><button class="btn btn-g" data-act="dlgx">تراجع</button>`;}
   if(d.t==='desk'&&DB.PAY[d.pid].st!=='wait'){const P=DB.PAY[d.pid]; h=`تسجيل دفع الفاتورة رقم ${P.id} حضورياً`;
@@ -2392,12 +2776,12 @@ function hint(){
   const s=S.screen, wait=gPays(S.gid).some(p=>p.st==='wait');
   if(RF){const bn=bnOf(), k=bn&&bn.k;
     if(s==='pays') return 'صفحة المدفوعات الموجودة اليوم. الجديد فيها زر «استرداد» في صف الدفعة: يفتح صفحة استرداد الأسبوع إذا كانت الدفعة بالأسابيع وصفحة استرداد مبلغ الدفعة الموجودة اليوم إذا لم تكن.';
-    if(s==='prefund') return 'صفحة استرداد مبلغ الدفعة الموجودة اليوم: يُحدَّد المتدربون وتُعدَّل أيام الحضور فيُحسب المبلغ المقترح ثم يُنفَّذ الاسترداد أو يُحفظ طلباً معلّقاً.';
+    if(s==='prefund') return 'صفحة استرداد مبلغ الدفعة: سعر اليوم 150.00 ر.س وبلا استرداد عند ثلاثة أيام حضور فأكثر مع خيار «استرداد استثنائي» وسبب الاسترداد مطلوب.';
     if(k==='ok') return 'تم تسجيل العملية. «العودة إلى المدفوعات» في رسالة التأكيد تعرض أثرها: حالة الدفعة تصبح «مسترد جزئياً» وينخفض الإيراد بمقدار المسترد.';
     if(k==='pend') return 'لم تصل نتيجة بوابة الدفع. يبقى الأسبوع «قيد التحقق» حتى تُسجَّل نتيجة المطابقة في بطاقته ويظهر في المدفوعات زر «مطابقة الاسترداد».';
     if(k==='info') return 'تم تسجيل الرفض فلم يتغير شيء في الدفعة والأسبوع متاح للاسترداد مرة أخرى.';
     if(pendOf(S.pid)) return pendOf(S.pid)[1].m==='tabby'?'في هذه الدفعة عملية قيد التحقق لدى تابي. لتجربة المطابقة: مفتاح «نتيجة بوابة الدفع» أعلى الصفحة يحدد هل ظهر الاسترداد لدى تابي («تأكيد فوري») أم لا ومفتاح «المدة منذ إرسال الطلب» يحدد هل مرّت 15 دقيقة.':'في هذه الدفعة عملية قيد التحقق. المطلوب: تسجيل نتيجة المطابقة في بطاقة الأسبوع.';
-    return 'صفحة استرداد الأسبوع: لكل أسبوع قيمته وأيام الحضور وصافي الاسترداد. «استرداد هذا الأسبوع» في أسبوع متاح ثم طريقة الاسترداد والتأكيد. مفتاح «نتيجة بوابة الدفع» أعلى الصفحة يعرض حالة تأخر النتيجة.';}
+    return 'صفحة استرداد الأسبوع: لكل أسبوع قيمته وأيام الحضور وصافي الاسترداد. «استرداد هذا الأسبوع» في أسبوع متاح أو «استرداد استثنائي» عند حضور ثلاثة أيام فأكثر مع كتابة السبب والتأكيد.';}
   if(s==='list'&&DB.INV.length) return 'تم إرسال رابط التسجيل ويُتابَع من «روابط تسجيل مُرسلة» أسفل القائمة. زر «محاكاة إكمال التسجيل من الرابط» هنا يعرض ما يحدث حين يسجّل ولي الأمر ويدفع من صفحة التسجيل في الموقع: يختفي من المتابعة ويظهر ملفه في القائمة ومعه ابنه ودفعته.';
   if(s==='list') return 'البداية من صفحة «أولياء الأمور»: «فتح الملف» لولي أمر مسجّل أو «إضافة ولي أمر» لمشترك جديد.';
   if(s==='gnew') return 'طريقتان لمشترك جديد: تُدخل بياناته وبيانات أبنائه هنا ثم تُصدر له الفاتورة ويصله رابط الدفع أو يُرسل له رابط التسجيل ليسجّل ويدفع بنفسه.';
@@ -2411,8 +2795,8 @@ function hint(){
     if(k==='pend') return 'لم تصل نتيجة بوابة الدفع بعد. تُسجَّل نتيجة المطابقة من بطاقة الأسبوع ولا يتغير إجمالي المسترد قبلها.';
     if(k==='info') return 'تم تسجيل الرفض فلم يتغير شيء في الملف والأسبوع متاح للاسترداد مرة أخرى.';
     if(pendOf(S.pid)) return pendOf(S.pid)[1].m==='tabby'?'في هذه الدفعة عملية قيد التحقق لدى تابي. لتجربة المطابقة: مفتاح «نتيجة بوابة الدفع» أعلى الصفحة يحدد هل ظهر الاسترداد لدى تابي («تأكيد فوري») أم لا ومفتاح «المدة منذ إرسال الطلب» يحدد هل مرّت 15 دقيقة.':'في هذه الدفعة عملية قيد التحقق. المطلوب: تسجيل نتيجة المطابقة في بطاقة الأسبوع.';
-    return 'هذه صفحة استرداد الأسبوع نفسها ويُدخل إليها من بطاقة الابن والابن محدَّد مسبقاً: «استرداد هذا الأسبوع» في أسبوع متاح ثم طريقة الاسترداد والتأكيد. مفتاح «نتيجة بوابة الدفع» أعلى الصفحة يعرض حالة تأخر النتيجة.';}
-  if(s==='prefund') return 'صفحة استرداد مبلغ الدفعة الموجودة اليوم ويُدخل إليها من صف الدفعة التي لا يُسترد منها أسبوع: تُعدَّل أيام الحضور فيُحسب المبلغ المقترح ثم يُنفَّذ الاسترداد أو يُحفظ طلباً معلّقاً.';
+    return 'هذه صفحة استرداد الأسبوع نفسها ويُدخل إليها من بطاقة الابن والابن محدَّد مسبقاً: «استرداد هذا الأسبوع» في أسبوع متاح أو «استرداد استثنائي» عند حضور ثلاثة أيام فأكثر مع كتابة السبب والتأكيد.';}
+  if(s==='prefund') return 'صفحة استرداد مبلغ الدفعة: سعر اليوم 150.00 ر.س وبلا استرداد عند ثلاثة أيام حضور فأكثر مع خيار «استرداد استثنائي» وسبب الاسترداد مطلوب.';
   if(s==='newinv') return 'فاتورة واحدة لابن أو أكثر ولكل ابن نوع اشتراكه وأسابيعه وسعر الجدول وسعر الفاتورة القابل للتعديل مع ذكر السبب. بعدها تُختار طريقة التحصيل «رابط دفع» أو «دفع حضوري». كود الخصم التجريبي AJYAL10';
   if(s==='pay'&&S.pp.sample) return 'معاينة بفاتورة تجريبية لأن ولي الأمر ليس له فاتورة بانتظار الدفع. هذه الفاتورة لا تُضاف إلى ملفه والدفع هنا لا يغيّر شيئاً فيه. لتجربة المسار كاملاً تُصدر «فاتورة جديدة» من الملف ثم «معاينة صفحة الدفع».';
   if(s==='pay') return 'هذه الصفحة كما يراها ولي الأمر عند فتح الرابط وغالباً من الجوال. كود الخصم التجريبي AJYAL10 وبعد الدفع يعرض زر «العودة إلى لوحة الإدارة» أثره في الملف.'+(ppWeeks()?' مفتاح «وقت فتح رابط فاتورة الأسابيع» أعلى الصفحة يعرض ما يراه ولي الأمر إذا فتح الرابط بعد بداية أول أسبوع.':'');
@@ -2424,7 +2808,7 @@ function hint(){
 /* each guide step opens its screen directly, with sample data ready, so a viewer need not walk through the earlier steps */
 function jump(k){
   if(S.busy||(S.screen==='pay'&&S.pp&&S.pp.busy)) return;
-  Object.assign(S,{dlg:null,more:null,err:{},fb:null,banner:null,open:null,pp:null,nav:false,profOpen:false,payOpen:false,verr:''});
+  Object.assign(S,{dlg:null,more:null,err:{},fb:null,banner:null,open:null,exc:false,pp:null,nav:false,profOpen:false,payOpen:false,verr:''});
   if(!DB.G[S.gid]) S.gid=1;
   S.origin=null;
   S.fileFrom=null;S.pf=null;
@@ -2527,7 +2911,7 @@ function extMsg(b){const t=b.dataset.t,n=b.dataset.n;
 }
 const stNew=document.getElementById('stage-new');
 let focusId=null, lastScreen=null, lastSig='', curW=0;
-let drawingStage=false;
+let drawingStage=false, keep=null;
 /* the frame is never wider than the space it is shown in: the laptop frame grows from 1280 to 1440, the phone frame is the real width */
 function frameW(){const cw=stNew.clientWidth; return dev==='phone'?Math.min(DEV.phone.w,cw):dev==='laptop'?Math.max(DEV.laptop.w,Math.min(1440,cw)):DEV.ipad.w;}
 function scaleOf(){return curW?Math.min(1,stNew.clientWidth/curW):1;}
@@ -2591,7 +2975,7 @@ function gatewayResult(text, ownsScreen, newerData=false){
 function render(){
   S.viewStale=false;S.backgroundResult=false;arrival.hidden=true;
   document.getElementById('compare').className='compare one '+dev;
-  drawStage(); guide(); placeDlg();
+  drawStage(); guide(); placeDlg(); stick();
   const changed=lastScreen!==null&&lastScreen!==S.screen; lastScreen=S.screen;
   if(changed){ /* a new screen starts from its top, with the guide in view when it is short enough */
     const gr=document.getElementById('guide').getBoundingClientRect(), sr=stNew.getBoundingClientRect();
@@ -2612,7 +2996,10 @@ function render(){
       scrolledPanel=true;
     }
   }
-  if(focusId){const el=stNew.querySelector('#'+focusId); if(el) el.focus({preventScroll:!!S.dlg||isNew||scrolledPanel||focusId==='ph'||focusId==='ham'||focusId==='navx'}); focusId=null;}
+  /* the card that was pressed stays where it was on screen when cards above it change height */
+  if(keep&&!changed&&!S.dlg&&!scrolledPanel){const el=document.getElementById(keep.id); if(el){const d=el.getBoundingClientRect().top-keep.top; if(Math.abs(d)>1){window.scrollBy({top:d,behavior:'instant'});stick();}}}
+  keep=null;
+  if(focusId){const el=stNew.querySelector('#'+focusId); if(el) el.focus({preventScroll:!!S.dlg||isNew||scrolledPanel||focusId==='ph'||focusId==='ham'||focusId==='navx'||focusId.startsWith('f-pea-')||focusId.startsWith('pfexc-')}); focusId=null;}
   /* an error message under a field is never left below the screen edge */
   /* an opened actions menu is shown whole */
   const km=stNew.querySelector('.kmenu'); if(km&&!S.dlg){const r=km.getBoundingClientRect(); if(r.bottom>window.innerHeight-12) window.scrollBy({top:r.bottom-window.innerHeight+24});}
@@ -2642,8 +3029,8 @@ function failF(p,msg){S.err={[p]:msg};focusId=fid(p);render();}
 function closeDlg(){const d=S.dlg; S.dlg=null; S.err={}; if(d&&d.back) focusId=d.back;}
 const paidElse=P=>P.st==='done'?'تم دفع الفاتورة رقم '+P.id+' قبل قليل ('+PMT[P.pm]+') بمبلغ '+F(P.paid)+' ر.س.':'الفاتورة رقم '+P.id+' لم تعد بانتظار الدفع.';
 function goFile(fb){
-  if(RF||S.origin==='pays'){S.origin=null;S.screen='pays';S.f=S.pf||paysInit();S.open=null;S.banner=null;S.err={};S.dlg=null;S.more=null;S.fb=fb?{...fb,at:'paysTop'}:null;return;}
-  S.origin=null;S.screen='file';S.open=null;S.banner=null;S.err={};S.dlg=null;S.more=null;S.fb=fb||null;}
+  if(RF||S.origin==='pays'){S.origin=null;S.screen='pays';S.f=S.pf||paysInit();S.open=null;S.exc=false;S.banner=null;S.err={};S.dlg=null;S.more=null;S.fb=fb?{...fb,at:'paysTop'}:null;return;}
+  S.origin=null;S.screen='file';S.open=null;S.exc=false;S.banner=null;S.err={};S.dlg=null;S.more=null;S.fb=fb||null;}
 /* fields that change other fields */
 function onField(p){
   const m=p.match(/^k\.(\w+)\.(on|type|from|w\.\d+)$/);
@@ -2655,23 +3042,45 @@ function onField(p){
   if(p==='n.branch'){S.f['n.group']='';}
   if(p==='gmode'){S.err={};}
   if(p==='branch'){S.f.group='';}
-  /* as the dashboard does: the amount follows the suggestion until an amount is typed by hand */
-  if(p.startsWith('pa.')||p.startsWith('ps.')){const T=pfTot(DB.PAY[S.pid]);
+  /* partial refund: amount follows suggestion or exception input */
+  if(p.startsWith('pa.')||p.startsWith('ps.')||p.startsWith('pea.')){
+    if(p.startsWith('pa.')){const kid=p.slice(3), en=latin(S.f[p]).trim();
+      if(/^\d+$/.test(en)&&Number(en)<3&&S.f['pe.'+kid]){
+        if(S.f.excPrevSel){Object.entries(S.f.excPrevSel).forEach(([k,v])=>S.f['ps.'+k]=v); delete S.f.excPrevSel;}
+        delete S.f['pe.'+kid]; delete S.f['pea.'+kid]; delete S.f['pen.'+kid];}}
+    const T=pfTot(DB.PAY[S.pid]);
     if(T.invalid){S.f.pauto='';return;}
-    const nv=T.sug.toFixed(2), kd=p.startsWith('pa.')?'a':'s', rq=S.f.req?reqOf(S.pid):null; if(!S.f.ptouch&&S.f.pamt!==nv){S.f.pamt=nv;S.f.pauto=kd;S.f.pkeep=false;} else if(rq&&S.f.ptouch&&num(S.f.pamt)===rq.amt){S.f.pauto=kd;S.f.pkeep=true;} delete S.err.pamt; delete S.err.pkids;}
+    const nv=T.allExc&&T.sug===0?'':T.sug.toFixed(2), kd=p.startsWith('pa.')?'a':p.startsWith('ps.')?'s':'', rq=S.f.req?reqOf(S.pid):null;
+    if(p.startsWith('pea.')){S.f.ptouch=false;S.f.pamt=nv;S.f.pauto='';}
+    else if(!S.f.ptouch&&S.f.pamt!==nv){S.f.pamt=nv;S.f.pauto=kd;S.f.pkeep=false;}
+    else if(rq&&S.f.ptouch&&num(S.f.pamt)===rq.amt){S.f.pauto=kd;S.f.pkeep=true;}
+    delete S.err.pamt; delete S.err.pkids;}
 }
 stNew.addEventListener('input',e=>{const t=e.target;
   if(drawingStage||lockNow()) return;
-  if(t.dataset.f&&t.type!=='checkbox'&&t.type!=='radio'&&t.tagName!=='SELECT'){S.f[t.dataset.f]=t.value;
-    if(S.err[t.dataset.f]){delete S.err[t.dataset.f];t.removeAttribute('aria-invalid');const er=t.parentElement.querySelector('.ferr-in');if(er){er.remove();fit();}} if(t.dataset.live==='sum'){const s=stNew.querySelector('#sum'); if(s) s.innerHTML=sumInner(); const df=stNew.querySelector('#desk-fields'); if(df){const T=nvTot(), z=T.Ls.length>0&&T.total===0?'1':'0'; if(df.dataset.zero!==z){df.dataset.zero=z;df.innerHTML=deskFieldsHTML(S.f,z==='1',ta('ملاحظات داخلية (اختياري)','notes',{cls:'c3',hint:'تظهر لموظفي النادي فقط ولا تظهر لولي الأمر.'}));fit();stick();}} const rl=stNew.querySelector('#f-rcpt'); if(rl) rl.parentElement.querySelector('span').textContent=rcptLbl();}
-    if(t.dataset.f==='pamt'){S.f.ptouch=true;S.f.pauto='';const el=stNew.querySelector('#pfsplit'); if(el){el.innerHTML=pfSplitIn(DB.PAY[S.pid]);fit();}}
-    if(t.dataset.f.startsWith('pa.')){onField(t.dataset.f);pfLive();}
+  if(t.dataset.f&&t.type!=='checkbox'&&t.type!=='radio'&&t.tagName!=='SELECT'){
+    const wasHasExc=S.screen==='prefund'&&t.dataset.f.startsWith('pa.')?pfTot(DB.PAY[S.pid]).hasExc:false;
+    S.f[t.dataset.f]=t.value;
+    if(S.err[t.dataset.f]){delete S.err[t.dataset.f];t.removeAttribute('aria-invalid');const er=(t.closest('.dwrap')?t.closest('.fld'):t.parentElement).querySelector('.ferr-in');if(er){er.remove();fit();}} if(t.dataset.live==='sum'){const s=stNew.querySelector('#sum'); if(s) s.innerHTML=sumInner(); const df=stNew.querySelector('#desk-fields'); if(df){const T=nvTot(), z=T.Ls.length>0&&T.total===0?'1':'0'; if(df.dataset.zero!==z){df.dataset.zero=z;df.innerHTML=deskFieldsHTML(S.f,z==='1',ta('ملاحظات داخلية (اختياري)','notes',{cls:'c3',hint:'تظهر لموظفي النادي فقط ولا تظهر لولي الأمر.'}));fit();stick();}} const rl=stNew.querySelector('#f-rcpt'); if(rl) rl.parentElement.querySelector('span').textContent=rcptLbl();}
+    if(t.dataset.f==='pamt'){S.f.ptouch=true;S.f.pauto='';
+      pfAmtLive(pfTot(DB.PAY[S.pid]));
+      const el=stNew.querySelector('#pfsplit');if(el){el.innerHTML=pfSplitIn(DB.PAY[S.pid]);fit();}}
+    if(t.dataset.f.startsWith('pa.')){onField(t.dataset.f); if(wasHasExc!==pfTot(DB.PAY[S.pid]).hasExc){focusId=t.id;return render();} pfLive();}
+    if(t.dataset.f.startsWith('pea.')){onField(t.dataset.f);pfLive({keepExtra:true});}
     if(t.dataset.f==='smobile'&&S.f.sdup){delete S.f.sdup;focusId=t.id;return render();}
     if(t.dataset.pd){const el=stNew.querySelector('#pd-'+t.dataset.pd); if(el){el.innerHTML=pdHTML(DB.KID[t.dataset.pd]);fit();stick();}}}
-  const m={amt:'amt',note:'note',vref:'vref'}; if(m[t.id]) S[m[t.id]]=t.value;
+  const m={amt:'amt',note:'note',vref:'vref'};
+  if(m[t.id]){S[m[t.id]]=t.value;
+    if(S.err[t.id]){delete S.err[t.id];t.removeAttribute('aria-invalid');const er=(t.closest('.dwrap')?t.closest('.fld'):t.parentElement).querySelector('.ferr-in');if(er){er.remove();fit();}}}
   if(t.id==='ppcode'&&S.pp) S.pp.codeIn=t.value;
   if(t.id==='q'&&t.value===''&&S.q){S.q='';focusId='q';render();}
-  if(t.id==='amt'&&S.open!==null){const w=wkOf(DB.PAY[S.pid],S.kid)[S.open], c=stNew.querySelector('#cfm'), cb=stNew.querySelector('#cfm-btn'), cw=stNew.querySelector('#cfm-why'), why=cfmWhy(w); if(c) c.textContent=cfmLabel(w); if(cb) cb.disabled=busyHere()||!cfmAmtOk(w); if(cw){cw.textContent=why; cw.hidden=!why;} fit(); stick();}});
+  if(t.id==='amt'&&S.open!==null){const P=DB.PAY[S.pid], w=wkOf(P,S.kid)[S.open], excMax=excMaxOf(P,w), ok=cfmAmtOk(w,excMax), why=cfmWhy(w,excMax);
+    const c=stNew.querySelector('#cfm'), cb=stNew.querySelector('#cfm-btn'), cw=stNew.querySelector('#cfm-why'), nl=stNew.querySelector('#rf-net-lbl'), nv=stNew.querySelector('#rf-net-val');
+    if(c) c.textContent=cfmLabel(w,excMax);
+    if(cb){cb.disabled=busyHere()||!ok; if(!busyHere()) cb.textContent=cfmBtnLabel(w,excMax);}
+    if(cw){cw.textContent=why; cw.hidden=!why;}
+    if(nl&&nv){nl.textContent=S.exc&&ok?'مبلغ الاسترداد الاستثنائي':S.less&&ok?'المبلغ المراد استرداده':'صافي الاسترداد'; nv.innerHTML=R(ok?num(S.amt):w.net);}
+    fit(); stick();}});
 stNew.addEventListener('keydown',e=>{
   if(e.target.id==='q'&&e.key==='Enter'){S.q=e.target.value;focusId='q';render();}
   if(e.target.id==='f-pq'&&e.key==='Enter'){focusId='f-pq';render();}
@@ -2692,12 +3101,14 @@ stNew.addEventListener('change',e=>{const t=e.target;
   if(t.id==='less'){S.less=t.checked;S.err={};S.amt='';if(S.less){focusId='amt';}render();}
   if(t.id==='vrej'){S.vrej=t.checked;}
   if(t.id==='ge'){S.ge=t.value;focusId='ge';render();}
-  if(t.id==='kidpick'){S.kid=t.value;S.open=null;S.banner=null;S.err={};focusId='kidpick';render();}
+  if(t.id==='kidpick'){S.kid=t.value;S.open=null;S.exc=false;S.banner=null;S.err={};focusId='kidpick';render();}
   if(t.name==='ppm'&&S.pp){S.pp.m=t.value;focusId=t.id;render();}
 });
 stNew.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   if(S.more&&!e.target.closest('.kmenu-w')){S.more=null; if(!b||b.disabled) return render();}
-  if(!b||b.disabled) return; act(b.dataset.act,b,e);});
+  if(!b||b.disabled) return;
+  {const a=b.closest('.wk[id],.kid[id],.fp-row[id]'); keep=a?{id:a.id,top:a.getBoundingClientRect().top}:null;}
+  act(b.dataset.act,b,e); keep=null;});
 function act(a,b,e){
   const f=S.f, ds=b.dataset||{};
   if(lockNow()) return;
@@ -2707,7 +3118,7 @@ function act(a,b,e){
   if(a==='nav'){S.nav=!S.nav;focusId=S.nav?'navx':'ham';return render();}
   if(S.nav){S.nav=false; if(a==='navx'){focusId='ham';return render();}}
   if(a==='tofile'&&(RF||S.origin==='pays')) a='topays';
-  if(a==='topays'){S.screen='pays';S.f=S.pf||paysInit();S.fileFrom=null;S.fb=null;S.err={};S.origin=null;S.more=null;S.dlg=null;S.open=null;S.banner=null;S.done.pays=true;}
+  if(a==='topays'){S.screen='pays';S.f=S.pf||paysInit();S.fileFrom=null;S.fb=null;S.err={};S.origin=null;S.more=null;S.dlg=null;S.open=null;S.exc=false;S.banner=null;S.done.pays=true;}
   if(a==='psearch'){focusId='f-pq';}
   if(a==='pclear'){S.f=paysInit();S.pf=null;focusId='f-pq';}
   if(a==='dlgbg'){ if(e.target!==b) return; closeDlg(); return render(); }
@@ -2715,7 +3126,7 @@ function act(a,b,e){
   if(a==='search'){const el=stNew.querySelector('#q'); S.q=el?el.value:'';focusId='q';}
   if(a==='clearq'){S.q='';S.ge='';focusId='q';}
   if(a==='file'){S.fileFrom=S.screen==='pays'?'pays':null;S.origin=null;S.gid=+ds.g;S.screen='file';S.more=null;S.profOpen=false;S.fb=null;S.done.file=true;}
-  if(a==='tolist'){S.fileFrom=null;S.origin=null;S.screen='list';S.open=null;S.banner=null;S.fb=null;S.dlg=null;S.err={};}
+  if(a==='tolist'){S.fileFrom=null;S.origin=null;S.screen='list';S.open=null;S.exc=false;S.banner=null;S.fb=null;S.dlg=null;S.err={};}
   if(a==='tofile'){goFile();}
   if(a==='fbx'){S.fb=null;}
   if(a==='proftoggle'){S.profOpen=!S.profOpen;}
@@ -2925,27 +3336,51 @@ function act(a,b,e){
   /* --- refunds --- */
   if(a==='enter'){const pid=+ds.p, P=DB.PAY[pid]; if(!P||P.st!=='done'||!(P.paid>0)) return; const pe=pendOf(pid);
     S.pid=pid;S.kid=ds.k||(pe?pe[0].split('-')[1]:P.lines.find(l=>l.weeks.length).kid);
-    S.screen='refund';S.open=null;S.methodOpen=false;S.banner=null;S.fb=null;S.err={};S.verr='';S.payOpen=false;S.more=null;}
+    S.screen='refund';S.open=null;S.exc=false;S.methodOpen=false;S.banner=null;S.fb=null;S.err={};S.verr='';S.payOpen=false;S.more=null;}
   if(a==='prefund'){const pid=+ds.p, P=DB.PAY[pid]; if(!P||P.st!=='done'||!(P.paid>0)) return; S.pid=pid;S.screen='prefund';S.fb=null;S.err={};S.payOpen=false;
     const rq=reqOf(pid)||null;
-    S.f={pmethod:rq?rq.m:'',prfile:!!(rq&&rq.m==='bank'&&rq.rc),pnote:rq?rq.note||'':'',req:rq?rq.o:0,ptouch:!!rq,pauto:'',pkeep:false};P.lines.forEach(l=>{S.f['ps.'+l.kid]=rq?rq.kids.includes(l.kid):true;S.f['pa.'+l.kid]=rq&&rq.att&&rq.att[l.kid]!=null?String(rq.att[l.kid]):paDef(l);});S.f.pamt=rq?rq.amt.toFixed(2):pfTot(P).sug.toFixed(2);}
+    S.f={pmethod:rq?rq.m:'',prfile:!!(rq&&rq.m==='bank'&&rq.rc),pnote:rq?rq.note||'':'',req:rq?rq.o:0,ptouch:!!rq,pauto:'',pkeep:false};
+    P.lines.forEach(l=>{S.f['ps.'+l.kid]=rq?rq.kids.includes(l.kid):true;S.f['pa.'+l.kid]=rq&&rq.att&&rq.att[l.kid]!=null?String(rq.att[l.kid]):paDef(l);
+      if(rq&&rq.excKids&&rq.excKids.includes(l.kid)){S.f['pe.'+l.kid]=true;S.f['pea.'+l.kid]=rq.alloc&&rq.alloc[l.kid]!=null?rq.alloc[l.kid].toFixed(2):'';S.f['pen.'+l.kid]=rq.note||'';}});
+    S.f.pamt=rq?rq.amt.toFixed(2):pfTot(P).sug.toFixed(2);}
+  if(a==='pfexc'){const P=DB.PAY[S.pid], kid=ds.k;
+    if(!f.excPrevSel) f.excPrevSel=Object.fromEntries(P.lines.map(l=>[l.kid,f['ps.'+l.kid]!==false]));
+    P.lines.forEach(l=>{f['ps.'+l.kid]=l.kid===kid; if(l.kid!==kid){delete f['pe.'+l.kid];delete f['pea.'+l.kid];delete f['pen.'+l.kid];}});
+    f['pe.'+kid]=true; f['pea.'+kid]=f['pea.'+kid]||''; f['pen.'+kid]=f['pen.'+kid]||f.pnote||'';
+    f.ptouch=false; f.pauto=''; const T=pfTot(P); f.pamt=T.sug>0?T.sug.toFixed(2):''; S.err={}; focusId=fid('pea.'+kid);}
+  if(a==='pfexcoff'){const P=DB.PAY[S.pid], kid=ds.k;
+    if(!String(f.pnote||'').trim()&&String(f['pen.'+kid]||'').trim()) f.pnote=f['pen.'+kid];
+    if(f.excPrevSel){Object.entries(f.excPrevSel).forEach(([k,v])=>f['ps.'+k]=v); delete f.excPrevSel;}
+    delete f['pe.'+kid]; delete f['pea.'+kid]; delete f['pen.'+kid];
+    f.ptouch=false; f.pauto=''; const T=pfTot(P); f.pamt=T.sug.toFixed(2); S.err={}; focusId='pfexc-'+kid;}
   if(a==='reqdel'){if(!DB.LREF.some(l=>l.o===+ds.o&&l.s==='req')) return;
     const root=stNew.querySelector('.p-root'), br=b.getBoundingClientRect(); S.dlgY=(br.top+br.height/2-root.getBoundingClientRect().top)/scaleOf(); S.err={};S.fb=null;S.more=null; S.dlg={t:'reqdel',o:+ds.o,back:b.id||null};}
   if(a==='doreqdel'&&S.dlg&&S.dlg.t==='reqdel'){const o=S.dlg.o; S.dlg=null; const i=DB.LREF.findIndex(l=>l.o===o&&l.s==='req'); if(i>=0){const l=DB.LREF[i], t='تم حذف طلب الاسترداد المعلّق للدفعة رقم '+l.pid+'.';DB.LREF.splice(i,1);
-    if(S.screen==='prefund'){const P=DB.PAY[S.pid]; f.req=0;f.pmethod='';f.pnote='';f.prfile=false;f.ptouch=false;f.pauto='';f.pkeep=false;P.lines.forEach(x=>{f['ps.'+x.kid]=true;f['pa.'+x.kid]=paDef(x);});f.pamt=pfTot(P).sug.toFixed(2);S.err={};S.fb={k:'info',t,at:'pf'};}
+    if(S.screen==='prefund'){const P=DB.PAY[S.pid]; f.req=0;f.pmethod='';f.pnote='';f.prfile=false;f.ptouch=false;f.pauto='';f.pkeep=false;delete f.excPrevSel;P.lines.forEach(x=>{f['ps.'+x.kid]=true;f['pa.'+x.kid]=paDef(x);delete f['pe.'+x.kid];delete f['pea.'+x.kid];delete f['pen.'+x.kid];});f.pamt=pfTot(P).sug.toFixed(2);S.err={};S.fb={k:'info',t,at:'pf'};}
     else S.fb={k:'info',t,at:S.screen==='file'?'top':'plog'};}}
   if(a==='pfdo'||a==='pfsave'){const P=DB.PAY[S.pid], T=pfTot(P), v=num(f.pamt);
     const done=a==='pfdo', kids=T.sel.map(x=>x.l.kid), old=reqOf(P.id);
     if(pfBlock(P)) return failF('pamt',pfBlock(P));
+    if(!done&&T.hasExc) return failF('pamt','الاسترداد الاستثنائي يُنفَّذ مباشرة ولا يُحفظ كطلب معلّق.');
     if(!kids.length){S.err={pkids:'يُرجى تحديد متدرب واحد على الأقل.'};focusId=fid('ps.'+P.lines[0].kid);return render();}
     if(T.invalid) return failF('pa.'+T.invalid.l.kid,'تُكتب أيام الحضور بعدد صحيح من 0 إلى '+T.invalid.days+'.');
-    if(!(v>0&&v<=T.max+0.001)) return failF('pamt','المبلغ غير صالح. يُرجى إدخال مبلغ أكبر من صفر ولا يتجاوز '+F(T.max)+' ر.س'+(P.lines.length>1?' وهو المتبقي مما دُفع عن المتدربين المحدَّدين.':'.'));
+    for(const x of T.sel.filter(r=>r.excOn)){
+      if(!x.excValid) return failF('pea.'+x.l.kid,'المبلغ غير صالح. يُرجى إدخال مبلغ أكبر من صفر ولا يتجاوز '+F(x.excCap)+' ر.س.');
+      if(!String(f['pen.'+x.l.kid]||'').trim()) return failF('pen.'+x.l.kid,'سبب الاسترداد مطلوب. يُرجى كتابته.');
+    }
+    if(T.allNoRefNoExc) return failF('pamt','لا يوجد مبلغ قابل للاسترداد لأن الحضور ثلاثة أيام فأكثر. للتجاوز يُستخدم «استرداد استثنائي».');
+    if(!T.hasExc&&isFinite(v)&&v>T.max+0.001) return failF('pamt','المبلغ أعلى من المحسوب. يُرجى إدخال مبلغ لا يتجاوز '+F(T.max)+' ر.س.');
+    if(!(v>0&&v<=T.max+0.001)) return failF('pamt','المبلغ غير صالح. يُرجى إدخال مبلغ أكبر من صفر ولا يتجاوز '+F(T.max)+' ر.س.');
     if(!f.pmethod) return failF('pmethod','يُرجى اختيار طريقة الاسترداد.');
     if(!done&&old&&old.o!==f.req) return failF('pamt','لهذه الدفعة طلب استرداد معلّق بالفعل. يُنفَّذ أو يُحذف من سجل الاسترداد قبل حفظ طلب آخر.');
     if(done&&f.pmethod==='bank'&&!f.prfile) return failF('prfile','يُرجى إرفاق إيصال التحويل قبل تنفيذ الاسترداد.');
+    if(!T.allExc&&!String(f.pnote||'').trim()) return failF('pnote','سبب الاسترداد مطلوب. يُرجى كتابته.');
     if(old&&(done||old.o===f.req)) DB.LREF.splice(DB.LREF.indexOf(old),1);
+    const excNotes=T.sel.filter(x=>x.excOn).map(x=>String(f['pen.'+x.l.kid]||'').trim()).filter(Boolean);
+    const finalNote=T.allExc?[...new Set(excNotes)].join(' · '):[String(f.pnote||'').trim(),...excNotes].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' · ');
+    const excKids=T.sel.filter(x=>x.excOn).map(x=>x.l.kid);
     const alloc=pfAlloc(T,r2(v)), split=kids.length>1?' ('+kids.map(k=>DB.KID[k].n+' '+F(alloc[k])+' ر.س').join('، ')+')':'';
-    const o=++S.seq; DB.LREF.push({pid:P.id,kid:kids[0],kids,alloc,att:Object.fromEntries(T.rows.map(x=>[x.l.kid,x.att])),amt:r2(v),m:f.pmethod,note:String(f.pnote||'').trim(),date:TODAY,s:done?'ok':'req',o,rc:f.pmethod==='bank'&&!!f.prfile,ref:done&&f.pmethod==='card'?'04009'+(1000+o):''});
+    const o=++S.seq; DB.LREF.push({pid:P.id,kid:kids[0],kids,alloc,att:Object.fromEntries(T.rows.map(x=>[x.l.kid,x.att])),amt:r2(v),m:f.pmethod,note:finalNote,exc:T.hasExc,excKids,date:TODAY,s:done?'ok':'req',o,rc:f.pmethod==='bank'&&!!f.prfile,ref:done&&f.pmethod==='card'?'04009'+(1000+o):''});
     let out=[], kept=[];
     if(done){S.done.refund=true; if(P.lines.some(l=>l.weeks.length)) P.review=true;
       /* keep the child active and in his group if another completed payment (older or newer) still covers today or later */
@@ -2956,42 +3391,49 @@ function act(a,b,e){
         K.st='cancelled';K.group='';out.push(K.n);});}
     const msgTail=(out.length?' أصبحت حالة '+out.join(' و')+' «ملغي»'+(out.length>1?' وخرج كلٌّ من مجموعته.':' وخرج من مجموعته.'):'')
       +(kept.length?' وبقي اشتراك '+kept.join(' و')+' نشطاً لوجود دفعة مكتملة أخرى تغطيه.':'');
-    goFile(done?{k:'ok',t:'تم تسجيل استرداد '+F(v)+' ر.س ('+MSHORT[f.pmethod]+') من الدفعة رقم '+P.id+split+'.'+msgTail,at:'top'}
+    goFile(done?{k:'ok',t:'تم تسجيل '+(T.hasExc?'استرداد استثنائي بمبلغ ':'استرداد ')+F(v)+' ر.س ('+MSHORT[f.pmethod]+') من الدفعة رقم '+P.id+split+'.'+msgTail,at:'top'}
                :{k:'info',t:'تم حفظ طلب استرداد '+F(v)+' ر.س معلّقاً. '+(RF?'يُنفَّذ أو يُحذف بفتح «استرداد» على الدفعة نفسها وفي اللوحة من صفحة «طلبات الاسترداد المعلقة».':'يُنفَّذ لاحقاً من «تنفيذ الطلب» في سجل الاسترداد أو من صفحة «طلبات الاسترداد المعلقة».'),at:'top'});}
   if(a==='paytoggle'){S.payOpen=!S.payOpen;}
-  if(a==='open'){const P=DB.PAY[S.pid]; S.open=+ds.i;S.less=false;S.amt='';S.note='';S.method=defRefMethod(P);S.methodOpen=false;S.rfile=false;S.err={};S.banner=null;focusId='ph';S.scrollToPanel=true;}
-  if(a==='cancel'){S.open=null;S.methodOpen=false;S.err={};}
+  if(a==='open'){const P=DB.PAY[S.pid]; S.open=+ds.i;S.exc=false;S.less=false;S.amt='';S.note='';S.method=defRefMethod(P);S.methodOpen=false;S.rfile=false;S.err={};S.banner=null;focusId='ph';S.scrollToPanel=true;}
+  if(a==='openexc'){const P=DB.PAY[S.pid]; S.open=+ds.i;S.exc=true;S.less=false;S.amt='';S.note='';S.method=defRefMethod(P);S.methodOpen=false;S.rfile=false;S.err={};S.banner=null;focusId='amt';S.scrollToPanel=true;}
+  if(a==='startexc'){const P=DB.PAY[S.pid]; S.exc=true;S.less=false;S.amt='';S.note='';S.method=defRefMethod(P);S.methodOpen=false;S.rfile=false;S.err={};focusId='amt';}
+  if(a==='cancel'){S.open=null;S.exc=false;S.methodOpen=false;S.err={};}
   if(a==='togglemethod'){S.methodOpen=!S.methodOpen;S.err={};focusId='togglemethod';}
   if(a==='dismiss'){S.banner=null;}
   if(a==='askconfirm'){
-    const P=DB.PAY[S.pid], w=wkOf(P,S.kid)[S.open]; if(!w||!isWeekRefundable(P,w,S.open)) return;
+    const P=DB.PAY[S.pid], w=wkOf(P,S.kid)[S.open]; if(!w) return;
+    const can=isWeekRefundable(P,w,S.open), inExc=S.exc&&isWeekExceptionEligible(P,w,S.open);
+    if(!can&&!inExc) return;
     let amt=w.net;
-    if(S.less){const v=num(S.amt);
+    if(inExc){const excMax=excMaxOf(P,w), v=num(S.amt);
+      if(!(v>0&&v<=excMax+0.001)) return fail('amt',v>excMax?'المبلغ يتجاوز الحد الأقصى ('+F(excMax)+' ر.س). يُرجى إدخال مبلغ لا يتجاوز الحد.':'المبلغ غير صالح. يُرجى إدخال مبلغ أكبر من صفر ولا يتجاوز '+F(excMax)+' ر.س.');
+      amt=r2(v);}
+    else if(S.less){const v=num(S.amt);
       if(!(v>0&&v<w.net)) return fail('amt',v>=w.net?'المبلغ يساوي أو يتجاوز المحسوب. يُرجى إدخال مبلغ أقل من '+F(w.net)+' ر.س أو إلغاء خيار المبلغ الأقل.':'المبلغ غير صالح. يُرجى إدخال مبلغ أكبر من صفر وأقل من '+F(w.net)+' ر.س.');
-      if(!S.note.trim()) return fail('note','سبب استرداد مبلغ أقل مطلوب. يُرجى كتابته قبل التأكيد.');
-      amt=v;}
+      amt=r2(v);}
+    if(!S.note.trim()) return fail('note','سبب الاسترداد مطلوب. يُرجى كتابته.');
     const m=S.method||defRefMethod(P); S.method=m;
     if(!m) return fail('method','يُرجى اختيار طريقة الاسترداد قبل التأكيد.');
     if(m==='bank'&&!S.rfile) return fail('rfile','يُرجى إرفاق إيصال التحويل قبل التأكيد.');
     if(S.flight) return fail('method','يُرسَل الآن طلب استرداد إلى بوابة الدفع. تُنتظر نتيجته قبل بدء استرداد آخر.');
-    {const room=r2(P.paid-refSum(P.id)-heldSum(P.id)); if(amt>room+0.001) return fail(S.less?'amt':'method','لا يتجاوز الاسترداد المتبقي من الدفعة ('+F(Math.max(0,room))+' ر.س) بعد ما سبق استرداده أو حُجز منها.');}
+    {const room=r2(P.paid-refSum(P.id)-heldSum(P.id)); if(amt>room+0.001) return fail(S.less||inExc?'amt':'method','لا يتجاوز الاسترداد المتبقي من الدفعة ('+F(Math.max(0,room))+' ر.س) بعد ما سبق استرداده أو حُجز منها.');}
     const root=stNew.querySelector('.p-root'), br=b.getBoundingClientRect(); S.dlgY=(br.top+br.height/2-root.getBoundingClientRect().top)/scaleOf();
-    S.err={}; S.dlg={t:'rfcfm',pid:S.pid,kid:S.kid,i:S.open,amt,less:amt<w.net,note:amt<w.net?S.note.trim():'',m,back:'cfm-btn'};
+    S.err={}; S.dlg={t:'rfcfm',pid:S.pid,kid:S.kid,i:S.open,amt,less:!inExc&&amt<w.net,exc:inExc,note:S.note.trim(),m,back:'cfm-btn'};
   }
   if(a==='confirm'){
     if(!S.dlg||S.dlg.t!=='rfcfm'||S.busy||S.flight) return;
     const d=S.dlg, P=DB.PAY[d.pid], w=wkOf(P,d.kid)[d.i], k=`${d.pid}-${d.kid}-${d.i}`;
     if(!w||S.refunds[k]) {S.dlg=null; return render();}
     const room=r2(P.paid-refSum(P.id)-heldSum(P.id));
-    if(d.amt>room+0.001){S.dlg=null; return fail(d.less?'amt':'method','لا يتجاوز الاسترداد المتبقي من الدفعة ('+F(Math.max(0,room))+' ر.س) بعد ما سبق استرداده أو حُجز منها.');}
-    S.dlg=null; S.err={}; const i=d.i, lbl=NW(w.s), amt=d.amt, less=d.less, m=d.m, o=++S.seq, my=S, pid=d.pid, kid=d.kid, note=d.note;
-    if(m==='bank'||m==='cash'){S.refunds[k]={s:'ok',amt,m,less,note,date:TODAY,o,rc:m==='bank'};syncKidAfterWeekRefund(kid);S.open=null;S.methodOpen=false;S.done.refund=true;
-      S.banner={k:'ok',pid,t:'تم تسجيل استرداد '+F(amt)+' ر.س '+(m==='cash'?'نقداً':'بتحويل بنكي')+' عن أسبوع '+lbl+'.'};}
+    if(d.amt>room+0.001){S.dlg=null; return fail(d.less||d.exc?'amt':'method','لا يتجاوز الاسترداد المتبقي من الدفعة ('+F(Math.max(0,room))+' ر.س) بعد ما سبق استرداده أو حُجز منها.');}
+    S.dlg=null; S.err={}; const i=d.i, lbl=NW(w.s), amt=d.amt, less=d.less, exc=!!d.exc, m=d.m, o=++S.seq, my=S, pid=d.pid, kid=d.kid, note=d.note;
+    if(m==='bank'||m==='cash'){S.refunds[k]={s:'ok',amt,m,less,exc,note,date:TODAY,o,rc:m==='bank'};syncKidAfterWeekRefund(kid);S.open=null;S.exc=false;S.methodOpen=false;S.done.refund=true;
+      S.banner={k:'ok',pid,t:'تم تسجيل '+(exc?'استرداد استثنائي بمبلغ ':'استرداد ')+F(amt)+' ر.س '+(m==='cash'?'نقداً':'بتحويل بنكي')+' عن أسبوع '+lbl+'.'};}
     else{const g0=gw; S.busy=true;S.flight={pid,amt,kid,i,method:m};render();
       /* the result is recorded on the payment it was sent for, wherever the viewer is by then */
-      return setTimeout(()=>{ if(S!==my) return; S.flight=null; const here=S.screen==='refund'&&S.pid===pid&&S.kid===kid; S.busy=false;S.done.refund=true; if(here&&S.open===i){S.open=null;S.methodOpen=false;}
-        if(g0==='ok'){S.refunds[k]={s:'ok',amt,m,less,note,date:TODAY,o,ref:m==='card'?'04009'+(1000+o):''};syncKidAfterWeekRefund(kid);S.banner={k:'ok',pid,t:'أكدت بوابة الدفع استرداد '+F(amt)+' ر.س إلى ولي الأمر عن أسبوع '+lbl+'.'};}
-        else{S.refunds[k]={s:'pend',amt,m,less,note,date:TODAY,o}; if(here){S.vref='';S.vrej=false;S.verr='';}
+      return setTimeout(()=>{ if(S!==my) return; S.flight=null; const here=S.screen==='refund'&&S.pid===pid&&S.kid===kid; S.busy=false;S.done.refund=true; if(here&&S.open===i){S.open=null;S.exc=false;S.methodOpen=false;}
+        if(g0==='ok'){S.refunds[k]={s:'ok',amt,m,less,exc,note,date:TODAY,o,ref:m==='card'?'04009'+(1000+o):''};syncKidAfterWeekRefund(kid);S.banner={k:'ok',pid,t:'تم تأكيد '+(exc?'استرداد استثنائي بمبلغ ':'استرداد ')+F(amt)+' ر.س إلى ولي الأمر عن أسبوع '+lbl+'.'};}
+        else{S.refunds[k]={s:'pend',amt,m,less,exc,note,date:TODAY,o}; if(here){S.vref='';S.vrej=false;S.verr='';}
           S.banner={k:'pend',pid,t:'تم إرسال طلب استرداد '+F(amt)+' ر.س إلى بوابة الدفع ولم تصل النتيجة بعد. يبقى الأسبوع قيد التحقق حتى تُسجَّل المطابقة.'};}
         const outcome=g0==='ok'?'تم تأكيد استرداد ':'تم إرسال طلب للمطابقة: استرداد ';
         gatewayResult(outcome+F(amt)+' ر.س عبر '+MSHORT[m]+' من الدفعة رقم '+pid+'.',here);},1400);}
