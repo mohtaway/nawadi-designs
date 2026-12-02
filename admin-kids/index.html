@@ -98,6 +98,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .hint{font-size:.74rem;color:var(--muted);line-height:1.6}
 .ferr{font-size:.76rem;font-weight:600;color:#DC3545;margin-top:2px}
 .ferr[hidden]{display:none}
+.fld[hidden]{display:none}
 /* v3: auto-computed period summary and optional manual date override */
 .period-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:6px 0 12px}
 .period-txt{margin:0;font-size:.86rem;font-weight:600;color:var(--navy);line-height:1.7}
@@ -177,7 +178,8 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
         <div class="fld"><label for="g-p">الجوال<span class="req">*</span></label><input class="inp" id="g-p" dir="ltr" value="0551234567"></div>
         <div class="fld wide-ph ph-last"><label for="g-e">البريد الإلكتروني</label><input class="inp" id="g-e" dir="ltr" value="ahmad@example.com"></div>
         <div class="fld"><label for="g-p2">رقم الطوارئ</label><input class="inp" id="g-p2" dir="ltr" value="0559876543"></div>
-        <div class="fld wide-ph"><label for="g-rel">صلة القرابة بالابن</label><select class="inp" id="g-rel"><option value="">لم يُحدَّد بعد</option><option selected>أم</option><option>أب</option><option>أخ</option><option>أخت</option><option>جد</option><option>جدة</option><option>عم</option><option>عمة</option><option>خال</option><option>خالة</option><option>أخرى</option></select></div>
+        <div class="fld wide-ph"><label for="g-rel">صلة القرابة بالابن</label><select class="inp" id="g-rel"><option value="">لم يُحدَّد بعد</option><option selected>أم</option><option>أب</option><option>أخ</option><option>أخت</option><option>جد</option><option>جدة</option><option>عم</option><option>عمة</option><option>خال</option><option>خالة</option><option value="other">أخرى</option></select></div>
+        <div class="fld full" id="rel-other-w" hidden><label for="g-rel-other">حدد صلة القرابة<span class="req">*</span></label><input class="inp" id="g-rel-other" placeholder="مثال: زوج الأم"></div>
         <label class="chk full"><input type="checkbox">ولي الأمر موظف في النوادي</label>
       </div>
       <div class="actions"><button class="btn btn-save" type="button" data-gsave>حفظ التعديلات</button><button class="btn btn-back" type="button">إلغاء</button></div>
@@ -461,6 +463,7 @@ buildStartWeeks();
 buildDurations();
 syncPeriod();
 apply();
+(function(){var r=document.getElementById('g-rel'),w=document.getElementById('rel-other-w'),t=document.getElementById('g-rel-other');if(!r||!w)return;r.addEventListener('change',function(){var on=r.value==='other';w.hidden=!on;if(on){t.focus();}else{t.value='';}});})();
 </script>
 </body>
 </html>
