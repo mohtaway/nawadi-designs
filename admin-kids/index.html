@@ -117,6 +117,8 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   .sec{padding:14px 14px 4px}
   .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
   .g .wide-ph{grid-column:1/-1}
+  .g .ph-last{order:2}
+  .g .chk.full{order:3}
   .period-bar{flex-direction:column;align-items:flex-start;gap:4px}
   .actions{position:sticky;bottom:0;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:12px 12px 0 0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.05)}
   .actions .btn-save{flex:1}
@@ -173,8 +175,9 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
         <div class="fld"><label for="g-n">الاسم<span class="req">*</span></label><input class="inp" id="g-n" value="أحمد محمد العتيبي"></div>
         <div class="fld"><label for="g-i">رقم الهوية<span class="req">*</span></label><input class="inp" id="g-i" dir="ltr" value="1012345678"></div>
         <div class="fld"><label for="g-p">الجوال<span class="req">*</span></label><input class="inp" id="g-p" dir="ltr" value="0551234567"></div>
-        <div class="fld"><label for="g-p2">رقم الطوارئ</label><input class="inp" id="g-p2" dir="ltr" value=""></div>
-        <div class="fld full"><label for="g-e">البريد الإلكتروني</label><input class="inp" id="g-e" dir="ltr" value="ahmad@example.com"></div>
+        <div class="fld wide-ph ph-last"><label for="g-e">البريد الإلكتروني</label><input class="inp" id="g-e" dir="ltr" value="ahmad@example.com"></div>
+        <div class="fld"><label for="g-p2">رقم الطوارئ</label><input class="inp" id="g-p2" dir="ltr" value="0559876543"></div>
+        <div class="fld wide-ph"><label for="g-rel">صلة القرابة بالابن</label><select class="inp" id="g-rel"><option value="">لم يُحدَّد بعد</option><option selected>أم</option><option>أب</option><option>أخ</option><option>أخت</option><option>جد</option><option>جدة</option><option>عم</option><option>عمة</option><option>خال</option><option>خالة</option><option>أخرى</option></select></div>
         <label class="chk full"><input type="checkbox">ولي الأمر موظف في النوادي</label>
       </div>
       <div class="actions"><button class="btn btn-save" type="button" data-gsave>حفظ التعديلات</button><button class="btn btn-back" type="button">إلغاء</button></div>
