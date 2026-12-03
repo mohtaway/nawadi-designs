@@ -1591,6 +1591,19 @@ header.top p{max-width:86ch}
   .pub-done .tot>div{flex-direction:column;align-items:flex-start;gap:3px}
   .pub-done .done-sub{text-align:start;white-space:normal}
 }
+/* v31: app download prompt on payment success */
+.pub-app{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
+.pub-done .pub-app-t{margin:0;color:var(--p-ink);font-size:.84rem;line-height:1.55;text-wrap:balance}
+.pub-stores{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.pub-store{font:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 13px;border-radius:9px;border:1px solid #d5e2ec;background:#f7f9fc;color:#1A3A5C;font-size:.8rem;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transition:border-color .2s,background-color .2s}
+.pub-store svg{width:15px;height:15px;flex:none;color:#2BBCB3}
+.pub-store:hover{border-color:#2BBCB3;background:#eef8f7}
+.pub-store:focus-visible{outline:2px solid #2BBCB3;outline-offset:2px}
+@container (max-width:600px){
+  .pub-done .pub-app-t{font-size:.8rem;line-height:1.5}
+  .pub-stores{gap:6px}
+  .pub-store{min-height:38px;padding:6px 11px;font-size:.78rem}
+}
 </style>
 
 <div class="wrap">
@@ -1694,7 +1707,7 @@ const DEV={laptop:{w:1280},ipad:{w:820},phone:{w:375}};
 const vwW=window.innerWidth||1280;
 let dev=vwW<700?'phone':vwW<1100?'ipad':'laptop', gw='ok', age='new', lk='ok';
 const MODE='refund', RF=MODE==='refund';
-const TODAY='2026-11-25', DAY_PRICE=150;
+const TODAY='2027-07-14', DAY_PRICE=150;
 const sv=(p,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" aria-hidden="true">${p}</svg>`;
 const I={
  card:sv('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'),
@@ -1715,7 +1728,9 @@ const I={
  send:sv('<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>'),
  clip:sv('<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.4a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/>'),
  bank:sv('<path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 20h20M12 3 2 8v2h20V8z"/>'),
- cash:sv('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>')
+ cash:sv('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'),
+ apple:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.5-1.7-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.7.8-3.5 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4 0-.1-2.5-1-2.5-3.4zM14.4 6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.8v16.4c0 .7.8 1.2 1.4.8l13.2-8.2c.6-.4.6-1.2 0-1.6L6.4 3c-.6-.4-1.4.1-1.4.8z"/><path d="M5.5 4.2 15.2 14M5.5 19.8 15.2 10"/></svg>'
 };
 const F=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const R=n=>`<bdi class="amt" dir="ltr">${F(n)}</bdi><span class="cur">ر.س</span>`;
@@ -1740,8 +1755,8 @@ function rng(a,b,yr=true){const x=D(a),y=D(b);
   if(x.getFullYear()!==y.getFullYear()) return `${fd(a)} – ${fd(b)}`;
   const tail=`${y.getDate()} ${MON[y.getMonth()]}${yr?' '+y.getFullYear():''}`;
   return x.getMonth()===y.getMonth()?`${x.getDate()} – ${tail}`:`${x.getDate()} ${MON[x.getMonth()]} – ${tail}`;}
-/* club weeks: one single season (6 weeks in 2026), Sunday to Wednesday (4 days each) */
-const WEEKS=Array.from({length:6},(_,i)=>{const a=addD('2026-11-08',7*i),b=addD(a,3);return {i,a,b,d:rng(a,b),s:rng(a,b,false),t:b<TODAY?'ended':a<=TODAY?'running':'upcoming'};});
+/* club weeks: one single season (6 weeks, 24 June - 5 August 2027), Sunday to Wednesday (4 days each) */
+const WEEKS=Array.from({length:6},(_,i)=>{const a=addD('2027-06-27',7*i),b=addD(a,3);return {i,a,b,d:rng(a,b),s:rng(a,b,false),t:b<TODAY?'ended':a<=TODAY?'running':'upcoming'};});
 const wkLbl=n=>n===1?'أسبوع واحد':n===2?'أسبوعان':n+' أسابيع';
 const PRICE=n=>400*n;
 const CODES={AJYAL10:{rate:.10,label:'خصم <span class="ltr" dir="ltr">10%</span>'}};
@@ -1769,21 +1784,21 @@ const BASE={
   2:{id:2,name:'سعد القحطاني',mobile:'0500000002',mobile2:'',email:'saad@example.com',nid:'1000000002',staff:true,staffId:'1000000090'},
   3:{id:3,name:'خالد الحربي',mobile:'0500000003',mobile2:'',email:'khaled@example.com',nid:'1000000003',staff:true,staffId:'1000000003'}},
  KID:{
-  salem:{id:'salem',gid:1,n:'سالم أحمد',nid:'1100000011',birth:'2016-03-14',gender:'ذكر',level:'ابتدائي',grade:'الرابع الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-08',end:'2026-12-02',card:'NWD-020451',issued:'2026-11-05',photo:false},
-  khaled:{id:'khaled',gid:1,n:'خالد أحمد',nid:'1100000012',birth:'2013-07-02',gender:'ذكر',level:'متوسط',grade:'الأول المتوسط',branch:'فرع الشمال',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-29',end:'2026-12-09',card:'NWD-020452',issued:'2026-11-04',photo:false},
-  fahad:{id:'fahad',gid:2,n:'فهد سعد',nid:'1100000021',birth:'2017-01-20',gender:'ذكر',level:'ابتدائي',grade:'الثالث الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-15',end:'2026-12-02',card:'NWD-020453',issued:'2026-11-12',photo:false},
-  omar:{id:'omar',gid:3,n:'عمر خالد',nid:'1100000031',birth:'2015-10-09',gender:'ذكر',level:'ابتدائي',grade:'الخامس الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2026-11-22',end:'2026-12-09',card:'NWD-020454',issued:'2026-11-19',photo:false}},
+  salem:{id:'salem',gid:1,n:'سالم أحمد',nid:'1100000011',birth:'2016-03-14',gender:'ذكر',level:'ابتدائي',grade:'الرابع الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2027-06-27',end:'2027-07-21',card:'NWD-020451',issued:'2027-06-25',photo:false},
+  khaled:{id:'khaled',gid:1,n:'خالد أحمد',nid:'1100000012',birth:'2013-07-02',gender:'ذكر',level:'متوسط',grade:'الأول المتوسط',branch:'فرع الشمال',group:'المجموعة أ',type:'weeks',st:'active',start:'2027-07-18',end:'2027-07-28',card:'NWD-020452',issued:'2027-06-24',photo:false},
+  fahad:{id:'fahad',gid:2,n:'فهد سعد',nid:'1100000021',birth:'2017-01-20',gender:'ذكر',level:'ابتدائي',grade:'الثالث الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2027-07-04',end:'2027-07-21',card:'NWD-020453',issued:'2027-07-01',photo:false},
+  omar:{id:'omar',gid:3,n:'عمر خالد',nid:'1100000031',birth:'2015-10-09',gender:'ذكر',level:'ابتدائي',grade:'الخامس الابتدائي',branch:'فرع التجربة',group:'المجموعة أ',type:'weeks',st:'active',start:'2027-07-11',end:'2027-07-28',card:'NWD-020454',issued:'2027-07-08',photo:false}},
  PAY:{
   /* 3 weeks for 1,200, attended 3 days: no refund, exception only */
-  1:{id:1,gid:1,date:'2026-11-05',st:'done',pm:'card',base:1200,disc:0,code:'',paid:1200,ref:'040029158',lines:[{kid:'salem',type:'weeks',label:'3 أسابيع',base:1200,amount:1200,weeks:wks([0,3],[1,0],[3,0])}]},
+  1:{id:1,gid:1,date:'2027-06-25',st:'done',pm:'card',base:1200,disc:0,code:'',paid:1200,ref:'040029158',lines:[{kid:'salem',type:'weeks',label:'3 أسابيع',base:1200,amount:1200,weeks:wks([0,3],[1,0],[3,0])}]},
   /* 3 weeks for 1,200, attended 2 days in week 1: refund 900 in one operation */
-  2:{id:2,gid:2,date:'2026-11-12',st:'done',pm:'tabby',base:1200,disc:0,code:'',paid:1200,lines:[{kid:'fahad',type:'weeks',label:'3 أسابيع',base:1200,amount:1200,weeks:wks([1,2],[2,0],[3,0])}]},
+  2:{id:2,gid:2,date:'2027-07-01',st:'done',pm:'tabby',base:1200,disc:0,code:'',paid:1200,lines:[{kid:'fahad',type:'weeks',label:'3 أسابيع',base:1200,amount:1200,weeks:wks([1,2],[2,0],[3,0])}]},
   /* 2 non-contiguous weeks for 700, attended 2 days in week 1: refund 400 covering both weeks */
-  3:{id:3,gid:3,date:'2026-11-19',st:'done',pm:'cash',base:700,disc:0,code:'',paid:700,receipt:'R-1187',lines:[{kid:'omar',type:'weeks',label:'أسبوعان',base:700,amount:700,weeks:wks([2,2],[4,0])}]},
+  3:{id:3,gid:3,date:'2027-07-08',st:'done',pm:'cash',base:700,disc:0,code:'',paid:700,receipt:'R-1187',lines:[{kid:'omar',type:'weeks',label:'أسبوعان',base:700,amount:700,weeks:wks([2,2],[4,0])}]},
   /* 2 weeks for 700, attended 0 days: refund 700 */
-  4:{id:4,gid:1,date:'2026-11-22',st:'done',pm:'pos',base:700,disc:0,code:'',paid:700,receipt:'P-5521',lines:[{kid:'khaled',type:'weeks',label:'أسبوعان',base:700,amount:700,weeks:wks([3,0],[4,0])}]},
+  4:{id:4,gid:1,date:'2027-07-11',st:'done',pm:'pos',base:700,disc:0,code:'',paid:700,receipt:'P-5521',lines:[{kid:'khaled',type:'weeks',label:'أسبوعان',base:700,amount:700,weeks:wks([3,0],[4,0])}]},
   /* previously refunded subscription: 2 weeks for 800, attended 1 day -> refunded 650 (800 - 150) */
-  5:{id:5,gid:1,date:'2026-11-04',st:'done',pm:'cash',base:800,disc:0,code:'',paid:800,receipt:'R-1102',lines:[{kid:'khaled',type:'weeks',label:'أسبوعان',base:800,amount:800,weeks:wks([0,1],[1,0])}]}},
+  5:{id:5,gid:1,date:'2027-06-24',st:'done',pm:'cash',base:800,disc:0,code:'',paid:800,receipt:'R-1102',lines:[{kid:'khaled',type:'weeks',label:'أسبوعان',base:800,amount:800,weeks:wks([0,1],[1,0])}]}},
  /* rejected gateway refund attempts kept for the refund log */
  LREF:[],
  /* registration links sent to guardians who have not registered yet */
@@ -1793,7 +1808,7 @@ let S, DB;
 function fresh(){
   DB=JSON.parse(JSON.stringify(BASE));
   return {screen:RF?'pays':'list',gid:1,pid:2,kid:'fahad',open:null,exc:false,less:false,amt:'',note:'',method:'',methodOpen:false,scrollToPanel:false,rfile:false,err:{},busy:false,
-    refunds:{'5-khaled':{s:'ok',amt:650,m:'cash',note:'انسحاب مؤقت',date:'2026-11-10',o:0}},attempts:0,seq:0,banner:null,fb:null,vref:'',vrej:false,vmode:'ok',verr:'',
+    refunds:{'5-khaled':{s:'ok',amt:650,m:'cash',note:'انسحاب مؤقت',date:'2027-06-29',o:0}},attempts:0,seq:0,banner:null,fb:null,vref:'',vrej:false,vmode:'ok',verr:'',
     nav:false,payOpen:false,profOpen:false,q:'',ge:'',more:null,dlg:null,dlgY:0,f:RF?{pt:'',ps:'',pfrom:'',pto:'',pq:''}:{},pf:null,fileFrom:null,pp:null,payFlights:[],gatewayResults:[],backgroundResult:false,viewStale:false,invoicePid:null,invoiceWasLatest:true,kidEditBase:null,kseq:0,iseq:0,kidBack:'file',nvStash:null,origin:null,done:{file:false,refund:false,inv:false,paid:false,gnew:false,pays:false}};
 }
 S=fresh();
@@ -2222,7 +2237,7 @@ function refundSideHTML(P){
         <input class="inp" id="amt" value="${esc(S.amt)}" inputmode="decimal" dir="ltr" placeholder="أقل من ${F(sub.net)}" ${inv('amt')} aria-label="مبلغ الاسترداد">
         ${E('amt')||`<span class="calc">يُدخل مبلغ أكبر من صفر وأقل من ${F(sub.net)} ر.س وهو المبلغ المحسوب.</span>`}
       </div>`:''}`}
-      <label class="fld"><span>سبب الاسترداد (مطلوب)</span><textarea class="inp" id="note" ${inv('note')} placeholder="${inExc?'مثال: قرار إدارة النادي':'مثال: انسحاب المتدرب أو اتفاق مع ولي الأمر'}">${esc(S.note)}</textarea>${E('note')}</label>
+      <label class="fld"><span>سبب الاسترداد (مطلوب)</span><textarea class="inp" id="note" ${inv('note')} placeholder="${inExc?'مثال: ظرف صحي للابن':'مثال: انسحاب المتدرب أو اتفاق مع ولي الأمر'}">${esc(S.note)}</textarea>${E('note')}</label>
       <div class="sep"></div>
       <div class="fld">
         <span>طريقة الاسترداد</span>
@@ -2331,7 +2346,7 @@ function gEditHTML(){
   return head('تعديل بيانات ولي الأمر','تعديل البيانات')+`
   <section class="card fsec"><div class="sec-h"><h2>بيانات ${g.name}</h2></div>
     <div class="fcard-b">
-      <div class="alert info note">${I.info}<span><b>الدخول إلى بوابة ولي الأمر:</b> اسم المستخدم رقم الهوية وكلمة المرور الافتراضية رقم الهوية نفسه.</span></div>
+      <div class="alert info note">${I.info}<span><b>بيانات دخول ولي الأمر (بوابة ولي الأمر):</b> اسم المستخدم رقم الهوية <bdi dir="ltr">${esc(g.nid)}</bdi>. كلمة المرور مؤقتة تصل لولي الأمر عند التسجيل، ويغيّرها عند أول دخول. إن نسيها، يستخدم «نسيت كلمة المرور» في صفحة الدخول.</span></div>
       <div class="fgrid">${inp('الاسم *','name')}${inp('رقم الهوية *','nid',{ltr:true,mode:'numeric',r:true})}${inp('الجوال *','mobile',{ltr:true,mode:'tel'})}
         ${inp('جوال إضافي','mobile2',{ltr:true,mode:'tel'})}${inp('البريد الإلكتروني','email',{ltr:true,type:'email',cls:'c2'})}
         ${selfStaff?`<div class="fld c3"><label class="chk locked"><input type="checkbox" id="f-staff" checked disabled> ولي الأمر موظف في النوادي</label><span class="calc">رقم الهوية مسجّل في سجل الموظفين</span></div>`
@@ -2411,7 +2426,7 @@ function pkHTML(K){const f=S.f,p=`k.${K.id}.`,on=!!f[p+'on'], pi=pendInv(K.id);
   if(pi) return `<div class="pk off"><div class="pk-h"><input type="checkbox" disabled aria-label="${K.n}"><b>${K.n}</b><small>فاتورة ${L('#'+pi.id)} بانتظار الدفع</small></div><p class="pk-n">تُصدر له فاتورة جديدة بعد دفع الفاتورة الحالية أو إلغائها.</p></div>`;
   let body='';
   if(on){const table=nvTable(K.id), used=usedWeeks(K.id), ws=nvSel(K.id), full=ws.length>=6;
-    const pick=`<div class="wpick" role="group" aria-labelledby="${fid(p+'w')}-l"><div class="wp-h"><span id="${fid(p+'w')}-l">أسابيع الموسم (2026)</span><small>${ws.length?'المحدد: '+wkLbl(ws.length):'لم يُحدَّد أسبوع بعد'}</small></div>
+    const pick=`<div class="wpick" role="group" aria-labelledby="${fid(p+'w')}-l"><div class="wp-h"><span id="${fid(p+'w')}-l">أسابيع الموسم (2027)</span><small>${ws.length?'المحدد: '+wkLbl(ws.length):'لم يُحدَّد أسبوع بعد'}</small></div>
       <div class="wgrid">${WEEKS.map(w=>{const u=used.has(w.i), started=w.t!=='upcoming', c=!!f[p+'w.'+w.i], dis=u||started||(full&&!c);
         const tag=u?'مسجّل':started?TLBL[w.t]:'';
         return `<label class="wopt${c?' on':''}${dis?' dis':''}"><input type="checkbox" data-f="${p}w.${w.i}" data-r id="${fid(p+'w.'+w.i)}"${c?' checked':''}${dis?' disabled':''}><span>${w.s}</span>${tag?`<small>${tag}</small>`:''}</label>`;}).join('')}</div>${Er(p+'weeks')}</div>`;
@@ -2508,7 +2523,7 @@ function payPageHTML(){
   const top=`<div class="pub-top"><b>نوادي الأجيال</b><span>نهتم بمن هم أهم</span></div>`;
   const lines=P.lines.map(l=>`<div class="sum-l"><div><b>${DB.KID[l.kid].n}</b><small>${NW(DB.KID[l.kid].branch)} · ${l.label} · ${lnWhen(l)}</small></div><span class="c-a">${R(l.auto?l.table:l.base)}</span></div>`).join('');
   const state=(ic,h,p)=>`<div class="pub">${top}<div class="pub-wrap"><section class="card pub-state">${ic}<h1>${h}</h1><p>${p}</p></section></div></div>`;
-  if(pp.ok) return `<div class="pub">${top}<div class="pub-wrap"><section class="card pub-c pub-done"><span class="okmark">${I.check}</span><h1>تم الدفع بنجاح</h1><p>تم استلام مبلغ ${NW(F(P.paid)+' ر.س')} عن ${P.sample?'الفاتورة':'الفاتورة رقم '+P.id}.</p><p class="pub-welcome">سعداء بانضمامكم معنا</p>
+  if(pp.ok) return `<div class="pub">${top}<div class="pub-wrap"><section class="card pub-c pub-done"><span class="okmark">${I.check}</span><h1>تم الدفع بنجاح</h1><p>تم استلام مبلغ ${NW(F(P.paid)+' ر.س')} عن ${P.sample?'الفاتورة':'الفاتورة رقم '+P.id}.</p><p class="pub-welcome">سعداء بانضمامكم معنا</p><div class="pub-app"><p class="pub-app-t">حمّلوا تطبيق نوادي الأجيال لمتابعة حضور أبنائكم واشتراكهم</p><div class="pub-stores"><a class="pub-store" dir="ltr" href="https://apps.apple.com/sa/app/%D9%86%D9%88%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D8%A3%D8%AC%D9%8A%D8%A7%D9%84/id6828027335" target="_blank" rel="noopener noreferrer">${I.apple}<span>App Store</span></a><a class="pub-store" dir="ltr" href="https://play.google.com/store/apps/details?id=com.nawadiksa.nawadi_app" target="_blank" rel="noopener noreferrer">${I.play}<span>Google Play</span></a></div></div>
     <dl class="tot">${P.lines.map(l=>{const K=DB.KID[l.kid], card=K.card||nextCard(); return `<div><dt class="done-kid"><span>${K.n}</span><span class="done-mem">رقم العضوية ${L(esc(card))}</span></dt><dd class="done-sub">${l.label} · ${lnWhen(l)}</dd></div>`;}).join('')}</dl></section></div></div>`;
   if(P.st==='done') return state(I.ok,'تم الدفع بالفعل','تم سداد هذه الفاتورة من قبل ولا يلزم أي إجراء.');
   if(P.st==='void') return state(I.ban,'الرابط غير متاح','تم إلغاء هذه الفاتورة. للاستفسار يُرجى التواصل مع النادي.');
