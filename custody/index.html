@@ -255,7 +255,7 @@ a:focus:not(:focus-visible) {
 .proto-nav-row {
   display: flex;
   align-items: center;
-  gap: 8px 14px;
+  gap: 10px 16px;
   flex-wrap: wrap;
   padding-top: 8px;
   border-top: 1px solid var(--cell-border);
@@ -266,6 +266,56 @@ a:focus:not(:focus-visible) {
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+}
+
+.proto-role-group {
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.proto-role-group .proto-group-lbl {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.proto-role-seg {
+  display: inline-flex;
+  border: 1.5px solid var(--navy);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.proto-role-seg button {
+  border: 0;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 700;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.proto-role-seg button + button {
+  border-inline-start: 1.5px solid var(--navy);
+}
+
+.proto-role-seg button:hover:not([aria-pressed="true"]) {
+  background: var(--bg);
+}
+
+.proto-role-seg button[aria-pressed="true"] {
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 800;
 }
 
 .proto-group-lbl {
@@ -330,16 +380,42 @@ a:focus:not(:focus-visible) {
   }
 }
 
+@media (max-width: 960px) {
+  .proto-bar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .proto-nav-row {
+    gap: 10px 14px;
+  }
+  .proto-role-group {
+    width: 100%;
+  }
+}
+
 @media (max-width: 720px) {
   .proto-bar {
     position: static;
-    padding: 8px 10px 10px;
+    padding: 10px 12px;
+    gap: 10px;
   }
   .proto-group {
     width: 100%;
   }
   .proto-group-lbl {
     width: 100%;
+  }
+  .proto-role-group .proto-group-lbl {
+    width: auto;
+  }
+  .proto-role-group .proto-role-seg {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .proto-role-group .proto-role-seg button {
+    padding: 0 10px;
+    font-size: 13px;
   }
   .vp-seg button {
     padding: 0 9px;
@@ -353,7 +429,7 @@ a:focus:not(:focus-visible) {
   }
   .scr-btn {
     font-size: 12px;
-    height: 34px;
+    height: 36px;
     padding: 0 10px;
   }
 }
@@ -5085,10 +5161,34 @@ select.tbl-field {
 .r9-role-tools button { min-height: 44px; font-size: 13px; white-space: normal; }
 .r9-compact-switch { display: none; }
 @media (width < 640px) {
-  .proto-bar.r9-preview { padding: 8px 16px; gap: 0; }
+  .proto-bar.r9-preview { padding: 10px 16px; gap: 0; }
   .r9-preview .proto-row-top { display: none; }
   .r9-preview .proto-nav-row { display: none; }
   .r9-preview .r9-compact-switch { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .r9-compact-role {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .r9-compact-role-lbl {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+    flex: none;
+  }
+  .r9-compact-role .proto-role-seg {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .r9-compact-role .proto-role-seg button {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
   .r9-compact-switch select { min-width: 0; max-width: 100%; min-height: 44px; font-size: 13px; }
   .r9-compact-switch > button {
     width: 44px; height: 44px; border: 1px solid var(--field-border);
@@ -5194,16 +5294,24 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   </div>
 
   <nav class="proto-nav-row" aria-label="التنقل بين شاشات وأوراق العهد" id="screen-switcher">
-    <div class="proto-group">
-      <span class="proto-group-lbl">الشاشات:</span>
-      <button type="button" class="scr-btn" data-view="my" aria-pressed="true">عهدي</button>
-      <button type="button" class="scr-btn" data-view="purchases" aria-pressed="false">مشتريات الفرع</button>
-      <button type="button" class="scr-btn" data-view="posting" aria-pressed="false">إدخال الشراء على الفرع</button>
-      <button type="button" class="scr-btn" data-view="period" aria-pressed="false">كشف نهاية الفترة</button>
-      <button type="button" class="scr-btn" data-view="inventory" aria-pressed="false">جرد نهاية الفترة</button>
+    <div class="proto-group proto-role-group">
+      <span class="proto-group-lbl" id="proto-role-lbl">أشوف النموذج كأني:</span>
+      <div class="proto-role-seg" role="group" aria-labelledby="proto-role-lbl" id="proto-role-switcher">
+        <button type="button" data-proto-role="manager" aria-pressed="true">مدير الفرع</button>
+        <button type="button" data-proto-role="officer" aria-pressed="false">مسؤول العهد</button>
+      </div>
     </div>
     <span class="proto-sep" aria-hidden="true"></span>
-    <div class="proto-group">
+    <div class="proto-group" id="proto-screens-group">
+      <span class="proto-group-lbl">الشاشات:</span>
+      <button type="button" class="scr-btn" data-view="my" data-role-scope="manager" aria-pressed="true">عهدي</button>
+      <button type="button" class="scr-btn" data-view="purchases" data-role-scope="manager" aria-pressed="false">مشتريات الفرع</button>
+      <button type="button" class="scr-btn" data-view="posting" data-role-scope="officer" aria-pressed="false" hidden>إدخال الشراء على الفرع</button>
+      <button type="button" class="scr-btn" data-view="period" data-role-scope="both" aria-pressed="false">كشف نهاية الفترة</button>
+      <button type="button" class="scr-btn" data-view="inventory" data-role-scope="both" aria-pressed="false">جرد نهاية الفترة</button>
+    </div>
+    <span class="proto-sep" aria-hidden="true"></span>
+    <div class="proto-group" id="proto-papers-group">
       <span class="proto-group-lbl">أوراق <bdi class="num-ltr">A4</bdi>:</span>
       <button type="button" class="scr-btn is-paper" data-view="paper-statement" aria-pressed="false">كشف العهدة</button>
       <button type="button" class="scr-btn is-paper" data-view="paper-warehouse" aria-pressed="false">جرد المستودع</button>
@@ -5490,6 +5598,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       view: 'my',
       lastScreen: 'my',
       vp: '1440',
+      role: 'manager', // 'manager' | 'officer'
 
       // شاشة 1: عهدي
       myTab: 'current', // 'todo' | 'current' | 'history'
@@ -5653,6 +5762,22 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           linkedItemId: null
         },
         {
+          id: 5,
+          itemName: 'طاولة استقبال',
+          branch: 'فرع الندى التجريبي',
+          ownerId: 'sara',
+          ownerName: 'سارة منصور',
+          date: '2027-01-05',
+          year: '2026',
+          qty: 1,
+          condition: 'new',
+          place: 'معرض الأثاث',
+          amount: 320.00,
+          notes: 'تجهيز بداية الفصل',
+          status: 'pending',
+          linkedItemId: null
+        },
+        {
           id: 3,
           itemName: 'أقماع تدريب',
           branch: 'فرع الندى التجريبي',
@@ -5685,7 +5810,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           linkedItemId: null
         }
       ],
-      nextPurchaseId: 5,
+      nextPurchaseId: 6,
       purchaseMode: 'list', // 'list' | 'create' | 'edit'
       editingPurchaseId: null,
       purchaseSearch: '',
@@ -5710,7 +5835,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       mobReasonNoteOpen: {},
 
       // شاشة 4: كشف نهاية الفترة والنسخ (1.9)
-      periodRole: 'officer', // 'officer' | 'manager'
+      periodRole: 'manager', // 'officer' | 'manager'
       periodCreatingNew: false,
       periodPrepareManager: 'سارة منصور',
       periodActiveVersion: 2,
@@ -5752,7 +5877,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       periodErrors: {},
 
       // شاشة 5: جرد نهاية الفترة واستكمال النقص (1.10)
-      invRole: 'officer', // 'officer' | 'manager'
+      invRole: 'manager', // 'officer' | 'manager'
       invPhase: 'start', // 'start' | 'waiting' | 'confirm' | 'saved'
       invSavedDate: '2026-12-10',
       invRequestRef: 'RFR-29E8A9C1DCE0',
@@ -5815,10 +5940,63 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   }
 
   function currentRoleIsOfficer() {
-    if (state.view === 'posting') return true;
-    if (state.view === 'period') return state.periodRole === 'officer';
-    if (state.view === 'inventory') return state.invRole === 'officer';
-    return false;
+    return state.role === 'officer';
+  }
+
+  function syncRoleForView(view) {
+    if (view === 'my' || view === 'purchases') {
+      state.role = 'manager';
+      state.periodRole = 'manager';
+      state.invRole = 'manager';
+    } else if (view === 'posting') {
+      state.role = 'officer';
+      state.periodRole = 'officer';
+      state.invRole = 'officer';
+    }
+  }
+
+  function syncProtoRoleUI() {
+    $$('[data-proto-role]', protoBar).forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.protoRole === state.role));
+    });
+    $$('#proto-screens-group button[data-role-scope]').forEach(btn => {
+      const scope = btn.dataset.roleScope;
+      btn.hidden = scope !== 'both' && scope !== state.role;
+    });
+  }
+
+  function switchProtoRole(nextRole) {
+    if (nextRole !== 'manager' && nextRole !== 'officer') return;
+    closeMobSheet(false);
+    closeConfirmDialog(false);
+    state.openCalId = null;
+    closeTopDropdowns();
+    admShell.classList.remove('drawer-open');
+
+    state.role = nextRole;
+    state.periodRole = nextRole;
+    state.invRole = nextRole;
+    state.periodCreatingNew = false;
+
+    const isPaper = state.view.startsWith('paper-');
+    if (nextRole === 'officer') {
+      if (state.view === 'my' || state.view === 'purchases') {
+        state.view = 'posting';
+        state.postingMode = 'list';
+      } else if (isPaper && (state.lastScreen === 'my' || state.lastScreen === 'purchases')) {
+        state.lastScreen = 'posting';
+      }
+    } else {
+      if (state.view === 'posting') {
+        state.view = 'purchases';
+        state.purchaseMode = 'list';
+      } else if (isPaper && state.lastScreen === 'posting') {
+        state.lastScreen = 'purchases';
+      }
+    }
+
+    render();
+    if (!isPaper) scrollToPageTop();
   }
 
   /* ==================== تحديث القائمة الجانبية والشريط العلوي ==================== */
@@ -6359,10 +6537,18 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     });
   }
 
+  function yearDiffersFromDate(workYear, isoDate) {
+    const dateYear = String(isoDate || '').split('-')[0];
+    return !!(workYear && dateYear && String(workYear) !== dateYear);
+  }
+
   function purchaseMetaRows(p) {
+    const yearPart = yearDiffersFromDate(p.year, p.date)
+      ? `<span><span class="meta-separator" aria-hidden="true">·</span>عام العمل ${bdi(p.year)}</span>`
+      : '';
     return `
       <div class="meta-row"><span>${esc(p.branch)}</span><span><span class="meta-separator" aria-hidden="true">·</span>${esc(p.ownerName)}</span></div>
-      <div class="meta-row"><span>${bdi(fmtDateDMY(p.date))}</span><span><span class="meta-separator" aria-hidden="true">·</span>عام العمل ${bdi(p.year)}</span></div>
+      <div class="meta-row"><span>${bdi(fmtDateDMY(p.date))}</span>${yearPart}</div>
     `;
   }
 
@@ -6542,7 +6728,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             ${badgeHtml}
           </div>
           <div class="m-row-mid">
-            <span class="m-row-sub">${bdi(fmtDateDMY(p.date))} · ${esc(p.ownerName)} · العدد ${bdi(p.qty)}</span>
+            <span class="m-row-sub">${bdi(fmtDateDMY(p.date))}${yearDiffersFromDate(p.year, p.date) ? ` · عام العمل ${bdi(p.year)}` : ''} · ${esc(p.ownerName)} · العدد ${bdi(p.qty)}</span>
             <span class="m-row-metrics"><span>${amtText}</span><span class="m-row-chev" aria-hidden="true">${ICONS.chevLeft}</span></span>
           </div>
         </button>
@@ -6797,7 +6983,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             ${badgeHtml}
           </div>
           <div class="m-row-mid">
-            <span class="m-row-sub">${bdi(fmtDateDMY(p.date))} · ${esc(p.ownerName)} · العدد ${bdi(p.qty)}</span>
+            <span class="m-row-sub">${bdi(fmtDateDMY(p.date))}${yearDiffersFromDate(p.year, p.date) ? ` · عام العمل ${bdi(p.year)}` : ''} · ${esc(p.ownerName)} · العدد ${bdi(p.qty)}</span>
             <span class="m-row-metrics"><span>${bdi(fmtMoney(p.amount))} <span class="m-lbl-muted">ريال</span></span><span class="m-row-chev" aria-hidden="true">${ICONS.chevLeft}</span></span>
           </div>
         </button>
@@ -6913,11 +7099,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     const roleBarHtml = `
       <div class="subswitch-bar">
-        <div class="role-seg" role="group" aria-label="التبديل بين دور مسؤول العهد ومدير الفرع">
-          <button type="button" data-period-role="officer" aria-pressed="${isOfficer}">شاشة مسؤول العهد</button>
-          <button type="button" data-period-role="manager" aria-pressed="${!isOfficer}">شاشة مدير الفرع</button>
-        </div>
-
         <div class="subswitch-right">
           <div class="version-pills" aria-label="نسخ كشف نهاية الفترة">
             ${state.periodVersions.map(v => `
@@ -7094,7 +7275,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             <span>${esc(verObj.branch)} · ${esc(verObj.manager)}</span>
             ${periodStatusBadge(verObj.status, false)}
           </div>
-          <div class="mob-meta-line2">عام ${bdi(verObj.year)} · النسخة ${bdi(verObj.version)}${verObj.sentAt ? ` · الإرسال ${bdi(fmtDateDMY(verObj.sentAt))}` : ` · الإعداد ${bdi(fmtDateDMY(verObj.preparedAt))}`}</div>
+          <div class="mob-meta-line2">${yearDiffersFromDate(verObj.year, verObj.sentAt || verObj.preparedAt) ? `عام ${bdi(verObj.year)} · ` : ''}النسخة ${bdi(verObj.version)}${verObj.sentAt ? ` · الإرسال ${bdi(fmtDateDMY(verObj.sentAt))}` : ` · الإعداد ${bdi(fmtDateDMY(verObj.preparedAt))}`}</div>
         </div>
         <div class="meta-strip-card has-mob-summary">
           <div class="meta-strip-head">
@@ -7280,7 +7461,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           <span>${esc(verObj.branch)} · ${esc(verObj.manager)}</span>
           ${periodStatusBadge(verObj.status, true)}
         </div>
-        <div class="mob-meta-line2">عام ${bdi(verObj.year)} · النسخة ${bdi(verObj.version)} · الإرسال ${bdi(fmtDateDMY(verObj.sentAt))}</div>
+        <div class="mob-meta-line2">${yearDiffersFromDate(verObj.year, verObj.sentAt) ? `عام ${bdi(verObj.year)} · ` : ''}النسخة ${bdi(verObj.version)} · الإرسال ${bdi(fmtDateDMY(verObj.sentAt))}</div>
       </div>
       <div class="meta-strip-card has-mob-summary">
         <div class="meta-strip-head">
@@ -7344,10 +7525,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const isOfficer = state.invRole === 'officer';
     const roleBarHtml = `
       <div class="subswitch-bar">
-        <div class="role-seg" role="group" aria-label="التبديل بين جرد مسؤول العهد وإفادة مدير الفرع">
-          <button type="button" data-inv-role="officer" aria-pressed="${isOfficer}">شاشة مسؤول العهد</button>
-          <button type="button" data-inv-role="manager" aria-pressed="${!isOfficer}">شاشة مدير الفرع</button>
-        </div>
         <div class="version-pills">
           <button type="button" class="btn-pdf-outline" data-go-view="paper-period">
             ${ICONS.printer}<span>معاينة ورقة كشف نهاية الفترة</span>
@@ -7498,7 +7675,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
         <div class="mob-meta-summary">
           <div class="mob-meta-line1"><span>فرع الندى التجريبي · سارة منصور</span></div>
-          <div class="mob-meta-line2">عام ${bdi('2026')} · النسخة ${bdi('1')} · الإرسال ${bdi('10-12-2026')}</div>
+          <div class="mob-meta-line2">النسخة ${bdi('1')} · الإرسال ${bdi('10-12-2026')}</div>
         </div>
         <div class="meta-strip-card has-mob-summary">
           <div class="meta-strip-grid">
@@ -7716,7 +7893,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
       <div class="mob-meta-summary">
         <div class="mob-meta-line1"><span>فرع الندى التجريبي · سارة منصور</span></div>
-        <div class="mob-meta-line2">عام ${bdi('2026')} · النسخة ${bdi('1')} · الإرسال ${bdi('10-12-2026')}</div>
+        <div class="mob-meta-line2">النسخة ${bdi('1')} · الإرسال ${bdi('10-12-2026')}</div>
       </div>
       <div class="meta-strip-card has-mob-summary">
         <div class="meta-strip-grid">
@@ -8323,9 +8500,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     compactSwitch.hidden = !mobileLayout || isPaper;
     if (compactSwitch.hidden) return;
 
-    const options = $$('.proto-group', protoBar).map(group => {
+    const options = $$('#proto-screens-group, #proto-papers-group', protoBar).map(group => {
       const label = $('.proto-group-lbl', group).textContent.trim().replace(/:$/, '');
-      return `<optgroup label="${esc(label)}">${$$('[data-view]', group).map(btn =>
+      return `<optgroup label="${esc(label)}">${$$('[data-view]', group).filter(btn => !btn.hidden).map(btn =>
         `<option value="${btn.dataset.view}" ${state.view === btn.dataset.view ? 'selected' : ''}>${esc(btn.textContent.trim())}</option>`
       ).join('')}</optgroup>`;
     }).join('');
@@ -8334,6 +8511,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     ).join('');
 
     compactSwitch.innerHTML = `
+      <div class="r9-compact-role">
+        <span class="r9-compact-role-lbl" id="r9-role-lbl">أشوف النموذج كأني:</span>
+        <div class="proto-role-seg" role="group" aria-labelledby="r9-role-lbl">
+          <button type="button" data-proto-role="manager" aria-pressed="${state.role === 'manager'}">مدير الفرع</button>
+          <button type="button" data-proto-role="officer" aria-pressed="${state.role === 'officer'}">مسؤول العهد</button>
+        </div>
+      </div>
       <select class="ui-select" aria-label="التنقل بين شاشات وأوراق العهد" id="r9-view-switch">
         ${options}<optgroup label="مبدل مقاس الشاشة">${sizes}</optgroup>
       </select>
@@ -8350,12 +8534,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     title.append(tools);
 
     const switchBar = $('.subswitch-bar', screenRoot);
-    const role = switchBar && $('.role-seg', switchBar);
-    if (role) {
-      const host = document.createElement('div');
-      host.className = 'r9-role-tools';
-      host.append(role);
-      placeMobileRoles(host);
+    if (switchBar) {
       switchBar.hidden = true;
     }
     const print = $('.subswitch-bar .btn-pdf-outline, .toolbar-year-row .btn-pdf-outline', screenRoot);
@@ -8424,7 +8603,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       if (!state.periodCreatingNew) {
         const line = $('.mob-meta-line2', context);
         if (line) {
-          line.innerHTML = line.innerHTML.replace(/ · النسخة <bdi[^>]*>\d+<\/bdi>/, '');
+          line.innerHTML = line.innerHTML.replace(/(?: · )?النسخة <bdi[^>]*>\d+<\/bdi>(?: · )?/, m => (m.startsWith(' · ') && m.endsWith(' · ') ? ' · ' : ''));
           actions.append(line);
         }
       }
@@ -8588,6 +8767,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     deviceFrame.classList.toggle('r9-mobile', mobileLayout);
     const phoneScrollTop = mobileScrollport.scrollTop;
     prepareMobileFrame();
+    syncProtoRoleUI();
     renderMobilePreviewTools(isPaper);
 
     $$('#screen-switcher button[data-view]').forEach(b => {
@@ -9041,6 +9221,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   }
 
   $('#screen-switcher').addEventListener('click', e => {
+    const roleBtn = e.target.closest('button[data-proto-role]');
+    if (roleBtn) {
+      switchProtoRole(roleBtn.dataset.protoRole);
+      return;
+    }
     const btn = e.target.closest('button[data-view]');
     if (!btn) return;
     closeMobSheet(false);
@@ -9049,6 +9234,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     closeTopDropdowns();
     admShell.classList.remove('drawer-open');
     state.view = btn.dataset.view;
+    syncRoleForView(state.view);
     render();
     scrollToPageTop();
   });
@@ -9062,7 +9248,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     closeTopDropdowns();
     admShell.classList.remove('drawer-open');
     state.vp = btn.dataset.vp;
-    if (state.view.startsWith('paper-')) state.view = state.lastScreen || 'my';
+    if (state.view.startsWith('paper-')) state.view = state.lastScreen || (state.role === 'officer' ? 'posting' : 'my');
     render();
   });
 
@@ -9071,10 +9257,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     closeConfirmDialog(false);
     const curView = state.view;
     const curVp = state.vp;
+    const curRole = state.role;
     preserveScroll(e.currentTarget, () => {
       state = createInitialState();
       state.view = curView;
       state.vp = curVp;
+      state.role = curRole;
+      state.periodRole = curRole;
+      state.invRole = curRole;
       render();
     });
     showToast('تم استعادة بيانات النموذج التجريبية');
@@ -9115,6 +9305,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   });
 
   document.addEventListener('click', e => {
+    const compactRoleBtn = e.target.closest('.r9-compact-switch [data-proto-role]');
+    if (compactRoleBtn) {
+      switchProtoRole(compactRoleBtn.dataset.protoRole);
+      return;
+    }
     if (e.target.closest('#r9-reset')) {
       $('#btn-reset-demo').click();
       return;
@@ -9252,6 +9447,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       if (mobileLayout && goBtn.closest('#mob-sheet')) closeMobSheet(false);
       admShell.classList.remove('drawer-open');
       state.view = goBtn.dataset.goView;
+      syncRoleForView(state.view);
       if (state.view === 'purchases') state.purchaseMode = 'list';
       if (state.view === 'posting') state.postingMode = 'list';
       render();
@@ -9312,7 +9508,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     if (openPeriodMgr) {
       closeMobSheet(false);
       state.periodActiveVersion = Number(openPeriodMgr.dataset.openPeriodMgr);
+      state.role = 'manager';
       state.periodRole = 'manager';
+      state.invRole = 'manager';
       state.periodCreatingNew = false;
       state.view = 'period';
       render();
@@ -9323,6 +9521,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const openShortageMgr = e.target.closest('[data-open-shortage-mgr]');
     if (openShortageMgr) {
       closeMobSheet(false);
+      state.role = 'manager';
+      state.periodRole = 'manager';
       state.invRole = 'manager';
       state.view = 'inventory';
       render();
@@ -9456,7 +9656,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const pRoleBtn = e.target.closest('[data-period-role]');
     if (pRoleBtn) {
       preserveScroll(pRoleBtn, () => {
-        state.periodRole = pRoleBtn.dataset.periodRole;
+        const nextR = pRoleBtn.dataset.periodRole;
+        state.role = nextR;
+        state.periodRole = nextR;
+        state.invRole = nextR;
         state.periodCreatingNew = false;
         render();
       });
@@ -9528,7 +9731,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const iRoleBtn = e.target.closest('[data-inv-role]');
     if (iRoleBtn) {
       preserveScroll(iRoleBtn, () => {
-        state.invRole = iRoleBtn.dataset.invRole;
+        const nextR = iRoleBtn.dataset.invRole;
+        state.role = nextR;
+        state.periodRole = nextR;
+        state.invRole = nextR;
         render();
       });
       return;
