@@ -3059,6 +3059,10 @@ select.tbl-field {
 @media screen {
   .pdf-table.is-wh-purch { min-width: 720px; }
   .pdf-table.is-wh-purch td:not(.ta-start) { white-space: nowrap; }
+  .pdf-tbl-wrap.is-scrollable { max-width: 100%; min-width: 0; }
+  .is-scrollable .pdf-table { min-width: 660px; }
+  .is-scrollable .pdf-report-table { min-width: 720px; }
+  .is-scrollable .pdf-table td:not(.ta-start) { white-space: nowrap; }
 }
 
 .pdf-table .money-val {
@@ -4949,17 +4953,7 @@ select.tbl-field {
 .r9-mobile .r9-progress-row { font-size: 13px; color: var(--r9-muted); }
 .r9-context-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .r9-context-actions:empty { display: none; }
-.r9-mobile .r9-version {
-  min-height: 44px;
-  padding: 0 8px;
-  border: 1px solid var(--r9-rule);
-  border-radius: 8px;
-  background: var(--white);
-  color: var(--r9-ink);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 500;
-}
+.r9-mobile .r9-version,
 .r9-mobile .r9-version { display: inline-flex; align-items: center; gap: 4px; }
 .r9-version svg { width: 14px; }
 .r9-mobile .mob-flat-wrap { gap: 16px; }
@@ -5862,6 +5856,119 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 }
 
 
+
+.period-flow {
+  margin-block-end: 14px;
+  padding: 12px 16px;
+}
+.period-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.period-flow-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--footer-gray);
+  font-size: 13px;
+}
+.period-flow-steps li[aria-current] { color: var(--navy); font-weight: 700; }
+.period-flow-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  height: 24px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  line-height: 1;
+}
+.period-flow-steps li.is-done .period-flow-number {
+  color: #0d7c66;
+  background: #eaf8f5;
+  border-color: #c0e4dc;
+}
+.period-flow-steps li[aria-current] .period-flow-number {
+  color: var(--navy);
+  background: #eff6ff;
+  border-color: var(--navy);
+}
+.period-turn {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--footer-gray);
+}
+.period-flow-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-block-end: 12px;
+}
+.period-history { flex: 1 1 60%; min-width: 0; }
+.period-history summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--navy);
+  font-size: 13px;
+  padding: 8px 0;
+}
+.period-history-list { margin: 0; padding: 0 12px; list-style: none; }
+.period-history-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+}
+.period-history-list li + li { border-block-start: 1px solid #eef1f5; }
+.period-history-list button { margin-inline-start: auto; }
+.period-update { margin-block-end: 12px; }
+.r9-mobile .r9-context .period-flow {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+.r9-mobile .period-flow-steps { position: relative; gap: 0; }
+.r9-branch-trigger-end { display: grid; justify-items: end; gap: 4px; }
+.r9-branch-trigger-end .status-pill { white-space: normal; text-align: center; }
+
+.r9-mobile .period-flow-steps::before {
+  content: "";
+  position: absolute;
+  inset-inline: 12.5%;
+  top: 12px;
+  border-top: 2px solid #e2e8f0;
+}
+.r9-mobile .period-flow-steps li { justify-content: center; position: relative; }
+.r9-mobile .period-flow-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.r9-mobile .period-flow-current { margin-top: 8px; font-size: 15px; color: var(--navy); }
+.r9-mobile .period-turn { margin-top: 0; }
+.r9-mobile .period-flow-tools { margin-block: 0 8px; }
+.r9-mobile .period-flow-tools:empty { display: none; }
+.r9-mobile .period-history summary { padding-block: 8px 4px; }
+body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
+  inset-block-end: 132px;
+  pointer-events: none;
+}
+.r9-mobile .period-update { width: 100%; }
+.r9-mobile .period-update .calm-info-msg { white-space: normal; }
+.r9-mobile .r9-actions > .btn-primary:only-child { width: 100%; }
+
 </style>
 </head>
 <body>
@@ -6070,7 +6177,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         <span class="swatch sw-teal" aria-hidden="true"></span>
         <div class="legend-text">
           <strong>إطار فيروزي (<span dir="ltr" style="unicode-bidi:bidi-override">#2BBCB3</span>)</strong>
-          <span>تمييز الخيار المحدد أو النسخة المختارة بالإطار فقط دون تعبئة ملونة.</span>
+          <span>تمييز الخيار المحدد بالإطار فقط دون تعبئة ملونة.</span>
         </div>
       </div>
       <div class="legend-item">
@@ -6297,7 +6404,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           name: 'فرع الندى التجريبي',
           shortName: 'الندى',
           manager: 'سارة منصور',
-          stats: { vouchers: 3, delivered: 21, awaitingManager: 0, returnedGood: 5, damaged: 1, missing: 3, remaining: 12, cleared: false }
+          stats: { vouchers: 3, delivered: 21, awaitingManager: 0, returnedGood: 5, damaged: 1, missing: 0, remaining: 15, cleared: false }
         },
         {
           id: 'narjis',
@@ -6575,8 +6682,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             { id: 1, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0001', qty: 8 },
             { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', qty: 5 }
           ],
-          periodCreatingNew: false,
-          periodActiveVersion: 2,
           periodVersions: [
             {
               version: 1,
@@ -6630,8 +6735,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             { id: 1, name: 'طاولات أنشطة', sourceLabel: 'سند تسليم', ref: 'CST-2026-0011', qty: 8 },
             { id: 2, name: 'مكعبات بناء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0014', qty: 6 }
           ],
-          periodCreatingNew: false,
-          periodActiveVersion: 1,
           periodVersions: [
             {
               version: 1,
@@ -6663,21 +6766,19 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             { id: 1, name: 'كرات سلة', sourceLabel: 'سند تسليم', ref: 'CST-2026-0008', qty: 6 },
             { id: 2, name: 'سبورة بيضاء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0012', qty: 4 }
           ],
-          periodCreatingNew: false,
-          periodActiveVersion: 1,
           periodVersions: [
             {
               version: 1,
-              status: 'draft',
+              status: 'matched',
               branch: 'فرع الملقا التجريبي',
               manager: 'هند القحطاني',
               year: '2026',
               preparedAt: '2026-12-09',
-              sentAt: '',
+              sentAt: '2026-12-09',
               lines: [
-                { id: 1, name: 'كرات سلة', sourceLabel: 'سند تسليم', ref: 'CST-2026-0008', qty: 6, managerQty: '', managerNote: '' },
-                { id: 2, name: 'سبورة بيضاء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0012', qty: 4, managerQty: '', managerNote: '' },
-                { id: 3, name: 'طابعة ملصقات', sourceLabel: 'شراء', ref: '10', qty: 1, managerQty: '', managerNote: '' }
+                { id: 1, name: 'كرات سلة', sourceLabel: 'سند تسليم', ref: 'CST-2026-0008', qty: 6, managerQty: 6, managerNote: '' },
+                { id: 2, name: 'سبورة بيضاء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0012', qty: 4, managerQty: 4, managerNote: '' },
+                { id: 3, name: 'طابعة ملصقات', sourceLabel: 'شراء', ref: '10', qty: 1, managerQty: 1, managerNote: '' }
               ]
             }
           ],
@@ -6700,8 +6801,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             { id: 1, name: 'ألوان خشبية', sourceLabel: 'سند تسليم', ref: 'CST-2026-0004', qty: 7 },
             { id: 2, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0006', qty: 5 }
           ],
-          periodCreatingNew: false,
-          periodActiveVersion: 1,
           periodVersions: [
             {
               version: 1,
@@ -6736,8 +6835,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         },
         aqiq: {
           baseHoldings: [],
-          periodCreatingNew: false,
-          periodActiveVersion: 0,
           periodVersions: [],
           periodDraftInputs: {},
           periodErrors: {},
@@ -6754,7 +6851,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
       // خيارات معاينة أوراق A4
       paperWarehouseCat: 'all',
-      paperPeriodVer: 1,
+      paperPeriodSelection: null,
       paperVoucherCode: 'CST-2026-0001',
 
       // حالة التقويم المفتوح
@@ -6796,10 +6893,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     return currentRoleIsOfficer() ? state.vouchers : state.vouchers.filter(v => v.branch === getActiveBranch().name);
   }
 
-  function getVisibleStatements(wf) {
-    return currentRoleIsOfficer() ? wf.periodVersions : wf.periodVersions.filter(v => v.sentAt);
-  }
-
   function getWorkflow(branchId) {
     return state.branchWorkflows[branchId || getActiveBranchId()] || state.branchWorkflows.nada;
   }
@@ -6820,56 +6913,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     let damaged = base.damaged;
     let missing = base.missing;
     let remaining = base.remaining;
-    let cleared = base.cleared;
+    const { key: statusKey, label: statusLabel, cls: statusCls, dot: dotCls } = getPeriodStage(branch);
+    const cleared = statusKey === 'cleared';
 
-    if (wf && wf.invPhase === 'saved' && vouchers > 0) {
-      const postedMissing = wf.invLines.reduce((s, ln) => s + Math.max(0, ln.recorded - Number(ln.postedQty ?? ln.officerQty ?? 0)), 0);
-      if (postedMissing === 0 && awaitingManager === 0) {
-        returnedGood = Math.max(returnedGood, delivered - damaged);
-        missing = 0;
-        remaining = 0;
-        cleared = true;
-      } else {
-        missing = postedMissing;
-        remaining = 0;
-      }
-    }
-
-    let statusKey = 'awaiting_return';
-    let statusLabel = 'بانتظار الاستلام';
-    let statusCls = 'st-info';
-    let dotCls = 'is-info';
-
-    if (vouchers === 0 && pendingPurchases === 0) {
-      statusKey = 'empty';
-      statusLabel = 'لا توجد عهد';
-      statusCls = 'st-off';
-      dotCls = 'is-off';
-    } else if (cleared) {
-      statusKey = 'cleared';
-      statusLabel = 'تم الإخلاء';
-      statusCls = 'st-ok';
-      dotCls = 'is-ok';
-    } else if (awaitingManager > 0) {
-      statusKey = 'awaiting_ack';
-      statusLabel = 'بانتظار إقرار المدير';
-      statusCls = 'st-warn';
-      dotCls = 'is-warn';
-    } else if (missing > 0) {
-      statusKey = 'shortage';
-      statusLabel = 'بانتظار استكمال النقص';
-      statusCls = 'st-danger';
-      dotCls = 'is-warn';
-    } else if (pendingPurchases > 0) {
-      statusKey = 'pending_purchases';
-      statusLabel = 'مشتريات بانتظار الإدخال';
-      statusCls = 'st-info';
-      dotCls = 'is-info';
-    } else {
-      statusKey = 'awaiting_clearance';
-      statusLabel = 'بانتظار الإخلاء';
-      statusCls = 'st-warn';
-      dotCls = 'is-warn';
+    if (wf.invPhase === 'saved') {
+      missing = wf.invLines.reduce((sum, ln) => sum + Math.max(0, ln.recorded - ln.postedQty), 0);
+      remaining = 0;
+      if (cleared) returnedGood = Math.max(returnedGood, delivered - damaged);
+    } else if (periodInventoryStarted(wf)) {
+      missing = wf.invLines.reduce((sum, ln) => sum + (computeInvRow(ln).missing ?? 0), 0);
     }
 
     const needsAck = awaitingManager > 0;
@@ -6928,7 +6980,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         <span class="obb-kicker">الفرع المفتوح:</span>
         <span class="obb-name">${esc(activeBr.name)}</span>
         <span class="obb-mgr">· ${esc(activeBr.manager)}</span>
-        <span class="status-pill ${activeStats.statusCls}">${esc(activeStats.statusLabel)}</span>
+        <span class="status-pill ${activeStats.statusCls}" data-period-surface="branch">${esc(activeStats.statusLabel)}</span>
       `
       : `
         <span class="obb-kicker">نطاق العرض:</span>
@@ -6948,8 +7000,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   function getTodoTasks() {
     const wf = state.branchWorkflows.nada;
     const tasks = [];
-    const sentVer = wf.periodVersions.slice().reverse().find(v => v.status === 'sent');
-    if (sentVer) {
+    const sentVer = latestPeriodStatement(wf);
+    const stage = getPeriodStage(getBranchById('nada'));
+    if (stage.key === 'matching') {
       tasks.push({
         type: 'period',
         title: 'كشف نهاية الفترة',
@@ -6958,7 +7011,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         version: sentVer.version
       });
     }
-    if (wf.invPhase === 'waiting' && !wf.invManagerSubmitted) {
+    if (stage.key === 'shortage') {
       tasks.push({
         type: 'shortage',
         ref: wf.invRequestRef
@@ -7002,10 +7055,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     closeTopDropdowns();
     admShell.classList.remove('drawer-open');
 
+    state.paperPeriodSelection = null;
     state.role = nextRole;
     state.periodRole = nextRole;
     state.invRole = nextRole;
-    getWorkflow().periodCreatingNew = false;
 
     const isPaper = state.view.startsWith('paper-');
     if (nextRole === 'officer') {
@@ -7174,6 +7227,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     let tabBody = '';
 
     if (state.myTab === 'todo') {
+      const stage = getPeriodStage(getActiveBranch());
       if (!todos.length) {
         tabBody = `
           <div class="empty-state">
@@ -7192,9 +7246,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
               <div class="task-card-body">
                 <div class="task-card-top">
                   <h3>كشف نهاية الفترة</h3>
-                  <span class="status-pill st-info">بانتظار المطابقة</span>
+                  ${periodStageBadge(stage, 'status-pill')}
                 </div>
-                <p>${esc(periodTask.branch)} · ${bdi(periodTask.date)} · النسخة ${bdi(periodTask.version)}</p>
+                <p>${esc(periodTask.branch)} · ${bdi(periodTask.date)}</p>
               </div>
               <button type="button" class="btn-calm" data-open-period-mgr="${periodTask.version}">فتح الكشف</button>
             </div>
@@ -7208,7 +7262,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                 <div class="task-card-top">
                   <h3>طلب إعادة للاستكمال</h3>
                   <span class="num-ltr" style="font-size:12.5px;color:var(--footer-gray);font-weight:700">${esc(shortageTask.ref)}</span>
-                  <span class="status-pill st-warn">بانتظار ردك</span>
+                  ${periodStageBadge(stage, 'status-pill')}
                 </div>
                 <p>يراجع مدير الفرع سبب الإعادة ويكتب رده لمسؤول العهد.</p>
                 <p style="color:var(--navy);font-weight:600">سبب الإعادة: إعادة لاستكمال النقص</p>
@@ -7224,10 +7278,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             <button type="button" class="m-list-btn" data-mob-sheet="todo:period">
               <div class="m-row-top">
                 <span class="m-row-title">كشف نهاية الفترة</span>
-                <span class="m-badge st-info">بانتظار المطابقة</span>
+                ${periodStageBadge(stage, 'm-badge')}
               </div>
               <div class="m-row-mid">
-                <span class="m-row-sub">${bdi(periodTask.date)} · النسخة ${bdi(periodTask.version)}</span>
+                <span class="m-row-sub">${bdi(periodTask.date)}</span>
                 <span class="m-row-chev" aria-hidden="true">${ICONS.chevLeft}</span>
               </div>
             </button>
@@ -7238,7 +7292,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             <button type="button" class="m-list-btn" data-mob-sheet="todo:shortage">
               <div class="m-row-top">
                 <span class="m-row-title">طلب إعادة للاستكمال</span>
-                <span class="m-badge st-warn">بانتظار ردك</span>
+                ${periodStageBadge(stage, 'm-badge')}
               </div>
               <div class="m-row-mid">
                 <span class="m-row-sub">${bdi(shortageTask.ref)} · إعادة لاستكمال النقص</span>
@@ -8181,20 +8235,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   function openBranchHubDialog(branchId, trigger) {
     const br = getBranchById(branchId);
     const st = getBranchTrackingStats(br);
-    const wf = getWorkflow(br.id);
     const branchPurch = state.purchases.filter(p => p.branchId === br.id);
     const pendingPurch = branchPurch.filter(p => p.status === 'pending').length;
-    const latestVer = wf.periodVersions[wf.periodVersions.length - 1];
-    const periodNote = latestVer
-      ? `النسخة ${latestVer.version} (${latestVer.status === 'matched' ? 'مطابقة' : latestVer.status === 'sent' ? 'مرسلة للمدير' : 'مسودة'})`
-      : 'لا يوجد كشف بعد';
-    const invNote = !wf.invLines.length
-      ? (st.awaitingManager > 0 ? 'بانتظار إقرار المدير' : 'لا توجد عهد للجرد')
-      : wf.invPhase === 'saved'
-        ? 'تم حفظ الجرد'
-        : st.missing > 0
-          ? `ناقص ${st.missing} قطع`
-          : 'جاهز للجرد';
 
     const overlay = $('#dlg-overlay');
     const dlg = $('#dlg-confirm');
@@ -8222,11 +8264,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         </button>
         <button type="button" class="branch-hub-act" data-open-branch-view="period:${br.id}">
           <strong>كشف نهاية الفترة</strong>
-          <small>${esc(periodNote)}</small>
+          <small>${esc(st.statusLabel)}</small>
         </button>
         <button type="button" class="branch-hub-act" data-open-branch-view="inventory:${br.id}">
           <strong>جرد نهاية الفترة</strong>
-          <small>${esc(invNote)}</small>
+          <small>${esc(st.statusLabel)}</small>
         </button>
       </div>
     `;
@@ -8288,7 +8330,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           <td class="${s.remaining > 0 ? 'val-ok' : 'val-zero'}">${bdi(s.remaining)}</td>
           <td>
             <div class="trk-status-cell">
-              <span class="status-pill ${s.statusCls}">${esc(s.statusLabel)}</span>
+              <span class="status-pill ${s.statusCls}" data-period-surface="tracking">${esc(s.statusLabel)}</span>
               <span class="trk-open-chev" aria-hidden="true">${ICONS.chevLeft}</span>
             </div>
           </td>
@@ -8309,7 +8351,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         <button type="button" class="m-list-btn" data-mob-sheet="branch-hub:${s.branch.id}">
           <div class="m-row-top">
             <span class="m-row-title">${esc(s.branch.name)}</span>
-            <span class="m-badge ${s.statusCls}">${esc(s.statusLabel)}</span>
+            <span class="m-badge ${s.statusCls}" data-period-surface="tracking">${esc(s.statusLabel)}</span>
           </div>
           <div class="m-row-mid">
             <span class="m-row-sub">${shortSub}</span>
@@ -8487,125 +8529,127 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     `;
   }
 
-  /* ==================== الشاشة 4: كشف نهاية الفترة والنسخ (1.9) ==================== */
+  /* ==================== الشاشة 4: كشف نهاية الفترة (1.9) ==================== */
   function getCurrentBranchHoldings(branchId) {
     const bid = branchId || getActiveBranchId();
     const wf = getWorkflow(bid);
     const base = wf.baseHoldings.map(x => ({ ...x }));
     state.purchases
       .filter(p => p.branchId === bid && p.status === 'in_custody')
-      .forEach((p, idx) => {
+      .forEach(p => {
         base.push({ id: 100 + p.id, name: p.itemName, sourceLabel: 'شراء', ref: String(p.id), qty: p.qty });
       });
     return base;
   }
 
-  function periodStatusBadge(st, forManager) {
-    if (st === 'draft') return '<span class="status-pill st-off">مسودة</span>';
-    if (st === 'sent') return forManager
-      ? '<span class="status-pill st-info">بانتظار المطابقة</span>'
-      : '<span class="status-pill st-info">تم الإرسال</span>';
-    return '<span class="status-pill st-ok">تمت المطابقة</span>';
+  const PERIOD_STEPS = ['تجهيز الكشف', 'عند مدير الفرع للمطابقة', 'تمت المطابقة', 'جرد نهاية الفترة'];
+  const PERIOD_STAGES = {
+    empty: { step: 1, label: 'لا توجد عهد', cls: 'st-off', dot: 'is-off' },
+    pending_purchases: { step: 1, label: 'مشتريات بانتظار الإدخال', cls: 'st-info', dot: 'is-info', turn: 'مسؤول العهد' },
+    preparing: { step: 1, label: PERIOD_STEPS[0], cls: 'st-off', dot: 'is-off', turn: 'مسؤول العهد' },
+    matching: { step: 2, label: PERIOD_STEPS[1], cls: 'st-info', dot: 'is-info', turn: 'مدير الفرع' },
+    matched: { step: 3, label: PERIOD_STEPS[2], cls: 'st-ok', dot: 'is-ok', turn: 'مسؤول العهد' },
+    awaiting_ack: { step: 3, label: 'بانتظار إقرار المدير', cls: 'st-warn', dot: 'is-warn', turn: 'مدير الفرع' },
+    inventory: { step: 4, label: PERIOD_STEPS[3], cls: 'st-info', dot: 'is-info', turn: 'مسؤول العهد' },
+    shortage: { step: 4, label: 'بانتظار استكمال النقص', cls: 'st-warn', dot: 'is-warn', turn: 'مدير الفرع' },
+    confirm: { step: 4, label: 'بانتظار مراجعة الإفادة', cls: 'st-info', dot: 'is-info', turn: 'مسؤول العهد' },
+    saved: { step: 4, label: 'تم حفظ الجرد', cls: 'st-ok', dot: 'is-ok' },
+    cleared: { step: 4, label: 'تم الإخلاء', cls: 'st-ok', dot: 'is-ok' }
+  };
+
+  function latestPeriodStatement(wf) {
+    return wf.periodVersions.at(-1);
+  }
+
+  function periodInventoryStarted(wf) {
+    return wf.periodInventoryStarted || wf.invPhase !== 'start';
+  }
+
+  function getPeriodStage(branch) {
+    const wf = getWorkflow(branch.id);
+    const statement = latestPeriodStatement(wf);
+    let key = 'preparing';
+    if (wf.invPhase === 'saved') {
+      key = wf.invLines.every(ln => ln.postedQty === ln.recorded) && !branch.stats.awaitingManager ? 'cleared' : 'saved';
+    } else if (wf.invPhase === 'waiting') key = 'shortage';
+    else if (wf.invPhase === 'confirm') key = 'confirm';
+    else if (periodInventoryStarted(wf)) key = 'inventory';
+    else if (statement?.status === 'matched') key = branch.stats.awaitingManager ? 'awaiting_ack' : 'matched';
+    else if (statement?.status === 'sent') key = 'matching';
+    else if (!getCurrentBranchHoldings(branch.id).length) {
+      key = getBranchPendingPurchasesCount(branch.id) ? 'pending_purchases' : 'empty';
+    }
+    return { key, ...PERIOD_STAGES[key] };
+  }
+
+  function periodStageBadge(stage, classes = 'status-pill', marker = '') {
+    return `<span class="${classes} ${stage.cls}"${marker ? ` data-period-surface="${marker}"` : ''}>${esc(stage.label)}</span>`;
+  }
+
+  function periodTimeline(stage) {
+    const { step, label, turn } = stage;
+    return `
+      <section class="section-card period-flow" aria-label="خطوات نهاية الفترة">
+        <ol class="period-flow-steps">
+          ${PERIOD_STEPS.map((stepLabel, index) => `
+            <li ${index + 1 === step ? 'aria-current="step"' : index + 1 < step ? 'class="is-done"' : ''}>
+              <bdi class="period-flow-number">${index + 1}</bdi><span class="period-flow-label">${index + 1 === step ? label : stepLabel}</span>
+            </li>
+          `).join('')}
+        </ol>
+        <div class="period-flow-current mob-only" aria-hidden="true"><strong>${label}</strong></div>
+        ${turn ? `<p class="period-turn">الدور الآن على ${turn}</p>` : ''}
+      </section>`;
+  }
+
+  function renderPeriodTools(wf) {
+    const current = latestPeriodStatement(wf);
+    const past = wf.periodVersions.filter(v => v.sentAt && v !== current).reverse();
+    if (!current?.sentAt) return '';
+    return `
+      <div class="period-flow-tools">
+        ${past.length ? `
+          <details class="period-history">
+            <summary>السجل السابق (${bdi(past.length)})</summary>
+            <ul class="section-card period-history-list">
+              ${past.map(v => `
+                <li>
+                  ${bdi(fmtDateDMY(v.sentAt))}
+                  ${periodStageBadge(PERIOD_STAGES[v.status === 'matched' ? 'matched' : 'matching'])}
+                  <button type="button" class="btn-row" data-print-period="${v.version}">عرض</button>
+                </li>
+              `).join('')}
+            </ul>
+          </details>` : ''}
+        <button type="button" class="btn-pdf-outline" data-print-period="${current.version}" aria-label="طباعة الكشف">
+          ${ICONS.printer}<span>طباعة الكشف</span>
+        </button>
+      </div>`;
+  }
+
+  function periodHoldingsChanged(statement, holdings) {
+    return !!statement?.sentAt && (statement.lines.length !== holdings.length || holdings.some(h =>
+      !statement.lines.some(line => line.ref === h.ref && line.sourceLabel === h.sourceLabel &&
+        line.name === h.name && line.qty === h.qty)));
   }
 
   function renderPeriodStatementScreen() {
-    const isOfficer = state.periodRole === 'officer';
+    const isOfficer = currentRoleIsOfficer();
     const branch = getActiveBranch();
     const wf = getWorkflow(branch.id);
-    const verObj = wf.periodVersions.find(v => v.version === wf.periodActiveVersion) || wf.periodVersions[wf.periodVersions.length - 1] || null;
+    const current = latestPeriodStatement(wf);
+    const holdings = getCurrentBranchHoldings(branch.id);
+    const preparedAt = current?.preparedAt || state.myCustody.year + '-12-10';
+    const verObj = current?.sentAt ? current : holdings.length ? {
+      status: 'draft', branch: branch.name, manager: branch.manager,
+      year: state.myCustody.year, preparedAt, lines: holdings
+    } : null;
     const branchBarHtml = isOfficer ? renderOfficerBranchBar({ allowAll: false }) : '';
-
-    const roleBarHtml = `
-      <div class="subswitch-bar">
-        <div class="subswitch-right">
-          ${wf.periodVersions.length ? `
-            <div class="version-pills" aria-label="نسخ كشف نهاية الفترة">
-              ${wf.periodVersions.map(v => `
-                <button type="button" class="ver-pill ${!wf.periodCreatingNew && verObj && v.version === verObj.version ? 'is-active' : ''}" data-select-ver="${v.version}">
-                  <span>النسخة ${bdi(v.version)}</span>
-                  <span style="font-size:12px;color:var(--footer-gray)">(${v.status === 'draft' ? 'مسودة' : v.status === 'sent' ? 'مرسلة' : 'مطابقة'})</span>
-                </button>
-              `).join('')}
-            </div>
-          ` : ''}
-          <div class="subswitch-actions">
-            ${isOfficer && getCurrentBranchHoldings(branch.id).length ? `
-              <button type="button" class="btn-calm" id="btn-period-new-ver" aria-pressed="${wf.periodCreatingNew}" aria-label="إعداد نسخة جديدة" title="إعداد نسخة جديدة">
-                ${ICONS.plus}<span>إعداد نسخة جديدة</span>
-              </button>
-            ` : ''}
-            ${verObj ? `
-              <button type="button" class="btn-pdf-outline" data-print-period="${verObj.version}" aria-label="طباعة الكشف" title="طباعة الكشف">
-                ${ICONS.printer}<span>طباعة الكشف</span>
-              </button>
-            ` : ''}
-          </div>
-        </div>
-      </div>
-    `;
+    const stage = getPeriodStage(branch);
+    const roleBarHtml = periodTimeline(stage) + renderPeriodTools(wf);
 
     // فرع بدون عهد أو كشوف بعد (مثل فرع العقيق التجريبي)
-    if (isOfficer && !verObj && !wf.periodCreatingNew) {
-      screenRoot.innerHTML = `
-        <div class="page-header">
-          <div class="page-header-title">
-            <button type="button" class="mob-back-btn" data-go-view="tracking" aria-label="الرجوع إلى متابعة الفروع">${ICONS.arrowRight}</button>
-            <h1>كشف نهاية الفترة</h1>
-          </div>
-          <ol class="breadcrumb" aria-label="مسار التنقل">
-            <li><a href="#top" data-nav-toast="الرئيسية">الرئيسية</a></li>
-            <li aria-hidden="true">/</li>
-            <li><button type="button" data-go-view="tracking">متابعة الفروع</button></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page">كشف نهاية الفترة</li>
-          </ol>
-        </div>
-
-        ${branchBarHtml}
-
-        <div class="mob-meta-summary">
-          <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span><span class="status-pill st-off">لا توجد عهد</span></div>
-          <div class="mob-meta-line2">عام ${bdi('2026')} · لم يصدر كشف نهاية فترة بعد</div>
-        </div>
-
-        <section class="section-card">
-          <div class="empty-state">
-            ${ICONS.inbox}
-            <strong>لا توجد عهد مسجلة على ${esc(branch.name)} بعد</strong>
-            <p>يبدأ إعداد كشف نهاية الفترة بمجرد تسليم عهدة أو إدخال شراء على الفرع.</p>
-            <button type="button" class="btn-calm" data-go-view="tracking">العودة إلى متابعة الفروع</button>
-          </div>
-        </section>
-      `;
-      return;
-    }
-
-    // 1) شاشة مسؤول العهد — وضع معاينة الحيازة لإعداد نسخة جديدة
-    if (isOfficer && wf.periodCreatingNew) {
-      const holdings = getCurrentBranchHoldings(branch.id);
-      const pendingPurchases = getBranchPendingPurchasesCount(branch.id);
-
-      const tRows = holdings.map(h => `
-        <tr>
-          <td class="ta-start"><span class="cell-item-title">${esc(h.name)}</span></td>
-          <td>${esc(h.sourceLabel)} ${bdi(h.ref)}</td>
-          <td>${bdi(h.qty)}</td>
-        </tr>
-      `).join('');
-
-      const tMobRows = holdings.map(h => `
-        <button type="button" class="m-list-btn" data-mob-sheet="period-preview:${h.id}">
-          <div class="m-row-top">
-            <span class="m-row-title">${esc(h.name)}</span>
-            <span class="m-badge st-off">العدد ${bdi(h.qty)}</span>
-          </div>
-          <div class="m-row-mid">
-            <span class="m-row-sub">${esc(h.sourceLabel)} ${bdi(h.ref)}</span>
-            <span class="m-row-chev" aria-hidden="true">${ICONS.chevLeft}</span>
-          </div>
-        </button>
-      `).join('');
-
+    if (isOfficer && !verObj) {
       screenRoot.innerHTML = `
         <div class="page-header">
           <div class="page-header-title">
@@ -8624,62 +8668,28 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         ${branchBarHtml}
         ${roleBarHtml}
 
-        ${pendingPurchases ? `
-          <div class="calm-info-bar is-warn">
-            <span class="calm-info-msg">${ICONS.info}<span>توجد ${bdi(pendingPurchases)} مشتريات مسجلة لم تدخل عهدة على ${esc(branch.name)} بعد.</span></span>
-            <button type="button" class="btn-row" data-open-branch-view="posting:${branch.id}">فتح المشتريات</button>
-          </div>
-        ` : ''}
+        <div class="mob-meta-summary">
+          <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span></div>
+          <div class="mob-meta-line2">عام ${bdi('2026')} · لم يصدر كشف نهاية فترة بعد</div>
+        </div>
 
-        <section class="section-card-clip mob-flat-wrap">
-          <div class="card-toolbar">
-            <div class="toolbar-group">
-              <button type="button" class="btn-primary" id="btn-period-prepare">إعداد الكشف</button>
-            </div>
-            <span class="toolbar-desc">معاينة الحيازة</span>
+        <section class="section-card">
+          <div class="empty-state">
+            ${ICONS.inbox}
+            ${periodStageBadge(stage, 'status-pill', 'statement')}
+            <p>يبدأ إعداد كشف نهاية الفترة بمجرد تسليم عهدة أو إدخال شراء على الفرع.</p>
+            <button type="button" class="btn-calm" data-go-view="tracking">العودة إلى متابعة الفروع</button>
           </div>
-
-          <div class="meta-strip-wrap-mob" style="padding:12px 18px 0">
-            <div class="mob-meta-summary">
-              <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span></div>
-              <div class="mob-meta-line2">عام ${bdi('2026')} · النسخة القادمة ${bdi(wf.periodVersions.length + 1)}</div>
-            </div>
-            <div class="meta-strip-card has-mob-summary" style="box-shadow:none">
-              <div class="meta-strip-grid">
-                <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">${esc(branch.name)}</span></div>
-                <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi('2026')}</span></div>
-                <div class="meta-cell"><span class="meta-lbl">النسخة القادمة</span><span class="meta-val is-num">${bdi(wf.periodVersions.length + 1)}</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tbl-wrap tbl-keep-tablet" style="padding-top:14px">
-            <table class="data-table">
-              <colgroup>
-                <col style="width:40%">
-                <col style="width:40%">
-                <col style="width:20%">
-              </colgroup>
-              <thead>
-                <tr>
-                  <th scope="col" class="ta-start">الصنف</th>
-                  <th scope="col">المصدر</th>
-                  <th scope="col">العدد في الكشف</th>
-                </tr>
-              </thead>
-              <tbody>${tRows}</tbody>
-            </table>
-          </div>
-          <div class="m-list-card mob-only">${tMobRows}</div>
         </section>
       `;
       return;
     }
 
-    // 2) شاشة مسؤول العهد — عرض نسخة معدة (مسودة / تم الإرسال / تمت المطابقة)
+    // 2) شاشة مسؤول العهد — عرض الكشف الجاري (مسودة / تم الإرسال / تمت المطابقة)
     if (isOfficer) {
       const isMatched = verObj.status === 'matched';
       const pendingPurchases = getBranchPendingPurchasesCount(branch.id);
+      const canUpdate = !periodInventoryStarted(wf) && periodHoldingsChanged(current, holdings);
       const tRows = verObj.lines.map(ln => `
         <tr>
           <td class="ta-start"><span class="cell-item-title">${esc(ln.name)}</span></td>
@@ -8695,7 +8705,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           ? `<span class="m-badge ${diff ? 'st-warn' : 'st-ok'}">المدير ${bdi(ln.managerQty)}</span>`
           : `<span class="m-badge st-off">العدد ${bdi(ln.qty)}</span>`;
         return `
-          <button type="button" class="m-list-btn" data-mob-sheet="period-line:${verObj.version}:${ln.id}">
+          <button type="button" class="m-list-btn" data-mob-sheet="${verObj.sentAt ? `period-line:${verObj.version}:${ln.id}` : `period-preview:${ln.id}`}">
             <div class="m-row-top">
               <span class="m-row-title">${esc(ln.name)}</span>
               ${badgeHtml}
@@ -8726,30 +8736,31 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         ${branchBarHtml}
         ${roleBarHtml}
 
-        ${pendingPurchases && verObj.status === 'draft' ? `
-          <div class="calm-info-bar is-warn">
-            <span class="calm-info-msg">${ICONS.info}<span>توجد ${bdi(pendingPurchases)} مشتريات مسجلة لم تدخل عهدة على ${esc(branch.name)} بعد.</span></span>
-            <button type="button" class="btn-row" data-open-branch-view="posting:${branch.id}">فتح المشتريات</button>
+        ${pendingPurchases || canUpdate ? `
+          <div class="calm-info-bar is-warn period-update">
+            <span class="calm-info-msg">${ICONS.info}<span>${canUpdate ? 'تغيرت عهدة الفرع بعد إرسال الكشف.' : `توجد ${bdi(pendingPurchases)} مشتريات مسجلة بانتظار الإدخال على الفرع.`}</span></span>
+            ${canUpdate
+              ? '<button type="button" class="btn-calm" id="btn-period-update">تحديث الكشف وإعادة الإرسال</button>'
+              : `<button type="button" class="btn-row" data-open-branch-view="posting:${branch.id}">فتح المشتريات</button>`}
           </div>
         ` : ''}
 
         <div class="mob-meta-summary">
           <div class="mob-meta-line1">
             <span>${esc(verObj.branch)} · ${esc(verObj.manager)}</span>
-            ${periodStatusBadge(verObj.status, false)}
+            ${periodStageBadge(stage, 'status-pill', 'statement')}
           </div>
-          <div class="mob-meta-line2">${yearDiffersFromDate(verObj.year, verObj.sentAt || verObj.preparedAt) ? `عام ${bdi(verObj.year)} · ` : ''}النسخة ${bdi(verObj.version)}${verObj.sentAt ? ` · الإرسال ${bdi(fmtDateDMY(verObj.sentAt))}` : ` · الإعداد ${bdi(fmtDateDMY(verObj.preparedAt))}`}</div>
+          <div class="mob-meta-line2">${yearDiffersFromDate(verObj.year, verObj.sentAt || verObj.preparedAt) ? `عام ${bdi(verObj.year)} · ` : ''} ${verObj.sentAt ? `الإرسال ${bdi(fmtDateDMY(verObj.sentAt))}` : `الإعداد ${bdi(fmtDateDMY(verObj.preparedAt))}`}</div>
         </div>
         <div class="meta-strip-card has-mob-summary">
           <div class="meta-strip-head">
             <span style="font-size:13px;font-weight:700;color:var(--navy)">بيانات الكشف</span>
-            ${periodStatusBadge(verObj.status, false)}
+            ${periodStageBadge(stage, 'status-pill', 'statement')}
           </div>
           <div class="meta-strip-grid">
             <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">${esc(verObj.branch)}</span></div>
             <div class="meta-cell"><span class="meta-lbl">مدير الفرع</span><span class="meta-val">${esc(verObj.manager)}</span></div>
             <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi(verObj.year)}</span></div>
-            <div class="meta-cell"><span class="meta-lbl">النسخة</span><span class="meta-val is-num">${bdi(verObj.version)}</span></div>
             <div class="meta-cell"><span class="meta-lbl">تاريخ الإعداد</span><span class="meta-val is-num">${bdi(fmtDateDMY(verObj.preparedAt))}</span></div>
             ${verObj.sentAt ? `<div class="meta-cell"><span class="meta-lbl">تاريخ الإرسال</span><span class="meta-val is-num">${bdi(fmtDateDMY(verObj.sentAt))}</span></div>` : ''}
           </div>
@@ -8772,11 +8783,12 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           <div class="m-list-card mob-only">${tMobRows}</div>
         </section>
 
-        <div class="form-actions is-sticky-mob">
-          ${verObj.status === 'draft' ? `<button type="button" class="btn-primary" id="btn-period-send">إرسال الكشف لمدير الفرع</button>` : ''}
-          ${verObj.status === 'sent' && branch.id === 'nada' ? `<button type="button" class="btn-calm" data-period-role="manager">الانتقال لمطابقة مدير الفرع</button>` : ''}
-          ${verObj.status === 'matched' ? `<button type="button" class="btn-primary" data-go-view="inventory">الانتقال لجرد نهاية الفترة</button>` : ''}
-        </div>
+        ${stage.step === 1 || stage.step === 3 ? `
+          <div class="form-actions is-sticky-mob">
+            ${stage.step === 1
+              ? '<button type="button" class="btn-primary" id="btn-period-send">إرسال الكشف لمدير الفرع</button>'
+              : `<button type="button" class="btn-primary" id="btn-period-inventory" ${canUpdate || stage.key === 'awaiting_ack' ? 'disabled' : ''}>الانتقال لجرد نهاية الفترة</button>`}
+          </div>` : ''}
       `;
       return;
     }
@@ -8801,8 +8813,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         <section class="section-card">
           <div class="empty-state">
             ${ICONS.inbox}
-            <strong>النسخة ${verObj ? bdi(verObj.version) : ''} ما زالت مسودة عند مسؤول العهد</strong>
-            <p>تظهر هذه النسخة للمطابقة فور إرسالها من مسؤول العهد.</p>
+            ${periodStageBadge(stage, 'status-pill', 'statement')}
+            <p>يظهر الكشف هنا فور إرساله للمطابقة.</p>
           </div>
         </section>
       `;
@@ -8881,7 +8893,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       const matchedMob = verObj.lines.map(ln => {
         const diff = Number(ln.managerQty) !== Number(ln.qty);
         return `
-          <button type="button" class="m-list-btn" data-mob-sheet="period-line:${verObj.version}:${ln.id}">
+          <button type="button" class="m-list-btn" data-mob-sheet="${verObj.sentAt ? `period-line:${verObj.version}:${ln.id}` : `period-preview:${ln.id}`}">
             <div class="m-row-top">
               <span class="m-row-title">${esc(ln.name)}</span>
               <span class="m-badge ${diff ? 'st-warn' : 'st-ok'}">المدير ${bdi(ln.managerQty)}</span>
@@ -8922,20 +8934,19 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       <div class="mob-meta-summary">
         <div class="mob-meta-line1">
           <span>${esc(verObj.branch)} · ${esc(verObj.manager)}</span>
-          ${periodStatusBadge(verObj.status, true)}
+          ${periodStageBadge(stage, 'status-pill', 'statement')}
         </div>
-        <div class="mob-meta-line2">${yearDiffersFromDate(verObj.year, verObj.sentAt) ? `عام ${bdi(verObj.year)} · ` : ''}النسخة ${bdi(verObj.version)} · الإرسال ${bdi(fmtDateDMY(verObj.sentAt))}</div>
+        <div class="mob-meta-line2">${yearDiffersFromDate(verObj.year, verObj.sentAt) ? `عام ${bdi(verObj.year)} · ` : ''}الإرسال ${bdi(fmtDateDMY(verObj.sentAt))}</div>
       </div>
       <div class="meta-strip-card has-mob-summary">
         <div class="meta-strip-head">
           <span style="font-size:13px;font-weight:700;color:var(--navy)">بيانات الكشف</span>
-          ${periodStatusBadge(verObj.status, true)}
+          ${periodStageBadge(stage, 'status-pill', 'statement')}
         </div>
         <div class="meta-strip-grid">
           <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">${esc(verObj.branch)}</span></div>
           <div class="meta-cell"><span class="meta-lbl">مدير الفرع</span><span class="meta-val">${esc(verObj.manager)}</span></div>
           <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi(verObj.year)}</span></div>
-          <div class="meta-cell"><span class="meta-lbl">النسخة</span><span class="meta-val is-num">${bdi(verObj.version)}</span></div>
           <div class="meta-cell"><span class="meta-lbl">تاريخ الإعداد</span><span class="meta-val is-num">${bdi(fmtDateDMY(verObj.preparedAt))}</span></div>
           <div class="meta-cell"><span class="meta-lbl">تاريخ الإرسال</span><span class="meta-val is-num">${bdi(fmtDateDMY(verObj.sentAt))}</span></div>
         </div>
@@ -8989,7 +9000,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const branch = getActiveBranch();
     const wf = getWorkflow(branch.id);
     const branchBarHtml = isOfficer ? renderOfficerBranchBar({ allowAll: false }) : '';
-    const roleBarHtml = wf.invLines.length ? `
+    const statement = latestPeriodStatement(wf);
+    const stage = getPeriodStage(branch);
+    const { step } = stage;
+    const timeline = periodTimeline(stage);
+    const roleBarHtml = step === 4 && statement?.sentAt ? `
       <div class="subswitch-bar">
         <div class="version-pills">
           <button type="button" class="btn-pdf-outline" data-go-view="paper-period">
@@ -8998,6 +9013,35 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         </div>
       </div>
     ` : '';
+
+    if (step < 4 || (!isOfficer && !['waiting', 'confirm'].includes(wf.invPhase))) {
+      const backView = isOfficer ? 'tracking' : 'my';
+      const backLabel = isOfficer ? 'متابعة الفروع' : 'عهدي';
+      const message = stage.label;
+      screenRoot.innerHTML = `
+        <div class="page-header">
+          <div class="page-header-title">
+            <button type="button" class="mob-back-btn" data-go-view="${backView}" aria-label="الرجوع إلى ${backLabel}">${ICONS.arrowRight}</button>
+            <h1>جرد نهاية الفترة</h1>
+          </div>
+          <ol class="breadcrumb" aria-label="مسار التنقل">
+            <li><button type="button" data-go-view="${backView}">${backLabel}</button></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">جرد نهاية الفترة</li>
+          </ol>
+        </div>
+        ${branchBarHtml}
+        ${timeline}
+        <section class="section-card">
+          <div class="empty-state">
+            ${ICONS.inbox}
+            <strong>${message}</strong>
+            <button type="button" class="btn-calm" data-go-view="period">كشف نهاية الفترة</button>
+          </div>
+        </section>
+      `;
+      return;
+    }
 
     // شاشة مسؤول العهد — جرد نهاية الفترة
     if (isOfficer) {
@@ -9019,6 +9063,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           </div>
 
           ${branchBarHtml}
+          ${timeline}
 
           <div class="mob-meta-summary">
             <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span><span class="status-pill ${st.statusCls}">${esc(st.statusLabel)}</span></div>
@@ -9054,11 +9099,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         bannerText = 'تم إرسال إفادة الاستكمال. يدخل في الجرد العدد السليم الذي تم استلامه.';
         bannerCls = 'is-info';
       } else if (wf.invPhase === 'saved') {
-        bannerText = `تم حفظ الجرد وإخلاء الفرع بتاريخ ${fmtDateDMY(wf.invSavedDate || '2026-12-10')}.`;
+        bannerText = `${stage.label} بتاريخ ${fmtDateDMY(wf.invSavedDate || '2026-12-10')}.`;
         bannerCls = 'is-ok';
       }
 
-      const firstVer = wf.periodVersions[0] || { version: 1, year: '2026', preparedAt: '2026-12-10', sentAt: '2026-12-10' };
 
       const tRows = wf.invLines.map(ln => {
         const c = computeInvRow(ln);
@@ -9171,6 +9215,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         </div>
 
         ${branchBarHtml}
+        ${timeline}
         ${roleBarHtml}
 
         <div class="calm-info-bar ${bannerCls}">
@@ -9180,16 +9225,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
         <div class="mob-meta-summary">
           <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span></div>
-          <div class="mob-meta-line2">النسخة ${bdi(firstVer.version)} · الإرسال ${bdi(fmtDateDMY(firstVer.sentAt || firstVer.preparedAt))}</div>
+          <div class="mob-meta-line2">الإرسال ${bdi(fmtDateDMY(statement.sentAt || statement.preparedAt))}</div>
         </div>
         <div class="meta-strip-card has-mob-summary">
           <div class="meta-strip-grid">
             <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">${esc(branch.name)}</span></div>
             <div class="meta-cell"><span class="meta-lbl">مدير الفرع</span><span class="meta-val">${esc(branch.manager)}</span></div>
             <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi('2026')}</span></div>
-            <div class="meta-cell"><span class="meta-lbl">النسخة</span><span class="meta-val is-num">${bdi(firstVer.version)}</span></div>
-            <div class="meta-cell"><span class="meta-lbl">تاريخ الإعداد</span><span class="meta-val is-num">${bdi(fmtDateDMY(firstVer.preparedAt))}</span></div>
-            <div class="meta-cell"><span class="meta-lbl">تاريخ الإرسال</span><span class="meta-val is-num">${bdi(fmtDateDMY(firstVer.sentAt || firstVer.preparedAt))}</span></div>
+            <div class="meta-cell"><span class="meta-lbl">تاريخ الإعداد</span><span class="meta-val is-num">${bdi(fmtDateDMY(statement.preparedAt))}</span></div>
+            <div class="meta-cell"><span class="meta-lbl">تاريخ الإرسال</span><span class="meta-val is-num">${bdi(fmtDateDMY(statement.sentAt || statement.preparedAt))}</span></div>
           </div>
         </div>
 
@@ -9257,6 +9301,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             <li aria-current="page">استكمال نقص العهد</li>
           </ol>
         </div>
+        ${timeline}
         ${roleBarHtml}
         <section class="section-card">
           <div class="empty-state">
@@ -9269,7 +9314,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
-    const submitted = wf.invManagerSubmitted;
+    const submitted = wf.invPhase === 'confirm';
     const mRows = shortageLines.map(ln => {
       const c = computeInvRow(ln);
       const err = wf.invMgrErrors[ln.id] || {};
@@ -9387,6 +9432,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         </ol>
       </div>
 
+      ${timeline}
       ${roleBarHtml}
 
       ${submitted ? `
@@ -9398,16 +9444,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
       <div class="mob-meta-summary">
         <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span></div>
-        <div class="mob-meta-line2">النسخة ${bdi('1')} · الإرسال ${bdi('10-12-2026')}</div>
+        <div class="mob-meta-line2">الإرسال ${bdi(fmtDateDMY(statement.sentAt))}</div>
       </div>
       <div class="meta-strip-card has-mob-summary">
         <div class="meta-strip-grid">
           <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">${esc(branch.name)}</span></div>
           <div class="meta-cell"><span class="meta-lbl">مدير الفرع</span><span class="meta-val">${esc(branch.manager)}</span></div>
           <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi('2026')}</span></div>
-          <div class="meta-cell"><span class="meta-lbl">النسخة</span><span class="meta-val is-num">${bdi('1')}</span></div>
-          <div class="meta-cell"><span class="meta-lbl">تاريخ الإعداد</span><span class="meta-val is-num">${bdi('10-12-2026')}</span></div>
-          <div class="meta-cell"><span class="meta-lbl">تاريخ الإرسال</span><span class="meta-val is-num">${bdi('10-12-2026')}</span></div>
+          <div class="meta-cell"><span class="meta-lbl">تاريخ الإعداد</span><span class="meta-val is-num">${bdi(fmtDateDMY(statement.preparedAt))}</span></div>
+          <div class="meta-cell"><span class="meta-lbl">تاريخ الإرسال</span><span class="meta-val is-num">${bdi(fmtDateDMY(statement.sentAt))}</span></div>
         </div>
       </div>
 
@@ -9558,7 +9603,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
         <div>
           <div class="pdf-sec-head"><h3 class="pdf-sec-title">ملخص العهدة المقرة</h3></div>
-          <div class="pdf-tbl-wrap"><table class="pdf-table pdf-custody-table">
+          <div class="pdf-tbl-wrap is-scrollable" tabindex="0" role="region" aria-label="جدول كشف العهدة"><table class="pdf-table pdf-custody-table">
             <colgroup>
               <col style="width:22%">
               <col style="width:11%">
@@ -9610,7 +9655,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
         <div>
           <div class="pdf-sec-head"><h3 class="pdf-sec-title">مصادر الكميات</h3></div>
-          <div class="pdf-tbl-wrap"><table class="pdf-table pdf-sources-table">
+          <div class="pdf-tbl-wrap is-scrollable" tabindex="0" role="region" aria-label="جدول مصادر العهدة"><table class="pdf-table pdf-sources-table">
             <colgroup>
               <col style="width:42%">
               <col style="width:11%">
@@ -9768,15 +9813,17 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     if (state.view === 'paper-period') {
       const wf = getWorkflow();
-      const statements = getVisibleStatements(wf);
-      const verObj = statements.find(v => v.version === state.paperPeriodVer) || statements[0];
+      const statements = wf.periodVersions.filter(v => v.sentAt);
+      const requested = state.paperPeriodSelection;
+      const verObj = (requested?.branchId === getActiveBranchId() &&
+        statements.find(v => v.version === requested.version)) || statements.at(-1);
       if (!verObj) {
         bar.innerHTML = '<div class="pdf-actions-left"><span class="pdf-hint">ورقة A4: كشف نهاية الفترة</span></div>';
         paper.innerHTML = officialPaperHeader('كشف نهاية الفترة', esc(getActiveBranch().name))
           + '<div class="empty-state"><strong>لا يوجد كشف متاح لهذا الفرع حاليا</strong></div>';
         return;
       }
-      const useInv = verObj.version === 1 && wf.invLines.length > 0;
+      const useInv = !requested && verObj === latestPeriodStatement(wf) && periodInventoryStarted(wf) && wf.invLines.length > 0;
       const lines = useInv
         ? wf.invLines.map(ln => {
             const c = computeInvRow(ln);
@@ -9817,27 +9864,23 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       bar.innerHTML = `
         <div class="pdf-actions-left">
           <span class="pdf-hint">ورقة ${bdi('A4')}: كشف نهاية الفترة</span>
-          <select id="paper-period-ver" class="ui-select" style="width:170px" aria-label="نسخة الكشف">
-            ${statements.map(v => `<option value="${v.version}" ${v.version === verObj.version ? 'selected' : ''}>النسخة ${v.version} (${v.status === 'matched' ? 'مطابقة' : v.status === 'sent' ? 'مرسلة' : 'مسودة'})</option>`).join('')}
-          </select>
         </div>
         <button type="button" class="btn-primary" id="btn-print-paper">${ICONS.printer}<span>طباعة الورقة</span></button>
       `;
 
       paper.innerHTML = `
-        ${officialPaperHeader('كشف نهاية الفترة', `${esc(verObj.branch)} · النسخة ${bdi(verObj.version)} · عام العمل ${bdi(verObj.year)}`)}
+        ${officialPaperHeader('كشف نهاية الفترة', `${esc(verObj.branch)} · تاريخ الإرسال ${bdi(fmtDateDMY(verObj.sentAt))} · عام العمل ${bdi(verObj.year)}`)}
         <div class="pdf-meta-strip">
           <div class="pdf-meta-cell"><span>الفرع</span><b>${esc(verObj.branch)}</b></div>
           <div class="pdf-meta-cell"><span>مدير الفرع</span><b>${esc(verObj.manager)}</b></div>
           <div class="pdf-meta-cell"><span>عام العمل</span><b class="is-num">${bdi(verObj.year)}</b></div>
-          <div class="pdf-meta-cell"><span>النسخة</span><b class="is-num">${bdi(verObj.version)}</b></div>
           <div class="pdf-meta-cell"><span>تاريخ الإعداد</span><b class="is-num">${bdi(fmtDateDMY(verObj.preparedAt))}</b></div>
           <div class="pdf-meta-cell"><span>الحالة</span><b>${esc(statusTxt)}</b></div>
         </div>
 
         <div>
           <div class="pdf-sec-head"><h3 class="pdf-sec-title">تفاصيل بنود كشف نهاية الفترة</h3></div>
-          <div class="pdf-tbl-wrap"><table class="pdf-table">
+          <div class="pdf-tbl-wrap is-scrollable" tabindex="0" role="region" aria-label="جدول كشف نهاية الفترة"><table class="pdf-table pdf-report-table">
             <thead>
               <tr>
                 <th style="width:28px">#</th>
@@ -9895,7 +9938,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           </div>
         </div>
 
-        ${officialPaperFooter()}
+        ${officialPaperFooter(false)}
       `;
       return;
     }
@@ -9928,7 +9971,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           <h3 class="pdf-sec-title">بنود العهدة</h3>
           <span class="pdf-sec-count">عدد البنود: ${bdi(voucher.items.length)}</span>
         </div>
-        <div class="pdf-tbl-wrap"><table class="pdf-table">
+        <div class="pdf-tbl-wrap is-scrollable" tabindex="0" role="region" aria-label="جدول العهد"><table class="pdf-table">
           <thead>
             <tr>
               <th style="width:34px">#</th>
@@ -10088,7 +10131,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     if (switchBar) {
       switchBar.hidden = true;
     }
-    const print = $('.subswitch-bar .btn-pdf-outline, .toolbar-year-row .btn-pdf-outline', screenRoot);
+    const print = $('.subswitch-bar .btn-pdf-outline, .toolbar-year-row .btn-pdf-outline, .period-flow-tools > .btn-pdf-outline', screenRoot);
     if (print) {
       print.setAttribute('aria-label', print.getAttribute('aria-label') || print.textContent.trim());
       print.title = print.getAttribute('aria-label');
@@ -10098,7 +10141,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     const meta = $('.mob-meta-summary', screenRoot);
     const stepper = $('.stepper-card', screenRoot);
-    const versionList = $('.subswitch-right .version-pills', screenRoot);
+    const periodFlow = $('.period-flow', screenRoot);
     const isOfficerBranchScreen = state.role === 'officer' && (
       (state.view === 'posting' && state.postingMode === 'list') ||
       state.view === 'period' ||
@@ -10106,7 +10149,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     );
     const context = document.createElement('div');
     context.className = 'r9-context';
-    if (meta || stepper || versionList || isOfficerBranchScreen) header.after(context);
+    if (meta || stepper || periodFlow || isOfficerBranchScreen) header.after(context);
 
     // مبدل الفرع الواضح بضغطة واحدة في أعلى كل شاشة لمسؤول العهد على الجوال
     if (isOfficerBranchScreen) {
@@ -10126,10 +10169,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           <span class="r9-branch-trigger-title">${brObj ? esc(brObj.name) : 'كل الفروع'}</span>
           <span class="r9-branch-trigger-sub">${brObj ? esc(brObj.manager) : `${bdi(state.branches.length)} فروع`}${isPosting ? ` · بانتظار الإدخال ${bdi(pendingCnt)}` : ''}</span>
         </span>
-        <span class="r9-branch-trigger-act">تغيير الفرع ${mobileChevron}</span>
+        <span class="r9-branch-trigger-end">
+          <span class="r9-branch-trigger-act">تغيير الفرع ${mobileChevron}</span>
+          ${!isPosting && brObj ? periodStageBadge(getPeriodStage(brObj), 'status-pill', 'branch') : ''}
+        </span>
       `;
       context.append(brBtn);
     }
+
+    if (periodFlow) context.append(periodFlow);
 
     if (meta) {
       if (isOfficerBranchScreen) {
@@ -10146,13 +10194,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       }
       context.append(meta);
     }
-    if (state.view === 'period' && wf.periodCreatingNew) {
-      const control = $('.card-toolbar', screenRoot);
-      control.classList.add('r9-prepare-control');
-      const description = $('.toolbar-desc', control);
-      if (description) description.hidden = true;
-    }
-
     if (stepper) {
       const step = state.branchWorkflows.nada.invPhase === 'saved' ? 4 : 3;
       const current = $('.stepper-list .is-active .step-label', stepper).textContent;
@@ -10170,27 +10211,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       if (print?.classList.contains('r9-icon')) $('.toolbar-year-row', screenRoot).closest('.card-toolbar').hidden = true;
     }
 
-    if (versionList) {
-      const active = $('.ver-pill.is-active', versionList)?.textContent.trim().replace(/\s+/g, ' ') || 'إعداد نسخة جديدة';
-      const version = mobileButton({ label: active, icon: '', key: 'r9-versions' });
-      version.className = 'r9-version';
-      version.innerHTML = `${esc(active)}${mobileChevron}`;
-      const actions = document.createElement('div');
-      actions.className = 'r9-context-actions';
-      actions.append(version);
-      context.append(actions);
-      if (!wf.periodCreatingNew) {
-        const line = $('.mob-meta-line2', context);
-        if (line) {
-          line.innerHTML = line.innerHTML.replace(/(?: · )?النسخة <bdi[^>]*>\d+<\/bdi>(?: · )?/, m => (m.startsWith(' · ') && m.endsWith(' · ') ? ' · ' : ''));
-          actions.append(line);
-        }
-      }
-    }
-
     const notice = $('.calm-info-bar', screenRoot);
     if (notice) {
-      if ($('.calm-info-msg > svg', notice) && !notice.classList.contains('is-ok') && !notice.querySelector('[data-inv-role]')) {
+      if ($('.calm-info-msg > svg', notice) && !notice.matches('.is-ok, .period-update') && !notice.querySelector('[data-inv-role]')) {
         const label = $('.calm-info-msg > span', notice).textContent.trim();
         tools.append(mobileButton({ label, icon: ICONS.info, key: 'r9-info' }));
         notice.hidden = true;
@@ -10276,15 +10299,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       });
     }
 
-    const prepare = $('#btn-period-prepare');
-    const bar = prepare ? document.createElement('div') :
-      $('.next-step-bar, .form-actions.is-sticky-mob, .mob-sticky-cta', screenRoot);
+    const bar = $('.next-step-bar, .form-actions.is-sticky-mob, .mob-sticky-cta', screenRoot);
     if (!bar) return;
-    if ($('[data-period-role="manager"]', bar)) {
-      bar.hidden = true;
-      return;
-    }
-    if (prepare) bar.append(prepare);
 
     const secondary = $('#btn-cancel-purch, #btn-cancel-posting', bar);
     if (secondary) {
@@ -10319,13 +10335,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       state.branches.forEach(br => {
         const st = getBranchTrackingStats(br);
         const isAct = currentSel === br.id;
-        const shortBadge = st.statusKey === 'pending_purchases'
-          ? `مشتريات ${bdi(st.pendingPurchases)}`
-          : st.statusKey === 'shortage'
-            ? 'جرد بنقص'
-            : st.statusKey === 'awaiting_ack'
-              ? 'بانتظار الإقرار'
-              : st.statusLabel;
+        const shortBadge = st.statusLabel;
         items.push(`
           <button type="button" class="m-chip is-br-opt ${isAct ? 'is-active' : ''}" data-switch-officer-branch="${br.id}" data-branch-scope="${allowAll ? 'posting' : 'active'}" aria-pressed="${isAct}">
             <span class="r9-br-opt-text"><strong>${esc(br.name)}</strong><small>${esc(br.manager)}</small></span>
@@ -10348,7 +10358,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     } else if (kind === 'r9-info') {
       openMobSheet({ title: $('h1', screenRoot).textContent, bodyHtml: $('.calm-info-bar', screenRoot).innerHTML, trigger });
     } else if (kind === 'r9-note') {
-      const line = wf.periodVersions.find(v => v.version === wf.periodActiveVersion)?.lines.find(ln => ln.id === Number(id));
+      const line = latestPeriodStatement(wf)?.lines.find(ln => ln.id === Number(id));
       if (!line) return;
       openMobSheet({
         title: line.name,
@@ -10356,17 +10366,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         trigger
       });
     } else {
-      const list = $(kind === 'r9-versions' ? '.subswitch-right .version-pills' : '.m-chips-row', screenRoot);
+      const list = $('.m-chips-row', screenRoot);
       if (!list) return;
       const buttons = $$('button', list).map(btn => {
         const clone = btn.cloneNode(true);
         clone.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
-        if (clone.dataset.selectVer) clone.setAttribute('aria-pressed', String(clone.classList.contains('is-active')));
         return clone.outerHTML;
       });
-      if (kind === 'r9-versions' && state.periodRole === 'officer' && getCurrentBranchHoldings().length) {
-        buttons.push('<button type="button" class="btn-calm" data-r9-new-version>إعداد نسخة جديدة</button>');
-      }
       openMobSheet({
         title: list.getAttribute('aria-label'),
         bodyHtml: `<div class="r9-options">${buttons.join('')}</div>`,
@@ -10415,11 +10421,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     else if (state.view === 'period') renderPeriodStatementScreen();
     else if (state.view === 'inventory') renderInventoryScreen();
     if (mobileLayout) {
-      const wf = getWorkflow();
       renderMobileLayout();
       sizePhoneFrame();
       const phonePage = [state.view, state.myTab, state.purchaseMode, state.postingMode,
-        state.periodRole, wf.periodCreatingNew, state.invRole, state.activeBranchId, state.officerBranchFilter].join(':');
+        state.periodRole, state.invRole, state.activeBranchId, state.officerBranchFilter].join(':');
       mobileScrollport.scrollTop = phonePage === renderedPhonePage ? phoneScrollTop : 0;
       renderedPhonePage = phonePage;
     }
@@ -10585,6 +10590,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     if (kind === 'todo') {
+      const stage = getPeriodStage(getActiveBranch());
       const todos = getTodoTasks();
       const t = todos.find(x => x.type === parts[1]);
       if (!t) return;
@@ -10595,10 +10601,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           trigger,
           bodyHtml: `
             <div class="m-kv-list">
-              <div class="m-kv-row"><span class="m-kv-lbl">الحالة</span><span class="m-badge st-info">بانتظار المطابقة</span></div>
+              <div class="m-kv-row"><span class="m-kv-lbl">الحالة</span>${periodStageBadge(stage, 'm-badge')}</div>
               <div class="m-kv-row"><span class="m-kv-lbl">تاريخ الإرسال</span><span class="m-kv-val">${bdi(t.date)}</span></div>
-              <div class="m-kv-row"><span class="m-kv-lbl">النسخة</span><span class="m-kv-val">${bdi(t.version)}</span></div>
-            </div>
+                </div>
           `,
           footHtml: `<button type="button" class="btn-primary" data-open-period-mgr="${t.version}">فتح الكشف</button>`
         });
@@ -10609,7 +10614,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           trigger,
           bodyHtml: `
             <div class="m-kv-list">
-              <div class="m-kv-row"><span class="m-kv-lbl">الحالة</span><span class="m-badge st-warn">بانتظار ردك</span></div>
+              <div class="m-kv-row"><span class="m-kv-lbl">الحالة</span>${periodStageBadge(stage, 'm-badge')}</div>
               <div class="m-kv-row"><span class="m-kv-lbl">سبب الإعادة</span><span class="m-kv-val">إعادة لاستكمال النقص</span></div>
               <div class="m-kv-row"><span class="m-kv-lbl">المطلوب</span><span class="m-kv-val">يراجع مدير الفرع سبب الإعادة ويكتب رده لمسؤول العهد.</span></div>
             </div>
@@ -10623,20 +10628,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     if (kind === 'branch-hub') {
       const br = getBranchById(parts[1]);
       const st = getBranchTrackingStats(br);
-      const wf = getWorkflow(br.id);
       const branchPurch = state.purchases.filter(p => p.branchId === br.id);
       const pendingPurch = branchPurch.filter(p => p.status === 'pending').length;
-      const latestVer = wf.periodVersions[wf.periodVersions.length - 1];
-      const periodNote = latestVer
-        ? `النسخة ${latestVer.version} (${latestVer.status === 'matched' ? 'مطابقة' : latestVer.status === 'sent' ? 'مرسلة للمدير' : 'مسودة'})`
-        : 'لا يوجد كشف بعد';
-      const invNote = !wf.invLines.length
-        ? (st.awaitingManager > 0 ? 'بانتظار إقرار المدير' : 'لا توجد عهد للجرد')
-        : wf.invPhase === 'saved'
-          ? 'تم حفظ الجرد'
-          : st.missing > 0
-            ? `ناقص ${st.missing} قطع`
-            : 'جاهز للجرد';
       openMobSheet({
         title: br.name,
         sub: `${br.manager} · عام العمل ${state.myCustody.year}`,
@@ -10664,11 +10657,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             </button>
             <button type="button" class="branch-hub-act" data-open-branch-view="period:${br.id}">
               <strong>كشف نهاية الفترة</strong>
-              <small>${esc(periodNote)}</small>
+              <small>${esc(st.statusLabel)}</small>
             </button>
             <button type="button" class="branch-hub-act" data-open-branch-view="inventory:${br.id}">
               <strong>جرد نهاية الفترة</strong>
-              <small>${esc(invNote)}</small>
+              <small>${esc(st.statusLabel)}</small>
             </button>
           </div>
         `
@@ -10917,6 +10910,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     state.openCalId = null;
     closeTopDropdowns();
     admShell.classList.remove('drawer-open');
+    state.paperPeriodSelection = null;
     state.view = btn.dataset.view;
     render();
     scrollToPageTop();
@@ -10997,11 +10991,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       $('#btn-reset-demo').click();
       return;
     }
-    if (e.target.closest('[data-r9-new-version]')) {
-      closeMobSheet(false);
-      $('#btn-period-new-ver').click();
-      return;
-    }
     if (e.target.closest('.r9-options button')) closeMobSheet(false);
 
     const closeDlgBtn = e.target.closest('[data-close-dlg]');
@@ -11077,7 +11066,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         state.officerBranchFilter = targetBranchId;
         state.postingMode = 'list';
       }
-      getWorkflow(targetBranchId).periodCreatingNew = false;
       state.view = targetView;
       render();
       scrollToPageTop();
@@ -11204,6 +11192,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       if (!viewAllowed(goBtn.dataset.goView)) return;
       if (mobileLayout && goBtn.closest('#mob-sheet')) closeMobSheet(false);
       admShell.classList.remove('drawer-open');
+      state.paperPeriodSelection = null;
       state.view = goBtn.dataset.goView;
       if (state.view === 'purchases') state.purchaseMode = 'list';
       if (state.view === 'posting') state.postingMode = 'list';
@@ -11254,11 +11243,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const openPeriodMgr = e.target.closest('[data-open-period-mgr]');
     if (openPeriodMgr) {
       closeMobSheet(false);
-      state.branchWorkflows.nada.periodActiveVersion = Number(openPeriodMgr.dataset.openPeriodMgr);
       state.role = 'manager';
       state.periodRole = 'manager';
       state.invRole = 'manager';
-      state.branchWorkflows.nada.periodCreatingNew = false;
       state.view = 'period';
       render();
       scrollToPageTop();
@@ -11403,76 +11390,59 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     // ===== أحداث شاشة «كشف نهاية الفترة» =====
-    const pRoleBtn = e.target.closest('[data-period-role]');
-    if (pRoleBtn) {
-      preserveScroll(pRoleBtn, () => {
-        const nextR = pRoleBtn.dataset.periodRole;
-        state.role = nextR;
-        state.periodRole = nextR;
-        state.invRole = nextR;
-        getWorkflow().periodCreatingNew = false;
-        render();
-      });
-      return;
-    }
-
-    const selVerBtn = e.target.closest('[data-select-ver]');
-    if (selVerBtn) {
-      const wf = getWorkflow();
-      preserveScroll(selVerBtn, () => {
-        wf.periodActiveVersion = Number(selVerBtn.dataset.selectVer);
-        wf.periodCreatingNew = false;
-        render();
-      });
-      return;
-    }
-
-    if (e.target.closest('#btn-period-new-ver')) {
-      getWorkflow().periodCreatingNew = true;
+    const sendPeriod = e.target.closest('#btn-period-send, #btn-period-update');
+    if (sendPeriod && currentRoleIsOfficer() && state.view === 'period') {
+      const branch = getActiveBranch();
+      const wf = getWorkflow(branch.id);
+      const current = latestPeriodStatement(wf);
+      const holdings = getCurrentBranchHoldings(branch.id);
+      const updating = sendPeriod.id === 'btn-period-update';
+      if (periodInventoryStarted(wf) || !holdings.length ||
+        (updating ? !periodHoldingsChanged(current, holdings) : getPeriodStage(branch).step !== 1)) return;
+      const now = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      const statement = {
+        version: (current?.version ?? 0) + (current?.sentAt || !current ? 1 : 0),
+        status: 'sent', branch: branch.name, manager: branch.manager,
+        year: state.myCustody.year, preparedAt: updating ? now : current?.preparedAt || now,
+        sentAt: now,
+        lines: holdings.map(h => ({ ...h, managerQty: '', managerNote: '' }))
+      };
+      if (current && !current.sentAt) wf.periodVersions.pop();
+      wf.periodVersions.push(statement);
+      wf.periodDraftInputs = Object.fromEntries(statement.lines.map(ln => [ln.id, { qty: String(ln.qty), note: '' }]));
+      wf.periodErrors = {};
+      state.mobNoteOpen = {};
       render();
+      showToast(updating ? 'تم تحديث الكشف وإعادة إرساله لمدير الفرع' : 'تم إرسال الكشف لمدير الفرع');
       return;
     }
 
-    if (e.target.closest('#btn-period-prepare')) {
-      const br = getActiveBranch();
-      const wf = getWorkflow(br.id);
-      const nextNum = wf.periodVersions.length + 1;
-      const lines = getCurrentBranchHoldings(br.id).map(h => ({ ...h, managerQty: '', managerNote: '' }));
-      wf.periodVersions.push({
-        version: nextNum,
-        status: 'draft',
-        branch: br.name,
-        manager: br.manager,
-        year: '2026',
-        preparedAt: '2026-12-10',
-        sentAt: '',
-        lines
-      });
-      wf.periodActiveVersion = nextNum;
-      wf.periodCreatingNew = false;
-      render();
-      showToast('تم إعداد النسخة ' + nextNum + ' من كشف نهاية الفترة لـ ' + br.shortName);
-      return;
-    }
-
-    if (e.target.closest('#btn-period-send')) {
+    if (e.target.closest('#btn-period-inventory') && currentRoleIsOfficer() && state.view === 'period') {
+      const branch = getActiveBranch();
       const wf = getWorkflow();
-      const verObj = wf.periodVersions.find(v => v.version === wf.periodActiveVersion);
-      if (verObj) {
-        verObj.status = 'sent';
-        verObj.sentAt = '2026-12-10';
-        wf.periodDraftInputs = {};
-        verObj.lines.forEach(ln => { wf.periodDraftInputs[ln.id] = { qty: String(ln.qty), note: '' }; });
-        wf.periodErrors = {};
-        render();
-        showToast('تم إرسال النسخة ' + verObj.version + ' لمدير الفرع');
-      }
+      const current = latestPeriodStatement(wf);
+      if (getPeriodStage(branch).key !== 'matched' || periodHoldingsChanged(current, getCurrentBranchHoldings(branch.id))) return;
+      wf.invLines = current.lines.map(ln => {
+        const prior = wf.invLines.find(row => row.ref === ln.ref && row.sourceLabel === ln.sourceLabel && row.name === ln.name);
+        return {
+          id: ln.id, name: ln.name, sourceLabel: ln.sourceLabel, ref: ln.ref,
+          recorded: ln.qty, managerQty: ln.managerQty,
+          officerQty: String(Math.min(ln.qty, Number(prior?.officerQty ?? ln.managerQty))),
+          lockedMin: 0, reason: '', reasonNote: '', claimed: false, postedQty: null
+        };
+      });
+      wf.periodInventoryStarted = true;
+      state.view = 'inventory';
+      render();
+      scrollToPageTop();
       return;
     }
 
     const printPeriodBtn = e.target.closest('[data-print-period]');
     if (printPeriodBtn) {
-      state.paperPeriodVer = Number(printPeriodBtn.dataset.printPeriod);
+      const version = Number(printPeriodBtn.dataset.printPeriod);
+      if (!getWorkflow().periodVersions.some(v => v.version === version && v.sentAt)) return;
+      state.paperPeriodSelection = { branchId: getActiveBranchId(), version };
       state.view = 'paper-period';
       render();
       scrollToPageTop();
@@ -11643,7 +11613,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       if (wf.periodErrors[id]) delete wf.periodErrors[id];
       const pmProg = $('#mob-pm-progress');
       if (pmProg) {
-        const verObj = wf.periodVersions.find(v => v.version === wf.periodActiveVersion);
+        const verObj = latestPeriodStatement(wf);
         if (verObj) {
           const cnt = verObj.lines.filter(ln => {
             const d = wf.periodDraftInputs[ln.id];
@@ -11818,11 +11788,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       renderPaperView();
       return;
     }
-    if (t.id === 'paper-period-ver') {
-      state.paperPeriodVer = Number(t.value);
-      renderPaperView();
-      return;
-    }
     if (t.id === 'paper-voucher-sel') {
       state.paperVoucherCode = t.value;
       renderPaperView();
@@ -11970,8 +11935,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     // 3) إرسال مطابقة مدير الفرع (1.9)
     if (form.id === 'period-match-form') {
       const wf = getWorkflow();
-      const verObj = wf.periodVersions.find(v => v.version === wf.periodActiveVersion);
-      if (!verObj) return;
+      const verObj = latestPeriodStatement(wf);
+      if (currentRoleIsOfficer() || state.view !== 'period' || verObj?.status !== 'sent') return;
       const errs = {};
       verObj.lines.forEach(ln => {
         const dr = wf.periodDraftInputs[ln.id] || { qty: '', note: '' };
@@ -12019,6 +11984,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     if (form.id === 'inventory-mgr-form') {
       const br = getActiveBranch();
       const wf = getWorkflow(br.id);
+      if (currentRoleIsOfficer() || getPeriodStage(br).key !== 'shortage') return;
       const shortageLines = wf.invLines.filter(ln => {
         const c = computeInvRow(ln);
         return c.valid && c.missing > 0;
