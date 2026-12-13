@@ -5272,6 +5272,568 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   gap: 4px;
 }
 
+/* ==================== جولة 11: متابعة الفروع + مبدل الفرع السريع + مجموع المشتريات ==================== */
+.proto-money-perm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.proto-money-perm[hidden] { display: none !important; }
+.proto-perm-btn {
+  border: 1.5px solid var(--field-border);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.proto-perm-btn[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: #EDF7F6;
+  color: var(--teal-dark);
+}
+.proto-perm-btn[aria-pressed="false"] {
+  border-color: #D9C4D7;
+  background: #FAF3FA;
+  color: var(--plum);
+}
+
+/* شريط الفرع المفتوح ومبدل الفروع بضغطة واحدة (لمسؤول العهد فقط) */
+.officer-branch-bar {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-inline-start: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  box-shadow: var(--card-shadow);
+}
+.obb-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.obb-kicker {
+  font-size: 12px;
+  color: var(--footer-gray);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.obb-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.obb-mgr {
+  font-size: 12.5px;
+  color: var(--footer-gray);
+  white-space: nowrap;
+}
+.obb-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.obb-pill {
+  border: 1px solid var(--field-border);
+  background: var(--bg);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 600;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.obb-pill:hover:not([aria-pressed="true"]) {
+  background: #EDF3F9;
+  border-color: var(--navy);
+}
+.obb-pill[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+.obb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.obb-dot.is-warn { background: #D97706; }
+.obb-dot.is-info { background: #1260BA; }
+.obb-dot.is-ok { background: #0D7C66; }
+.obb-dot.is-off { background: #94A3B8; }
+.obb-pill[aria-pressed="true"] .obb-dot {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75);
+}
+
+/* شاشة متابعة الفروع */
+.trk-cycle-bar {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.trk-cycle-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.trk-cycle-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #EDF7F6;
+  color: var(--teal-dark);
+  border: 1px solid #C6E6E3;
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex: none;
+}
+.trk-cycle-sep {
+  flex: 1 1 20px;
+  height: 1px;
+  background: var(--cell-border);
+  min-width: 12px;
+}
+
+.trk-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.trk-kpi-card {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-top: 3px solid var(--teal);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+.trk-kpi-card.is-amber { border-top-color: #D97706; }
+.trk-kpi-card.is-blue { border-top-color: #1260BA; }
+.trk-kpi-card.is-plum { border-top-color: var(--plum); }
+.trk-kpi-card:hover { background: #FAFBFD; }
+.trk-kpi-card[aria-pressed="true"] {
+  background: #F2F8F8;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px rgba(22, 124, 119, 0.16);
+}
+.trk-kpi-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.trk-kpi-lbl {
+  font-size: 12.5px;
+  color: var(--footer-gray);
+  font-weight: 500;
+}
+.trk-kpi-num {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--navy);
+  line-height: 1.1;
+}
+.trk-kpi-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.trk-kpi-sub {
+  font-size: 12px;
+  color: var(--footer-gray);
+}
+
+.trk-mob-kpis {
+  display: none;
+}
+
+.trk-card-head {
+  background: linear-gradient(135deg, #167C77, #1A3A5C);
+  color: var(--white);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.trk-card-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.trk-year-chip {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.trk-card-head-note {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.trk-tbl tbody tr.trk-row-clickable {
+  cursor: pointer;
+}
+.trk-tbl tbody tr.trk-row-clickable:hover {
+  background: #F1F7F7;
+}
+.trk-branch-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.trk-branch-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.trk-branch-sub {
+  font-size: 12px;
+  color: var(--footer-gray);
+}
+.trk-pending-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #1260BA;
+  font-weight: 600;
+}
+.trk-status-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.trk-open-chev {
+  color: var(--footer-gray);
+  display: inline-flex;
+  align-items: center;
+}
+.trk-open-chev svg { width: 14px; height: 14px; }
+
+/* بطاقة مجموع مبالغ المشتريات */
+.purch-total-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 11px 18px;
+  background: #F4F9F9;
+  border-bottom: 1px solid var(--cell-border);
+}
+.purch-total-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.purch-total-lbl {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.purch-total-sub {
+  font-size: 12.5px;
+  color: var(--footer-gray);
+  font-weight: 400;
+}
+.purch-total-amount {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--teal-dark);
+}
+.purch-total-amount .money-unit {
+  font-size: 12.5px;
+  color: var(--footer-gray);
+  font-weight: 400;
+}
+
+/* نافذة متابعة الفرع المختار (لابتوب وآيباد) */
+.branch-hub-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.branch-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.branch-hub-stat {
+  background: var(--bg);
+  border: 1px solid var(--cell-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.branch-hub-stat span {
+  font-size: 11.5px;
+  color: var(--footer-gray);
+}
+.branch-hub-stat b {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--navy);
+}
+.branch-hub-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.branch-hub-act {
+  border: 1px solid var(--field-border);
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 9px;
+  padding: 10px 12px;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.branch-hub-act:hover {
+  border-color: var(--teal);
+  background: #F4F9F9;
+}
+.branch-hub-act strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.branch-hub-act small {
+  font-size: 12px;
+  color: var(--footer-gray);
+}
+
+/* تكييف الآيباد (834) */
+.device-frame[data-vp="834"] .trk-tbl thead th,
+.device-frame[data-vp="834"] .trk-tbl tbody td,
+.device-frame[data-vp="834"] .trk-tbl tfoot td {
+  padding: 10px 4px;
+  font-size: 12.5px;
+}
+.device-frame[data-vp="834"] .trk-tbl thead th {
+  white-space: normal;
+  line-height: 1.3;
+  font-size: 12px;
+}
+.device-frame[data-vp="834"] .trk-tbl thead th.ta-start,
+.device-frame[data-vp="834"] .trk-tbl tbody td.ta-start,
+.device-frame[data-vp="834"] .trk-tbl tfoot td.ta-start {
+  padding-inline: 10px;
+}
+.device-frame[data-vp="834"] .trk-tbl .status-pill {
+  font-size: 11px;
+  padding: 3px 7px;
+  min-width: auto;
+}
+.device-frame[data-vp="834"] .trk-branch-name { font-size: 13px; }
+.device-frame[data-vp="834"] .trk-branch-sub { font-size: 11.5px; }
+.device-frame[data-vp="834"] .obb-pill { height: 32px; padding: 0 9px; font-size: 12px; }
+.device-frame[data-vp="834"] .branch-hub-actions { grid-template-columns: 1fr; }
+
+/* تكييف الجوال (375) — تجربة مستقلة سهلة غير مزدحمة */
+.r9-mobile .officer-branch-bar,
+.r9-mobile .trk-cycle-bar,
+.r9-mobile .trk-kpi-grid,
+.r9-mobile .trk-card-head { display: none !important; }
+
+.r9-mobile .trk-mob-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  background: var(--white);
+  border: 1px solid var(--r9-rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.r9-mobile .trk-mob-kpi {
+  border: 0;
+  background: transparent;
+  padding: 8px 6px;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  cursor: pointer;
+}
+.r9-mobile .trk-mob-kpi + .trk-mob-kpi {
+  border-inline-start: 1px solid var(--r9-rule);
+}
+.r9-mobile .trk-mob-kpi[aria-pressed="true"] {
+  background: #EDF7F6;
+}
+.r9-mobile .trk-mob-kpi-num {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.r9-mobile .trk-mob-kpi-lbl {
+  font-size: 11.5px;
+  color: var(--r9-muted);
+  line-height: 1.25;
+}
+
+.r9-mobile .purch-total-bar {
+  padding: 10px 14px;
+  border: 1px solid var(--r9-rule);
+  border-radius: 10px;
+  background: var(--white);
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.r9-mobile .purch-total-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.r9-mobile .purch-total-lbl { font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.r9-mobile .purch-total-sub { font-size: 12px; line-height: 1.3; }
+.r9-mobile .purch-total-amount { font-size: 15.5px; font-weight: 500; flex: none; }
+
+.r9-br-opt-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+}
+.r9-br-opt-text strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--r9-ink);
+  line-height: 1.3;
+}
+.r9-br-opt-text small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--r9-muted);
+  line-height: 1.3;
+}
+.r9-mobile .r9-options > .m-chip.is-br-opt {
+  padding: 8px 12px;
+  min-height: 52px;
+  gap: 8px;
+}
+
+.r9-branch-trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--r9-rule);
+  border-inline-start: 3px solid var(--teal);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--r9-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: start;
+  cursor: pointer;
+}
+.r9-branch-trigger-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.r9-branch-trigger-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--r9-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.r9-branch-trigger-sub {
+  font-size: 12px;
+  color: var(--r9-muted);
+}
+.r9-branch-trigger-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  white-space: nowrap;
+  flex: none;
+}
+.r9-branch-trigger-act svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.r9-mobile .branch-hub-actions {
+  grid-template-columns: 1fr;
+}
+
 
 </style>
 </head>
@@ -5306,9 +5868,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       <span class="proto-group-lbl">الشاشات:</span>
       <button type="button" class="scr-btn" data-view="my" data-role-scope="manager" aria-pressed="true">عهدي</button>
       <button type="button" class="scr-btn" data-view="purchases" data-role-scope="manager" aria-pressed="false">مشتريات الفرع</button>
-      <button type="button" class="scr-btn" data-view="posting" data-role-scope="officer" aria-pressed="false" hidden>إدخال الشراء على الفرع</button>
+      <button type="button" class="scr-btn" data-view="tracking" data-role-scope="officer" aria-pressed="false" hidden>متابعة الفروع</button>
+      <button type="button" class="scr-btn" data-view="posting" data-role-scope="officer" aria-pressed="false" hidden>مشتريات الفروع</button>
       <button type="button" class="scr-btn" data-view="period" data-role-scope="both" aria-pressed="false">كشف نهاية الفترة</button>
       <button type="button" class="scr-btn" data-view="inventory" data-role-scope="both" aria-pressed="false">جرد نهاية الفترة</button>
+    </div>
+    <div class="proto-money-perm" id="proto-money-perm-wrap" hidden>
+      <span class="proto-sep" aria-hidden="true"></span>
+      <button type="button" class="proto-perm-btn" id="btn-toggle-money-perm" aria-pressed="true">صلاحية المبالغ: مفعلة</button>
     </div>
     <span class="proto-sep" aria-hidden="true"></span>
     <div class="proto-group" id="proto-papers-group">
@@ -5727,11 +6294,68 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         { id: 11, name: 'ساعة توقيت رياضية', category: 'مشتريات الفروع', location: 'خزانة المشتريات: رف 1', unit: 'قطعة', total: 3, issued: 3, condition: 'جديد', active: true }
       ],
 
+      // فروع النادي الخمسة في النموذج (لكل فرع مديره وحالته المختلفة)
+      branches: [
+        {
+          id: 'nada',
+          name: 'فرع الندى التجريبي',
+          shortName: 'الندى',
+          manager: 'سارة منصور',
+          managers: ['سارة منصور', 'خالد العتيبي'],
+          stats2026: { vouchers: 3, delivered: 21, awaitingManager: 0, returnedGood: 5, damaged: 1, missing: 3, remaining: 12, cleared: false },
+          stats2025: { vouchers: 2, delivered: 12, awaitingManager: 0, returnedGood: 12, damaged: 0, missing: 0, remaining: 0, cleared: true }
+        },
+        {
+          id: 'narjis',
+          name: 'فرع النرجس التجريبي',
+          shortName: 'النرجس',
+          manager: 'نورة السبيعي',
+          managers: ['نورة السبيعي'],
+          stats2026: { vouchers: 2, delivered: 14, awaitingManager: 6, returnedGood: 0, damaged: 0, missing: 0, remaining: 14, cleared: false },
+          stats2025: { vouchers: 2, delivered: 10, awaitingManager: 0, returnedGood: 10, damaged: 0, missing: 0, remaining: 0, cleared: true }
+        },
+        {
+          id: 'malqa',
+          name: 'فرع الملقا التجريبي',
+          shortName: 'الملقا',
+          manager: 'هند القحطاني',
+          managers: ['هند القحطاني'],
+          stats2026: { vouchers: 2, delivered: 10, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 10, cleared: false },
+          stats2025: { vouchers: 1, delivered: 8, awaitingManager: 0, returnedGood: 8, damaged: 0, missing: 0, remaining: 0, cleared: true }
+        },
+        {
+          id: 'yasmin',
+          name: 'فرع الياسمين التجريبي',
+          shortName: 'الياسمين',
+          manager: 'منى الدوسري',
+          managers: ['منى الدوسري'],
+          stats2026: { vouchers: 2, delivered: 12, awaitingManager: 0, returnedGood: 12, damaged: 0, missing: 0, remaining: 0, cleared: true },
+          stats2025: { vouchers: 2, delivered: 11, awaitingManager: 0, returnedGood: 11, damaged: 0, missing: 0, remaining: 0, cleared: true }
+        },
+        {
+          id: 'aqiq',
+          name: 'فرع العقيق التجريبي',
+          shortName: 'العقيق',
+          manager: 'عبير الشهري',
+          managers: ['عبير الشهري'],
+          stats2026: { vouchers: 0, delivered: 0, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 0, cleared: false },
+          stats2025: { vouchers: 0, delivered: 0, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 0, cleared: false }
+        }
+      ],
+      activeBranchId: 'nada',
+      officerBranchFilter: 'all',
+      trackingYear: '2026',
+      trackingSearch: '',
+      trackingBranchFilter: 'all',
+      trackingStageFilter: 'all',
+      managerCanViewMoney: true,
+
       // شاشة 2 و3: مشتريات الفرع (1.7 لمدير الفرع + 1.8 لمسؤول العهد)
       purchases: [
         {
           id: 1,
           itemName: 'حصائر تمرين',
+          branchId: 'nada',
           branch: 'فرع الندى التجريبي',
           ownerId: 'sara',
           ownerName: 'سارة منصور',
@@ -5748,6 +6372,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         {
           id: 2,
           itemName: 'كراسي بلاستيك',
+          branchId: 'nada',
           branch: 'فرع الندى التجريبي',
           ownerId: 'sara',
           ownerName: 'سارة منصور',
@@ -5764,6 +6389,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         {
           id: 5,
           itemName: 'طاولة استقبال',
+          branchId: 'nada',
           branch: 'فرع الندى التجريبي',
           ownerId: 'sara',
           ownerName: 'سارة منصور',
@@ -5780,6 +6406,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         {
           id: 3,
           itemName: 'أقماع تدريب',
+          branchId: 'nada',
           branch: 'فرع الندى التجريبي',
           ownerId: 'sara',
           ownerName: 'سارة منصور',
@@ -5796,6 +6423,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         {
           id: 4,
           itemName: 'سبورة مغناطيسية',
+          branchId: 'nada',
           branch: 'فرع الندى التجريبي',
           ownerId: 'khalid',
           ownerName: 'خالد العتيبي',
@@ -5808,9 +6436,128 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           notes: 'لقاعة الأنشطة الجماعية',
           status: 'pending',
           linkedItemId: null
+        },
+        {
+          id: 6,
+          itemName: 'حوامل لوحات إرشادية',
+          branchId: 'narjis',
+          branch: 'فرع النرجس التجريبي',
+          ownerId: 'noura',
+          ownerName: 'نورة السبيعي',
+          date: '2026-12-04',
+          year: '2026',
+          qty: 3,
+          condition: 'new',
+          place: 'مكتبة الإبداع',
+          amount: 195.00,
+          notes: 'لمدخل القاعات',
+          status: 'in_custody',
+          linkedItemId: 2
+        },
+        {
+          id: 7,
+          itemName: 'سماعات لاسلكية للمسرح',
+          branchId: 'malqa',
+          branch: 'فرع الملقا التجريبي',
+          ownerId: 'hind',
+          ownerName: 'هند القحطاني',
+          date: '2026-12-09',
+          year: '2026',
+          qty: 2,
+          condition: 'new',
+          place: 'متجر الصوتيات',
+          amount: 460.00,
+          notes: 'للفعاليات الأسبوعية',
+          status: 'pending',
+          linkedItemId: null
+        },
+        {
+          id: 8,
+          itemName: 'سلال تنظيم ألعاب',
+          branchId: 'malqa',
+          branch: 'فرع الملقا التجريبي',
+          ownerId: 'hind',
+          ownerName: 'هند القحطاني',
+          date: '2026-12-08',
+          year: '2026',
+          qty: 6,
+          condition: 'new',
+          place: 'متجر التجهيزات',
+          amount: 210.00,
+          notes: 'لركن الأطفال',
+          status: 'pending',
+          linkedItemId: null
+        },
+        {
+          id: 9,
+          itemName: 'أغطية طاولات نشاط',
+          branchId: 'malqa',
+          branch: 'فرع الملقا التجريبي',
+          ownerId: 'hind',
+          ownerName: 'هند القحطاني',
+          date: '2026-12-07',
+          year: '2026',
+          qty: 4,
+          condition: 'new',
+          place: 'مركز الأقمشة',
+          amount: 160.00,
+          notes: 'لورش الفنون',
+          status: 'pending',
+          linkedItemId: null
+        },
+        {
+          id: 10,
+          itemName: 'طابعة ملصقات',
+          branchId: 'malqa',
+          branch: 'فرع الملقا التجريبي',
+          ownerId: 'hind',
+          ownerName: 'هند القحطاني',
+          date: '2026-12-02',
+          year: '2026',
+          qty: 1,
+          condition: 'new',
+          place: 'معرض التقنية',
+          amount: 340.00,
+          notes: 'لترقيم عهد الفرع',
+          status: 'in_custody',
+          linkedItemId: 7
+        },
+        {
+          id: 11,
+          itemName: 'مكبر صوت متنقل',
+          branchId: 'yasmin',
+          branch: 'فرع الياسمين التجريبي',
+          ownerId: 'mona',
+          ownerName: 'منى الدوسري',
+          date: '2026-11-26',
+          year: '2026',
+          qty: 1,
+          condition: 'new',
+          place: 'متجر الصوتيات',
+          amount: 520.00,
+          notes: 'لأنشطة الساحة',
+          status: 'in_custody',
+          linkedItemId: 8
+        },
+        {
+          id: 12,
+          itemName: 'سجاد نشاط أطفال',
+          branchId: 'yasmin',
+          branch: 'فرع الياسمين التجريبي',
+          ownerId: 'mona',
+          ownerName: 'منى الدوسري',
+          date: '2026-11-22',
+          year: '2026',
+          qty: 4,
+          condition: 'new',
+          place: 'معرض التجهيزات',
+          amount: 380.00,
+          notes: 'لقاعة النشاط الحركي',
+          status: 'in_custody',
+          linkedItemId: 3
         }
       ],
-      nextPurchaseId: 6,
+      nextPurchaseId: 13,
       purchaseMode: 'list', // 'list' | 'create' | 'edit'
       editingPurchaseId: null,
       purchaseSearch: '',
@@ -5834,61 +6581,196 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       mobNoteOpen: {},
       mobReasonNoteOpen: {},
 
-      // شاشة 4: كشف نهاية الفترة والنسخ (1.9)
+      // شاشة 4 و5: بيانات كشف وجرد نهاية الفترة لكل فرع على حدة
       periodRole: 'manager', // 'officer' | 'manager'
-      periodCreatingNew: false,
-      periodPrepareManager: 'سارة منصور',
-      periodActiveVersion: 2,
-      periodVersions: [
-        {
-          version: 1,
-          status: 'matched', // 'draft' | 'sent' | 'matched'
-          branch: 'فرع الندى التجريبي',
-          manager: 'سارة منصور',
-          year: '2026',
-          preparedAt: '2026-12-08',
-          sentAt: '2026-12-08',
-          lines: [
-            { id: 1, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0001', qty: 8, managerQty: 7, managerNote: 'بقي كرسي واحد قيد المراجعة' },
-            { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', qty: 5, managerQty: 5, managerNote: '' },
-            { id: 3, name: 'حصائر تمرين', sourceLabel: 'شراء', ref: '1', qty: 5, managerQty: 5, managerNote: '' }
-          ]
-        },
-        {
-          version: 2,
-          status: 'sent', // جاهزة للمطابقة من المدير مباشرة وتظهر في «مطلوب منك الآن»
-          branch: 'فرع الندى التجريبي',
-          manager: 'سارة منصور',
-          year: '2026',
-          preparedAt: '2026-12-10',
-          sentAt: '2026-12-10',
-          lines: [
-            { id: 1, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0001', qty: 8, managerQty: '', managerNote: '' },
-            { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', qty: 5, managerQty: '', managerNote: '' },
-            { id: 3, name: 'حصائر تمرين', sourceLabel: 'شراء', ref: '1', qty: 5, managerQty: '', managerNote: '' }
-          ]
-        }
-      ],
-      periodDraftInputs: {
-        1: { qty: '7', note: 'بقي كرسي واحد قيد المراجعة' },
-        2: { qty: '5', note: '' },
-        3: { qty: '5', note: '' }
-      },
-      periodErrors: {},
-
-      // شاشة 5: جرد نهاية الفترة واستكمال النقص (1.10)
       invRole: 'manager', // 'officer' | 'manager'
-      invPhase: 'start', // 'start' | 'waiting' | 'confirm' | 'saved'
-      invSavedDate: '2026-12-10',
-      invRequestRef: 'RFR-29E8A9C1DCE0',
-      invLines: [
-        { id: 1, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0001', recorded: 8, managerQty: 8, officerQty: '6', lockedMin: 0, reason: 'missing', reasonNote: '', claimed: true, postedQty: null },
-        { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', recorded: 5, managerQty: 5, officerQty: '4', lockedMin: 0, reason: 'other', reasonNote: 'بقي في القاعة الأخرى', claimed: false, postedQty: null },
-        { id: 3, name: 'حصائر تمرين', sourceLabel: 'شراء', ref: '1', recorded: 5, managerQty: 5, officerQty: '5', lockedMin: 0, reason: '', reasonNote: '', claimed: false, postedQty: null }
-      ],
-      invErrors: {},
-      invMgrErrors: {},
-      invManagerSubmitted: false,
+      branchWorkflows: {
+        nada: {
+          baseHoldings: [
+            { id: 1, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0001', qty: 8 },
+            { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', qty: 5 }
+          ],
+          periodCreatingNew: false,
+          periodPrepareManager: 'سارة منصور',
+          periodActiveVersion: 2,
+          periodVersions: [
+            {
+              version: 1,
+              status: 'matched',
+              branch: 'فرع الندى التجريبي',
+              manager: 'سارة منصور',
+              year: '2026',
+              preparedAt: '2026-12-08',
+              sentAt: '2026-12-08',
+              lines: [
+                { id: 1, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0001', qty: 8, managerQty: 7, managerNote: 'بقي كرسي واحد قيد المراجعة' },
+                { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', qty: 5, managerQty: 5, managerNote: '' },
+                { id: 3, name: 'حصائر تمرين', sourceLabel: 'شراء', ref: '1', qty: 5, managerQty: 5, managerNote: '' }
+              ]
+            },
+            {
+              version: 2,
+              status: 'sent',
+              branch: 'فرع الندى التجريبي',
+              manager: 'سارة منصور',
+              year: '2026',
+              preparedAt: '2026-12-10',
+              sentAt: '2026-12-10',
+              lines: [
+                { id: 1, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0001', qty: 8, managerQty: '', managerNote: '' },
+                { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', qty: 5, managerQty: '', managerNote: '' },
+                { id: 3, name: 'حصائر تمرين', sourceLabel: 'شراء', ref: '1', qty: 5, managerQty: '', managerNote: '' }
+              ]
+            }
+          ],
+          periodDraftInputs: {
+            1: { qty: '7', note: 'بقي كرسي واحد قيد المراجعة' },
+            2: { qty: '5', note: '' },
+            3: { qty: '5', note: '' }
+          },
+          periodErrors: {},
+          invPhase: 'start',
+          invSavedDate: '2026-12-10',
+          invRequestRef: 'RFR-29E8A9C1DCE0',
+          invLines: [
+            { id: 1, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0001', recorded: 8, managerQty: 8, officerQty: '6', lockedMin: 0, reason: 'missing', reasonNote: '', claimed: true, postedQty: null },
+            { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', recorded: 5, managerQty: 5, officerQty: '4', lockedMin: 0, reason: 'other', reasonNote: 'بقي في القاعة الأخرى', claimed: false, postedQty: null },
+            { id: 3, name: 'حصائر تمرين', sourceLabel: 'شراء', ref: '1', recorded: 5, managerQty: 5, officerQty: '5', lockedMin: 0, reason: '', reasonNote: '', claimed: false, postedQty: null }
+          ],
+          invErrors: {},
+          invMgrErrors: {},
+          invManagerSubmitted: false
+        },
+        narjis: {
+          baseHoldings: [
+            { id: 1, name: 'طاولات أنشطة', sourceLabel: 'سند تسليم', ref: 'CST-2026-0011', qty: 8 },
+            { id: 2, name: 'مكعبات بناء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0014', qty: 6 }
+          ],
+          periodCreatingNew: false,
+          periodPrepareManager: 'نورة السبيعي',
+          periodActiveVersion: 1,
+          periodVersions: [
+            {
+              version: 1,
+              status: 'draft',
+              branch: 'فرع النرجس التجريبي',
+              manager: 'نورة السبيعي',
+              year: '2026',
+              preparedAt: '2026-12-09',
+              sentAt: '',
+              lines: [
+                { id: 1, name: 'طاولات أنشطة', sourceLabel: 'سند تسليم', ref: 'CST-2026-0011', qty: 8, managerQty: '', managerNote: '' },
+                { id: 2, name: 'حوامل لوحات إرشادية', sourceLabel: 'شراء', ref: '6', qty: 3, managerQty: '', managerNote: '' }
+              ]
+            }
+          ],
+          periodDraftInputs: {},
+          periodErrors: {},
+          invPhase: 'start',
+          invSavedDate: '',
+          invRequestRef: 'RFR-72A1C09E4410',
+          invLines: [],
+          invErrors: {},
+          invMgrErrors: {},
+          invManagerSubmitted: false,
+          invEmptyReason: 'لا يزال سند التسليم CST-2026-0014 (6 قطع) بانتظار إقرار مدير الفرع نورة السبيعي قبل بدء جرد نهاية الفترة.'
+        },
+        malqa: {
+          baseHoldings: [
+            { id: 1, name: 'كرات سلة', sourceLabel: 'سند تسليم', ref: 'CST-2026-0008', qty: 6 },
+            { id: 2, name: 'سبورة بيضاء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0012', qty: 4 }
+          ],
+          periodCreatingNew: false,
+          periodPrepareManager: 'هند القحطاني',
+          periodActiveVersion: 1,
+          periodVersions: [
+            {
+              version: 1,
+              status: 'draft',
+              branch: 'فرع الملقا التجريبي',
+              manager: 'هند القحطاني',
+              year: '2026',
+              preparedAt: '2026-12-09',
+              sentAt: '',
+              lines: [
+                { id: 1, name: 'كرات سلة', sourceLabel: 'سند تسليم', ref: 'CST-2026-0008', qty: 6, managerQty: '', managerNote: '' },
+                { id: 2, name: 'سبورة بيضاء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0012', qty: 4, managerQty: '', managerNote: '' },
+                { id: 3, name: 'طابعة ملصقات', sourceLabel: 'شراء', ref: '10', qty: 1, managerQty: '', managerNote: '' }
+              ]
+            }
+          ],
+          periodDraftInputs: {},
+          periodErrors: {},
+          invPhase: 'start',
+          invSavedDate: '',
+          invRequestRef: 'RFR-51C4D88B1021',
+          invLines: [
+            { id: 1, name: 'كرات سلة', sourceLabel: 'سند تسليم', ref: 'CST-2026-0008', recorded: 6, managerQty: 6, officerQty: '6', lockedMin: 0, reason: '', reasonNote: '', claimed: false, postedQty: null },
+            { id: 2, name: 'سبورة بيضاء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0012', recorded: 4, managerQty: 4, officerQty: '4', lockedMin: 0, reason: '', reasonNote: '', claimed: false, postedQty: null },
+            { id: 3, name: 'طابعة ملصقات', sourceLabel: 'شراء', ref: '10', recorded: 1, managerQty: 1, officerQty: '1', lockedMin: 0, reason: '', reasonNote: '', claimed: false, postedQty: null }
+          ],
+          invErrors: {},
+          invMgrErrors: {},
+          invManagerSubmitted: false
+        },
+        yasmin: {
+          baseHoldings: [
+            { id: 1, name: 'ألوان خشبية', sourceLabel: 'سند تسليم', ref: 'CST-2026-0004', qty: 7 },
+            { id: 2, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0006', qty: 5 }
+          ],
+          periodCreatingNew: false,
+          periodPrepareManager: 'منى الدوسري',
+          periodActiveVersion: 1,
+          periodVersions: [
+            {
+              version: 1,
+              status: 'matched',
+              branch: 'فرع الياسمين التجريبي',
+              manager: 'منى الدوسري',
+              year: '2026',
+              preparedAt: '2026-12-05',
+              sentAt: '2026-12-05',
+              lines: [
+                { id: 1, name: 'ألوان خشبية', sourceLabel: 'سند تسليم', ref: 'CST-2026-0004', qty: 7, managerQty: 7, managerNote: '' },
+                { id: 2, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0006', qty: 5, managerQty: 5, managerNote: '' },
+                { id: 3, name: 'مكبر صوت متنقل', sourceLabel: 'شراء', ref: '11', qty: 1, managerQty: 1, managerNote: '' },
+                { id: 4, name: 'سجاد نشاط أطفال', sourceLabel: 'شراء', ref: '12', qty: 4, managerQty: 4, managerNote: '' }
+              ]
+            }
+          ],
+          periodDraftInputs: {},
+          periodErrors: {},
+          invPhase: 'saved',
+          invSavedDate: '2026-12-09',
+          invRequestRef: 'RFR-89F0E33A9902',
+          invLines: [
+            { id: 1, name: 'ألوان خشبية', sourceLabel: 'سند تسليم', ref: 'CST-2026-0004', recorded: 7, managerQty: 7, officerQty: '7', lockedMin: 7, reason: '', reasonNote: '', claimed: false, postedQty: 7 },
+            { id: 2, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0006', recorded: 5, managerQty: 5, officerQty: '5', lockedMin: 5, reason: '', reasonNote: '', claimed: false, postedQty: 5 },
+            { id: 3, name: 'مكبر صوت متنقل', sourceLabel: 'شراء', ref: '11', recorded: 1, managerQty: 1, officerQty: '1', lockedMin: 1, reason: '', reasonNote: '', claimed: false, postedQty: 1 },
+            { id: 4, name: 'سجاد نشاط أطفال', sourceLabel: 'شراء', ref: '12', recorded: 4, managerQty: 4, officerQty: '4', lockedMin: 4, reason: '', reasonNote: '', claimed: false, postedQty: 4 }
+          ],
+          invErrors: {},
+          invMgrErrors: {},
+          invManagerSubmitted: true
+        },
+        aqiq: {
+          baseHoldings: [],
+          periodCreatingNew: false,
+          periodPrepareManager: 'عبير الشهري',
+          periodActiveVersion: 0,
+          periodVersions: [],
+          periodDraftInputs: {},
+          periodErrors: {},
+          invPhase: 'start',
+          invSavedDate: '',
+          invRequestRef: '',
+          invLines: [],
+          invErrors: {},
+          invMgrErrors: {},
+          invManagerSubmitted: false,
+          invEmptyReason: 'لا توجد عهد مسجلة على فرع العقيق التجريبي حتى الآن.'
+        }
+      },
 
       // خيارات معاينة أوراق A4
       paperWarehouseCat: 'all',
@@ -5917,10 +6799,168 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     other: 'سبب آخر'
   };
 
+  /* ==================== مساعدات الفروع الخمسة ==================== */
+  function getBranchById(id) {
+    return state.branches.find(b => b.id === id) || state.branches[0];
+  }
+
+  function getActiveBranchId() {
+    return state.role === 'officer' ? state.activeBranchId : 'nada';
+  }
+
+  function getActiveBranch() {
+    return getBranchById(getActiveBranchId());
+  }
+
+  function getWorkflow(branchId) {
+    return state.branchWorkflows[branchId || getActiveBranchId()] || state.branchWorkflows.nada;
+  }
+
+  function getBranchPendingPurchasesCount(branchId) {
+    return state.purchases.filter(p => p.branchId === branchId && p.status === 'pending').length;
+  }
+
+  function getBranchTrackingStats(branch, year) {
+    const base = year === '2025' ? branch.stats2025 : branch.stats2026;
+    const wf = state.branchWorkflows[branch.id];
+    const pendingPurchases = year === '2026' ? getBranchPendingPurchasesCount(branch.id) : 0;
+
+    let vouchers = base.vouchers;
+    let delivered = base.delivered;
+    let awaitingManager = base.awaitingManager;
+    let returnedGood = base.returnedGood;
+    let damaged = base.damaged;
+    let missing = base.missing;
+    let remaining = base.remaining;
+    let cleared = base.cleared;
+
+    if (year === '2026' && wf && wf.invPhase === 'saved' && vouchers > 0) {
+      const postedMissing = wf.invLines.reduce((s, ln) => s + Math.max(0, ln.recorded - Number(ln.postedQty ?? ln.officerQty ?? 0)), 0);
+      if (postedMissing === 0 && awaitingManager === 0) {
+        returnedGood = Math.max(returnedGood, delivered - damaged);
+        missing = 0;
+        remaining = 0;
+        cleared = true;
+      } else {
+        missing = postedMissing;
+        remaining = 0;
+      }
+    }
+
+    let statusKey = 'awaiting_return';
+    let statusLabel = 'بانتظار الاستلام';
+    let statusCls = 'st-info';
+    let dotCls = 'is-info';
+
+    if (vouchers === 0 && pendingPurchases === 0) {
+      statusKey = 'empty';
+      statusLabel = 'لا توجد عهد';
+      statusCls = 'st-off';
+      dotCls = 'is-off';
+    } else if (cleared) {
+      statusKey = 'cleared';
+      statusLabel = 'تم الإخلاء';
+      statusCls = 'st-ok';
+      dotCls = 'is-ok';
+    } else if (awaitingManager > 0) {
+      statusKey = 'awaiting_ack';
+      statusLabel = 'بانتظار إقرار المدير';
+      statusCls = 'st-warn';
+      dotCls = 'is-warn';
+    } else if (missing > 0) {
+      statusKey = 'shortage';
+      statusLabel = 'بانتظار استكمال النقص';
+      statusCls = 'st-danger';
+      dotCls = 'is-warn';
+    } else if (pendingPurchases > 0) {
+      statusKey = 'pending_purchases';
+      statusLabel = 'مشتريات بانتظار الإدخال';
+      statusCls = 'st-info';
+      dotCls = 'is-info';
+    } else {
+      statusKey = 'awaiting_clearance';
+      statusLabel = 'بانتظار الإخلاء';
+      statusCls = 'st-warn';
+      dotCls = 'is-warn';
+    }
+
+    const needsAck = awaitingManager > 0;
+    const needsEndReturn = vouchers > 0 && !cleared && !needsAck && remaining > 0;
+    const needsClearance = vouchers > 0 && !cleared;
+
+    return {
+      branch,
+      vouchers,
+      delivered,
+      awaitingManager,
+      returnedGood,
+      damaged,
+      missing,
+      remaining,
+      cleared,
+      pendingPurchases,
+      statusKey,
+      statusLabel,
+      statusCls,
+      dotCls,
+      needsAck,
+      needsEndReturn,
+      needsClearance
+    };
+  }
+
+  function renderOfficerBranchBar(options = {}) {
+    if (state.role !== 'officer') return '';
+    const allowAll = !!options.allowAll;
+    const selectedId = allowAll ? state.officerBranchFilter : state.activeBranchId;
+    const activeBr = selectedId === 'all' ? null : getBranchById(selectedId);
+    const activeStats = activeBr ? getBranchTrackingStats(activeBr, '2026') : null;
+
+    const pills = [];
+    if (allowAll) {
+      pills.push(`
+        <button type="button" class="obb-pill" data-switch-officer-branch="all" data-branch-scope="posting" aria-pressed="${selectedId === 'all'}">
+          <span>كل الفروع</span>
+        </button>
+      `);
+    }
+    state.branches.forEach(br => {
+      const st = getBranchTrackingStats(br, '2026');
+      const isAct = selectedId === br.id;
+      pills.push(`
+        <button type="button" class="obb-pill" data-switch-officer-branch="${br.id}" data-branch-scope="${allowAll ? 'posting' : 'active'}" aria-pressed="${isAct}" title="${esc(br.name)} · ${esc(br.manager)}">
+          <span class="obb-dot ${st.dotCls}" aria-hidden="true"></span>
+          <span>${esc(br.shortName)}</span>
+        </button>
+      `);
+    });
+
+    const currentHtml = activeBr
+      ? `
+        <span class="obb-kicker">الفرع المفتوح:</span>
+        <span class="obb-name">${esc(activeBr.name)}</span>
+        <span class="obb-mgr">· ${esc(activeBr.manager)}</span>
+        <span class="status-pill ${activeStats.statusCls}">${esc(activeStats.statusLabel)}</span>
+      `
+      : `
+        <span class="obb-kicker">نطاق العرض:</span>
+        <span class="obb-name">كل الفروع</span>
+        <span class="obb-mgr">· ${bdi(state.branches.length)} فروع</span>
+      `;
+
+    return `
+      <div class="officer-branch-bar" role="region" aria-label="الفرع المفتوح والتنقل بين الفروع">
+        <div class="obb-current">${currentHtml}</div>
+        <div class="obb-pills" role="group" aria-label="التبديل السريع بين الفروع">${pills.join('')}</div>
+      </div>
+    `;
+  }
+
   /* ==================== حساب مهام «مطلوب منك الآن» ==================== */
   function getTodoTasks() {
+    const wf = state.branchWorkflows.nada;
     const tasks = [];
-    const sentVer = state.periodVersions.slice().reverse().find(v => v.status === 'sent');
+    const sentVer = wf.periodVersions.slice().reverse().find(v => v.status === 'sent');
     if (sentVer) {
       tasks.push({
         type: 'period',
@@ -5930,10 +6970,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         version: sentVer.version
       });
     }
-    if (state.invPhase === 'waiting' && !state.invManagerSubmitted) {
+    if (wf.invPhase === 'waiting' && !wf.invManagerSubmitted) {
       tasks.push({
         type: 'shortage',
-        ref: state.invRequestRef
+        ref: wf.invRequestRef
       });
     }
     return tasks;
@@ -5948,7 +6988,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       state.role = 'manager';
       state.periodRole = 'manager';
       state.invRole = 'manager';
-    } else if (view === 'posting') {
+    } else if (view === 'tracking' || view === 'posting') {
       state.role = 'officer';
       state.periodRole = 'officer';
       state.invRole = 'officer';
@@ -5963,6 +7003,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       const scope = btn.dataset.roleScope;
       btn.hidden = scope !== 'both' && scope !== state.role;
     });
+    const permWrap = $('#proto-money-perm-wrap');
+    const permBtn = $('#btn-toggle-money-perm');
+    if (permWrap && permBtn) {
+      permWrap.hidden = !(state.role === 'manager' && state.view === 'purchases');
+      permBtn.setAttribute('aria-pressed', String(state.managerCanViewMoney));
+      permBtn.textContent = state.managerCanViewMoney ? 'صلاحية المبالغ: مفعلة' : 'صلاحية المبالغ: غير مفعلة';
+    }
   }
 
   function switchProtoRole(nextRole) {
@@ -5976,22 +7023,26 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     state.role = nextRole;
     state.periodRole = nextRole;
     state.invRole = nextRole;
-    state.periodCreatingNew = false;
+    getWorkflow().periodCreatingNew = false;
 
     const isPaper = state.view.startsWith('paper-');
     if (nextRole === 'officer') {
-      if (state.view === 'my' || state.view === 'purchases') {
+      if (state.view === 'my') {
+        state.view = 'tracking';
+      } else if (state.view === 'purchases') {
         state.view = 'posting';
         state.postingMode = 'list';
       } else if (isPaper && (state.lastScreen === 'my' || state.lastScreen === 'purchases')) {
-        state.lastScreen = 'posting';
+        state.lastScreen = 'tracking';
       }
     } else {
-      if (state.view === 'posting') {
+      if (state.view === 'tracking') {
+        state.view = 'my';
+      } else if (state.view === 'posting') {
         state.view = 'purchases';
         state.purchaseMode = 'list';
-      } else if (isPaper && state.lastScreen === 'posting') {
-        state.lastScreen = 'purchases';
+      } else if (isPaper && (state.lastScreen === 'tracking' || state.lastScreen === 'posting')) {
+        state.lastScreen = 'my';
       }
     }
 
@@ -6006,7 +7057,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     $('#nav-user-name').textContent = isOfficer ? 'ريم عبدالعزيز' : 'سارة منصور';
     $('#drop-user-name').textContent = isOfficer ? 'ريم عبدالعزيز' : 'سارة منصور';
-    $('#drop-user-role').textContent = isOfficer ? 'مسؤول العهد: جميع الفروع' : 'مدير فرع: فرع الندى التجريبي';
+    $('#drop-user-role').textContent = isOfficer ? `مسؤول العهد: جميع الفروع (${state.branches.length})` : 'مدير فرع: فرع الندى التجريبي';
 
     const rolePill = $('#nav-role-pill');
     rolePill.textContent = isOfficer ? 'مسؤول العهد' : 'مدير فرع';
@@ -6014,23 +7065,28 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const sb = $('#sidebar-nav');
     if (isOfficer) {
       const isPurchasesActive = state.view === 'posting';
-      const isTrackingActive = state.view === 'period' || state.view === 'inventory';
+      const isTrackingActive = state.view === 'tracking' || state.view === 'period' || state.view === 'inventory';
+      const totalPendingPurch = state.purchases.filter(p => p.status === 'pending').length;
       sb.innerHTML = `
         <div class="sb-item">
           <button type="button" class="sb-link" data-nav-toast="لوحة التحكم">${ICONS.home}<span>لوحة التحكم</span></button>
         </div>
         <div class="sb-group-label">العهد والمستودع</div>
         <div class="sb-item">
-          <button type="button" class="sb-link ${isPurchasesActive ? 'is-active' : ''}" data-go-view="posting">${ICONS.bag}<span>مشتريات الفرع</span></button>
+          <button type="button" class="sb-link ${isPurchasesActive ? 'is-active' : ''}" data-go-view="posting">
+            ${ICONS.bag}<span>مشتريات الفروع</span>
+            ${totalPendingPurch ? `<span class="sb-badge">${bdi(totalPendingPurch)}</span>` : ''}
+          </button>
         </div>
         <div class="sb-item is-open">
-          <button type="button" class="sb-link ${isTrackingActive ? 'is-active' : ''}" data-nav-toast="العهد والمستودع">${ICONS.box}<span>العهد والمستودع</span>${ICONS.chev}</button>
+          <button type="button" class="sb-link ${isTrackingActive ? 'is-active' : ''}" data-go-view="tracking">${ICONS.box}<span>العهد والمستودع</span>${ICONS.chev}</button>
           <ul class="sb-sub">
             <li><button type="button" class="sb-sub-link" data-go-view="paper-warehouse">جرد المستودع</button></li>
             <li><button type="button" class="sb-sub-link" data-nav-toast="طلبات الفروع">طلبات الفروع</button></li>
             <li><button type="button" class="sb-sub-link" data-go-view="paper-table-only">سندات التسليم</button></li>
-            <li><button type="button" class="sb-sub-link ${isTrackingActive ? 'is-active' : ''}" data-go-view="period">متابعة الفروع</button></li>
-            <li><button type="button" class="sb-sub-link" data-go-view="inventory">إخلاء طرف</button></li>
+            <li><button type="button" class="sb-sub-link ${state.view === 'tracking' ? 'is-active' : ''}" data-go-view="tracking">متابعة الفروع</button></li>
+            <li><button type="button" class="sb-sub-link ${state.view === 'period' ? 'is-active' : ''}" data-go-view="period">كشف نهاية الفترة</button></li>
+            <li><button type="button" class="sb-sub-link ${state.view === 'inventory' ? 'is-active' : ''}" data-go-view="inventory">جرد نهاية الفترة</button></li>
             <li><button type="button" class="sb-sub-link" data-nav-toast="الإعدادات">الإعدادات</button></li>
           </ul>
         </div>
@@ -6121,7 +7177,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return acc;
     }, { delivered: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 0 });
 
-    const step3Done = state.invPhase === 'saved';
+    const step3Done = state.branchWorkflows.nada.invPhase === 'saved';
     const stepperHtml = `
       <section class="stepper-card" aria-label="مراحل دورة العهد">
         <ol class="stepper-list">
@@ -6527,14 +7583,23 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   }
 
   /* ==================== الشاشة 2: مشتريات الفرع — مدير الفرع (1.7) ==================== */
-  function getFilteredPurchases(search, dateIso, statusFilter) {
+  function getFilteredPurchases(search, dateIso, statusFilter, branchId) {
     const q = search.trim().toLowerCase();
     return state.purchases.filter(p => {
-      if (q && !`${p.itemName} ${p.place} ${p.notes} ${p.ownerName}`.toLowerCase().includes(q)) return false;
+      if (branchId && branchId !== 'all' && p.branchId !== branchId) return false;
+      if (q && !`${p.itemName} ${p.place} ${p.notes} ${p.ownerName} ${p.branch}`.toLowerCase().includes(q)) return false;
       if (dateIso && p.date !== dateIso) return false;
       if (statusFilter && statusFilter !== 'all' && p.status !== statusFilter) return false;
       return true;
     });
+  }
+
+  function formatPurchaseCountLabel(n) {
+    if (n === 0) return 'لا توجد مشتريات';
+    if (n === 1) return 'شراء واحد';
+    if (n === 2) return 'شراءان';
+    if (n <= 10) return `${bdi(n)} مشتريات`;
+    return `${bdi(n)} شراء`;
   }
 
   function yearDiffersFromDate(workYear, isoDate) {
@@ -6553,6 +7618,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   }
 
   function renderPurchasesManagerScreen() {
+    const canViewMoney = !!state.managerCanViewMoney;
+
     if (state.purchaseMode === 'create' || state.purchaseMode === 'edit') {
       const isEdit = state.purchaseMode === 'edit';
       const orig = isEdit ? state.purchases.find(p => p.id === state.editingPurchaseId) : null;
@@ -6584,7 +7651,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
         ${locked ? `
           <div class="calm-info-bar is-info" role="status">
-            <span class="calm-info-msg">${ICONS.info}<span>هذا الشراء دخل عهدة على الفرع، فالمتاح تعديله: المبلغ والملاحظات فقط.</span></span>
+            <span class="calm-info-msg">${ICONS.info}<span>${canViewMoney ? 'هذا الشراء دخل عهدة على الفرع، فالمتاح تعديله: المبلغ والملاحظات فقط.' : 'هذا الشراء دخل عهدة على الفرع، فالمتاح تعديله: الملاحظات فقط.'}</span></span>
           </div>
         ` : ''}
 
@@ -6617,11 +7684,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                 ${errs.place ? `<div class="field-err">${esc(errs.place)}</div>` : ''}
               </div>
 
-              <div class="form-field">
-                <label for="pf-amount">إجمالي مبلغ الشراء (ريال)</label>
-                <input id="pf-amount" name="amount" type="text" inputmode="decimal" class="ui-input ${errs.amount ? 'is-invalid' : ''}" value="${esc(d.amount)}">
-                ${errs.amount ? `<div class="field-err">${esc(errs.amount)}</div>` : ''}
-              </div>
+              ${canViewMoney ? `
+                <div class="form-field">
+                  <label for="pf-amount">إجمالي مبلغ الشراء (ريال)</label>
+                  <input id="pf-amount" name="amount" type="text" inputmode="decimal" class="ui-input ${errs.amount ? 'is-invalid' : ''}" value="${esc(d.amount)}">
+                  ${errs.amount ? `<div class="field-err">${esc(errs.amount)}</div>` : ''}
+                </div>
+              ` : ''}
 
               <div class="form-field">
                 <label>تاريخ التسجيل</label>
@@ -6644,7 +7713,21 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
-    const list = getFilteredPurchases(state.purchaseSearch, state.purchaseDateFilter, state.purchaseStatusFilter);
+    // مدير الفرع يرى مشتريات فرعه فقط (فرع الندى التجريبي)
+    const list = getFilteredPurchases(state.purchaseSearch, state.purchaseDateFilter, state.purchaseStatusFilter, 'nada');
+    const visibleMoneyItems = canViewMoney ? list.filter(p => p.ownerId === 'sara') : [];
+    const shownTotal = visibleMoneyItems.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+    const hasColleagueHidden = canViewMoney && list.length > visibleMoneyItems.length;
+
+    const totalBarHtml = (canViewMoney && list.length) ? `
+      <div class="purch-total-bar" id="mgr-purch-total-bar" role="status" aria-live="polite">
+        <div class="purch-total-meta">
+          <span class="purch-total-lbl">مجموع مبالغ المشتريات</span>
+          <span class="purch-total-sub">${hasColleagueHidden ? `(${formatPurchaseCountLabel(visibleMoneyItems.length)} ظاهرة المبلغ)` : `(${formatPurchaseCountLabel(list.length)})`}</span>
+        </div>
+        <span class="money-val purch-total-amount">${bdi(fmtMoney(shownTotal))}<span class="money-unit">ريال</span></span>
+      </div>
+    ` : '';
 
     const rowsHtml = list.map(p => {
       const isMine = p.ownerId === 'sara';
@@ -6652,9 +7735,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       const statusHtml = isIn
         ? '<span class="status-pill st-ok">عهدة على الفرع</span>'
         : '<span class="status-pill st-info">وصل لمسؤول العهد</span>';
-      const amountHtml = isMine
-        ? `<span class="money-val">${bdi(fmtMoney(p.amount))}<span class="money-unit">ريال</span></span>`
-        : '<span class="val-zero" title="مبلغ شراء الزميل غير ظاهر">—</span>';
+      const amountCell = canViewMoney ? `
+        <td>${isMine
+          ? `<span class="money-val">${bdi(fmtMoney(p.amount))}<span class="money-unit">ريال</span></span>`
+          : '<span class="val-zero" title="مبلغ شراء الزميل غير ظاهر">—</span>'}</td>
+      ` : '';
       const actsHtml = !isMine
         ? '<span class="val-zero">—</span>'
         : `<div class="row-actions-inline">
@@ -6670,7 +7755,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           <td>${bdi(p.qty)}</td>
           <td>${p.condition === 'new' ? 'جديدة' : 'مستعملة'}</td>
           <td>${esc(p.place)}</td>
-          <td>${amountHtml}</td>
+          ${amountCell}
           <td>${esc(p.notes || '—')}</td>
           <td>${statusHtml}</td>
           <td>${actsHtml}</td>
@@ -6706,7 +7791,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             <div class="ic-kv"><span class="ic-kv-lbl">العدد</span><span class="ic-kv-val">${bdi(p.qty)}</span></div>
             <div class="ic-kv"><span class="ic-kv-lbl">الحالة</span><span class="ic-kv-val">${p.condition === 'new' ? 'جديدة' : 'مستعملة'}</span></div>
             <div class="ic-kv"><span class="ic-kv-lbl">مكان الشراء</span><span class="ic-kv-val">${esc(p.place)}</span></div>
-            <div class="ic-kv"><span class="ic-kv-lbl">مبلغ الشراء</span><span class="ic-kv-val">${amountHtml}</span></div>
+            ${canViewMoney ? `<div class="ic-kv"><span class="ic-kv-lbl">مبلغ الشراء</span><span class="ic-kv-val">${amountHtml}</span></div>` : ''}
             <div class="ic-kv is-full"><span class="ic-kv-lbl">ملاحظات</span><span class="ic-kv-val">${esc(p.notes || '—')}</span></div>
           </div>
           ${actsHtml}
@@ -6720,7 +7805,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       const badgeHtml = isIn
         ? '<span class="m-badge st-ok">عهدة على الفرع</span>'
         : '<span class="m-badge st-info">وصل لمسؤول العهد</span>';
-      const amtText = isMine ? `${bdi(fmtMoney(p.amount))} <span class="m-lbl-muted">ريال</span>` : '<span class="val-zero">—</span>';
+      const amtText = canViewMoney
+        ? (isMine ? `<span>${bdi(fmtMoney(p.amount))} <span class="m-lbl-muted">ريال</span></span>` : '<span class="val-zero">—</span>')
+        : '';
       return `
         <button type="button" class="m-list-btn" data-mob-sheet="purch:${p.id}">
           <div class="m-row-top">
@@ -6729,7 +7816,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           </div>
           <div class="m-row-mid">
             <span class="m-row-sub">${bdi(fmtDateDMY(p.date))}${yearDiffersFromDate(p.year, p.date) ? ` · عام العمل ${bdi(p.year)}` : ''} · ${esc(p.ownerName)} · العدد ${bdi(p.qty)}</span>
-            <span class="m-row-metrics"><span>${amtText}</span><span class="m-row-chev" aria-hidden="true">${ICONS.chevLeft}</span></span>
+            <span class="m-row-metrics">${amtText}<span class="m-row-chev" aria-hidden="true">${ICONS.chevLeft}</span></span>
           </div>
         </button>
       `;
@@ -6776,16 +7863,18 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           <button type="button" class="btn-primary hide-on-mob" id="btn-new-purchase">${ICONS.plus}<span>تسجيل الشراء</span></button>
         </div>
 
+        ${totalBarHtml}
+
         ${list.length ? `
           <div class="tbl-wrap">
             <table class="data-table">
               <colgroup>
-                <col style="width:30%">
+                <col style="width:${canViewMoney ? '30%' : '36%'}">
                 <col style="width:62px">
                 <col style="width:76px">
-                <col style="width:118px">
-                <col style="width:110px">
-                <col style="width:130px">
+                <col style="width:124px">
+                ${canViewMoney ? '<col style="width:116px">' : ''}
+                <col style="width:136px">
                 <col style="width:142px">
                 <col style="width:140px">
               </colgroup>
@@ -6795,13 +7884,22 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                   <th scope="col">العدد</th>
                   <th scope="col">الحالة</th>
                   <th scope="col">مكان الشراء</th>
-                  <th scope="col">مبلغ الشراء</th>
+                  ${canViewMoney ? '<th scope="col">مبلغ الشراء</th>' : ''}
                   <th scope="col">ملاحظات</th>
                   <th scope="col">الوضع</th>
                   <th scope="col">تعديل أو حذف</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
+              ${canViewMoney ? `
+                <tfoot>
+                  <tr>
+                    <td colspan="4" class="ta-start">مجموع مبالغ المشتريات</td>
+                    <td><span class="money-val">${bdi(fmtMoney(shownTotal))}<span class="money-unit">ريال</span></span></td>
+                    <td colspan="3"></td>
+                  </tr>
+                </tfoot>
+              ` : ''}
             </table>
           </div>
           <div class="cards-grid cards-tablet-only">${cardsHtml}</div>
@@ -6822,7 +7920,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     `;
   }
 
-  /* ==================== الشاشة 3: إدخال الشراء على الفرع — مسؤول العهد (1.8) ==================== */
+  /* ==================== الشاشة 3: مشتريات الفروع وإدخال الشراء — مسؤول العهد (1.8) ==================== */
   function renderPostingOfficerScreen() {
     if (state.postingMode === 'form') {
       const p = state.purchases.find(x => x.id === state.postingPurchaseId);
@@ -6839,15 +7937,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       screenRoot.innerHTML = `
         <div class="page-header">
           <div class="page-header-title">
-            <button type="button" class="mob-back-btn" data-back-posting="1" aria-label="الرجوع إلى مشتريات الفرع">${ICONS.arrowRight}</button>
+            <button type="button" class="mob-back-btn" data-back-posting="1" aria-label="الرجوع إلى مشتريات الفروع">${ICONS.arrowRight}</button>
             <h1>إدخاله على الفرع</h1>
           </div>
           <ol class="breadcrumb" aria-label="مسار التنقل">
             <li><a href="#top" data-nav-toast="الرئيسية">الرئيسية</a></li>
             <li aria-hidden="true">/</li>
-            <li>العهد والمستودع</li>
+            <li><button type="button" data-go-view="tracking">متابعة الفروع</button></li>
             <li aria-hidden="true">/</li>
-            <li><button type="button" id="btn-back-posting-list">مشتريات الفرع</button></li>
+            <li><button type="button" id="btn-back-posting-list">مشتريات الفروع</button></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page">إدخاله على الفرع</li>
           </ol>
@@ -6888,7 +7986,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                 <div class="form-field">
                   <label for="post-existing-select">الصنف والتصنيف</label>
                   <select id="post-existing-select" class="ui-select ${state.postingError ? 'is-invalid' : ''}">
-                    <option value="">اختر الصنف</option>
+                    <option value="">اختيار الصنف</option>
                     ${existingOptions}
                   </select>
                   ${state.postingError ? `<div class="field-err">${esc(state.postingError)}</div>` : ''}
@@ -6916,7 +8014,23 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
-    const list = getFilteredPurchases(state.officerSearch, state.officerDateFilter, state.officerStatusFilter);
+    const activeBranchFilter = state.officerBranchFilter || 'all';
+    const selectedBranchObj = activeBranchFilter === 'all' ? null : getBranchById(activeBranchFilter);
+    const list = getFilteredPurchases(state.officerSearch, state.officerDateFilter, state.officerStatusFilter, activeBranchFilter);
+    const shownTotal = list.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+    const scopedPendingCount = state.purchases.filter(p =>
+      p.status === 'pending' && (activeBranchFilter === 'all' || p.branchId === activeBranchFilter)
+    ).length;
+
+    const totalBarHtml = list.length ? `
+      <div class="purch-total-bar" id="officer-purch-total-bar" role="status" aria-live="polite">
+        <div class="purch-total-meta">
+          <span class="purch-total-lbl">مجموع مبالغ المشتريات</span>
+          <span class="purch-total-sub">(${formatPurchaseCountLabel(list.length)}${selectedBranchObj ? ` · ${esc(selectedBranchObj.shortName)}` : ''})</span>
+        </div>
+        <span class="money-val purch-total-amount">${bdi(fmtMoney(shownTotal))}<span class="money-unit">ريال</span></span>
+      </div>
+    ` : '';
 
     const rowsHtml = list.map(p => {
       const isIn = p.status === 'in_custody';
@@ -6969,13 +8083,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       `;
     }).join('');
 
-    const pendingCount = state.purchases.filter(p => p.status === 'pending').length;
-
     const mobOfficerList = list.map(p => {
       const isIn = p.status === 'in_custody';
       const badgeHtml = isIn
         ? '<span class="m-badge st-ok">عهدة على الفرع</span>'
         : '<span class="m-badge st-info">وصل لمسؤول العهد</span>';
+      const brObj = getBranchById(p.branchId);
+      const brPrefix = activeBranchFilter === 'all' && brObj ? `${esc(brObj.shortName)} · ` : '';
       return `
         <button type="button" class="m-list-btn" data-mob-sheet="post:${p.id}">
           <div class="m-row-top">
@@ -6983,7 +8097,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             ${badgeHtml}
           </div>
           <div class="m-row-mid">
-            <span class="m-row-sub">${bdi(fmtDateDMY(p.date))}${yearDiffersFromDate(p.year, p.date) ? ` · عام العمل ${bdi(p.year)}` : ''} · ${esc(p.ownerName)} · العدد ${bdi(p.qty)}</span>
+            <span class="m-row-sub">${brPrefix}${bdi(fmtDateDMY(p.date))}${yearDiffersFromDate(p.year, p.date) ? ` · عام العمل ${bdi(p.year)}` : ''} · العدد ${bdi(p.qty)}</span>
             <span class="m-row-metrics"><span>${bdi(fmtMoney(p.amount))} <span class="m-lbl-muted">ريال</span></span><span class="m-row-chev" aria-hidden="true">${ICONS.chevLeft}</span></span>
           </div>
         </button>
@@ -6993,31 +8107,38 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     screenRoot.innerHTML = `
       <div class="page-header">
         <div class="page-header-title">
-          <button type="button" class="mob-back-btn" data-nav-toast="الرجوع إلى الرئيسية" aria-label="الرجوع إلى الرئيسية">${ICONS.arrowRight}</button>
-          <h1>مشتريات الفرع</h1>
+          <button type="button" class="mob-back-btn" data-go-view="tracking" aria-label="الرجوع إلى متابعة الفروع">${ICONS.arrowRight}</button>
+          <h1>مشتريات الفروع</h1>
         </div>
         <ol class="breadcrumb" aria-label="مسار التنقل">
           <li><a href="#top" data-nav-toast="الرئيسية">الرئيسية</a></li>
           <li aria-hidden="true">/</li>
-          <li>العهد والمستودع</li>
+          <li><button type="button" data-go-view="tracking">متابعة الفروع</button></li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page">مشتريات الفرع</li>
+          <li aria-current="page">مشتريات الفروع</li>
         </ol>
       </div>
+
+      ${renderOfficerBranchBar({ allowAll: true })}
 
       <section class="section-card mob-flat-wrap">
         <div class="card-toolbar">
           <div class="toolbar-title-wrap">
-            <h2>مشتريات الفروع</h2>
-            <span class="count-pill">بانتظار الإدخال: ${bdi(pendingCount)}</span>
+            <h2>${selectedBranchObj ? esc(selectedBranchObj.name) : 'جميع الفروع'}</h2>
+            <span class="count-pill">بانتظار الإدخال: ${bdi(scopedPendingCount)}</span>
           </div>
           <div class="toolbar-group toolbar-filters-mob">
             <div class="m-search-row">
               <div class="search-box">
                 ${ICONS.search}
-                <input type="search" id="officer-search" class="ui-input" placeholder="بحث بالصنف أو المدير" value="${esc(state.officerSearch)}">
+                <input type="search" id="officer-search" class="ui-input" placeholder="بحث بالصنف أو الفرع" value="${esc(state.officerSearch)}">
                 ${state.officerSearch ? `<button type="button" class="search-clear" id="btn-clear-officer-search" aria-label="مسح البحث">${ICONS.x}</button>` : ''}
               </div>
+              <select id="officer-status-filter" class="ui-select w-status-filter hide-on-mob" aria-label="تصفية حسب الوضع">
+                <option value="all" ${state.officerStatusFilter === 'all' ? 'selected' : ''}>كل الحالات</option>
+                <option value="pending" ${state.officerStatusFilter === 'pending' ? 'selected' : ''}>وصل لمسؤول العهد</option>
+                <option value="in_custody" ${state.officerStatusFilter === 'in_custody' ? 'selected' : ''}>عهدة على الفرع</option>
+              </select>
               ${buildDatePickerHtml('officer-date', state.officerDateFilter, 'تاريخ الشراء', true)}
             </div>
             <div class="m-chips-row mob-only-flex" role="group" aria-label="تصفية مشتريات الفروع">
@@ -7029,6 +8150,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           </div>
         </div>
 
+        ${totalBarHtml}
+
         ${list.length ? `
           <div class="tbl-wrap">
             <table class="data-table">
@@ -7037,7 +8160,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                 <col style="width:62px">
                 <col style="width:76px">
                 <col style="width:118px">
-                <col style="width:110px">
+                <col style="width:116px">
                 <col style="width:130px">
                 <col style="width:142px">
                 <col style="width:140px">
@@ -7055,6 +8178,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" class="ta-start">مجموع مبالغ المشتريات</td>
+                  <td><span class="money-val">${bdi(fmtMoney(shownTotal))}<span class="money-unit">ريال</span></span></td>
+                  <td colspan="3"></td>
+                </tr>
+              </tfoot>
             </table>
           </div>
           <div class="cards-grid cards-tablet-only">${cardsHtml}</div>
@@ -7062,9 +8192,323 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         ` : `
           <div class="empty-state">
             ${ICONS.inbox}
-            <strong>لا توجد مشتريات مطابقة للتصفية</strong>
-            <p>يمكن مسح البحث أو التاريخ لعرض جميع مشتريات الفروع.</p>
-            <button type="button" class="btn-calm" id="btn-reset-officer-filter">عرض الكل</button>
+            <strong>${selectedBranchObj ? `لا توجد مشتريات مسجلة على ${esc(selectedBranchObj.name)}` : 'لا توجد مشتريات مطابقة للتصفية'}</strong>
+            <p>${selectedBranchObj && !state.officerSearch && !state.officerDateFilter && state.officerStatusFilter === 'all' ? 'يمكن اختيار فرع آخر أو عرض جميع الفروع.' : 'يمكن مسح البحث أو التصفية لعرض جميع مشتريات الفروع.'}</p>
+            <button type="button" class="btn-calm" id="btn-reset-officer-filter">عرض كل الفروع</button>
+          </div>
+        `}
+      </section>
+    `;
+  }
+
+  /* ==================== الشاشة 3ب: متابعة الفروع — مسؤول العهد ==================== */
+  function openBranchHubDialog(branchId, trigger) {
+    const br = getBranchById(branchId);
+    const st = getBranchTrackingStats(br, state.trackingYear);
+    const wf = getWorkflow(br.id);
+    const branchPurch = state.purchases.filter(p => p.branchId === br.id);
+    const pendingPurch = branchPurch.filter(p => p.status === 'pending').length;
+    const latestVer = wf.periodVersions[wf.periodVersions.length - 1];
+    const periodNote = latestVer
+      ? `النسخة ${latestVer.version} (${latestVer.status === 'matched' ? 'مطابقة' : latestVer.status === 'sent' ? 'مرسلة للمدير' : 'مسودة'})`
+      : 'لا يوجد كشف بعد';
+    const invNote = !wf.invLines.length
+      ? (st.awaitingManager > 0 ? 'بانتظار إقرار المدير' : 'لا توجد عهد للجرد')
+      : wf.invPhase === 'saved'
+        ? 'تم حفظ الجرد'
+        : st.missing > 0
+          ? `ناقص ${st.missing} قطع`
+          : 'جاهز للجرد';
+
+    const overlay = $('#dlg-overlay');
+    const dlg = $('#dlg-confirm');
+    lastTriggerEl = trigger || document.activeElement;
+    $('#dlg-title').textContent = br.name;
+    $('#dlg-body').innerHTML = `
+      <div class="branch-hub-meta">
+        <span>مدير الفرع: <strong>${esc(br.manager)}</strong> · عام العمل ${bdi(state.trackingYear)}</span>
+        <span class="status-pill ${st.statusCls}">${esc(st.statusLabel)}</span>
+      </div>
+      <div class="branch-hub-grid">
+        <div class="branch-hub-stat"><span>عدد السندات</span><b>${bdi(st.vouchers)}</b></div>
+        <div class="branch-hub-stat"><span>المسلم</span><b>${bdi(st.delivered)}</b></div>
+        <div class="branch-hub-stat"><span>بانتظار الإقرار</span><b class="${st.awaitingManager > 0 ? 'val-warn' : 'val-zero'}">${bdi(st.awaitingManager)}</b></div>
+        <div class="branch-hub-stat"><span>المتبقي</span><b class="${st.remaining > 0 ? 'val-ok' : 'val-zero'}">${bdi(st.remaining)}</b></div>
+        <div class="branch-hub-stat"><span>المعاد سليما</span><b class="${st.returnedGood === 0 ? 'val-zero' : ''}">${bdi(st.returnedGood)}</b></div>
+        <div class="branch-hub-stat"><span>التالف</span><b class="${st.damaged > 0 ? 'val-bad' : 'val-zero'}">${bdi(st.damaged)}</b></div>
+        <div class="branch-hub-stat"><span>الناقص</span><b class="${st.missing > 0 ? 'val-bad' : 'val-zero'}">${bdi(st.missing)}</b></div>
+        <div class="branch-hub-stat"><span>مشتريات منتظرة</span><b class="${pendingPurch > 0 ? 'val-warn' : 'val-zero'}">${bdi(pendingPurch)}</b></div>
+      </div>
+      <div class="branch-hub-actions">
+        <button type="button" class="branch-hub-act" data-open-branch-view="posting:${br.id}">
+          <strong>مشتريات الفرع</strong>
+          <small>${branchPurch.length ? `${bdi(branchPurch.length)} سجلات${pendingPurch ? ` (${bdi(pendingPurch)} منتظرة)` : ''}` : 'لا توجد مشتريات بعد'}</small>
+        </button>
+        <button type="button" class="branch-hub-act" data-open-branch-view="period:${br.id}">
+          <strong>كشف نهاية الفترة</strong>
+          <small>${esc(periodNote)}</small>
+        </button>
+        <button type="button" class="branch-hub-act" data-open-branch-view="inventory:${br.id}">
+          <strong>جرد نهاية الفترة</strong>
+          <small>${esc(invNote)}</small>
+        </button>
+      </div>
+    `;
+    $('#dlg-foot').innerHTML = `
+      <button type="button" class="btn-calm" data-close-dlg="dlg-confirm">إغلاق</button>
+    `;
+    overlay.hidden = false;
+    dlg.setAttribute('data-open', 'true');
+    dlg.focus({ preventScroll: true });
+  }
+
+  function renderTrackingOfficerScreen() {
+    const year = state.trackingYear || '2026';
+    const allStats = state.branches.map(br => getBranchTrackingStats(br, year));
+    const countAck = allStats.filter(s => s.needsAck).length;
+    const countEndReturn = allStats.filter(s => s.needsEndReturn).length;
+    const countClearance = allStats.filter(s => s.needsClearance).length;
+
+    const q = (state.trackingSearch || '').trim().toLowerCase();
+    const filtered = allStats.filter(s => {
+      if (state.trackingBranchFilter !== 'all' && s.branch.id !== state.trackingBranchFilter) return false;
+      if (state.trackingStageFilter === 'ack' && !s.needsAck) return false;
+      if (state.trackingStageFilter === 'return' && !s.needsEndReturn) return false;
+      if (state.trackingStageFilter === 'clearance' && !s.needsClearance) return false;
+      if (q && !`${s.branch.name} ${s.branch.shortName} ${s.branch.manager} ${s.statusLabel}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const totals = filtered.reduce((acc, s) => {
+      acc.vouchers += s.vouchers;
+      acc.delivered += s.delivered;
+      acc.awaitingManager += s.awaitingManager;
+      acc.returnedGood += s.returnedGood;
+      acc.damaged += s.damaged;
+      acc.missing += s.missing;
+      acc.remaining += s.remaining;
+      return acc;
+    }, { vouchers: 0, delivered: 0, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 0 });
+
+    const rowsHtml = filtered.map(s => {
+      const pendingTag = s.pendingPurchases > 0
+        ? `<span class="trk-pending-tag">مشتريات بانتظار الإدخال: ${bdi(s.pendingPurchases)}</span>`
+        : '';
+      return `
+        <tr class="trk-row-clickable" data-open-branch-hub="${s.branch.id}" tabindex="0" role="button" aria-label="فتح متابعة ${esc(s.branch.name)}">
+          <td class="ta-start">
+            <div class="trk-branch-cell">
+              <span class="trk-branch-name">${esc(s.branch.name)}</span>
+              <span class="trk-branch-sub">${esc(s.branch.manager)}</span>
+              ${pendingTag}
+            </div>
+          </td>
+          <td class="${s.vouchers === 0 ? 'val-zero' : ''}">${bdi(s.vouchers)}</td>
+          <td class="${s.delivered === 0 ? 'val-zero' : ''}">${bdi(s.delivered)}</td>
+          <td class="${s.awaitingManager > 0 ? 'val-warn' : 'val-zero'}">${bdi(s.awaitingManager)}</td>
+          <td class="${s.returnedGood === 0 ? 'val-zero' : ''}">${bdi(s.returnedGood)}</td>
+          <td class="${s.damaged > 0 ? 'val-bad' : 'val-zero'}">${bdi(s.damaged)}</td>
+          <td class="${s.missing > 0 ? 'val-bad' : 'val-zero'}">${bdi(s.missing)}</td>
+          <td class="${s.remaining > 0 ? 'val-ok' : 'val-zero'}">${bdi(s.remaining)}</td>
+          <td>
+            <div class="trk-status-cell">
+              <span class="status-pill ${s.statusCls}">${esc(s.statusLabel)}</span>
+              <span class="trk-open-chev" aria-hidden="true">${ICONS.chevLeft}</span>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    const mobRowsHtml = filtered.map(s => {
+      let shortSub = `${esc(s.branch.manager)}`;
+      if (s.statusKey === 'empty') shortSub += ' · لم تبدأ العهد بعد';
+      else if (s.statusKey === 'cleared') shortSub += ` · أعيدت كاملة (${bdi(s.returnedGood)})`;
+      else if (s.statusKey === 'awaiting_ack') shortSub += ` · بانتظار الإقرار ${bdi(s.awaitingManager)}`;
+      else if (s.statusKey === 'shortage') shortSub += ` · المتبقي ${bdi(s.remaining)} · ناقص ${bdi(s.missing)}`;
+      else if (s.pendingPurchases > 0) shortSub += ` · المتبقي ${bdi(s.remaining)} · ${bdi(s.pendingPurchases)} مشتريات`;
+      else shortSub += ` · المتبقي ${bdi(s.remaining)}`;
+
+      return `
+        <button type="button" class="m-list-btn" data-mob-sheet="branch-hub:${s.branch.id}">
+          <div class="m-row-top">
+            <span class="m-row-title">${esc(s.branch.name)}</span>
+            <span class="m-badge ${s.statusCls}">${esc(s.statusLabel)}</span>
+          </div>
+          <div class="m-row-mid">
+            <span class="m-row-sub">${shortSub}</span>
+            <span class="m-row-chev" aria-hidden="true">${ICONS.chevLeft}</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    const hasActiveFilters = !!(q || state.trackingBranchFilter !== 'all' || state.trackingStageFilter !== 'all');
+
+    screenRoot.innerHTML = `
+      <div class="page-header">
+        <div class="page-header-title">
+          <button type="button" class="mob-back-btn" data-nav-toast="الرجوع إلى الرئيسية" aria-label="الرجوع إلى الرئيسية">${ICONS.arrowRight}</button>
+          <h1>متابعة الفروع</h1>
+        </div>
+        <ol class="breadcrumb" aria-label="مسار التنقل">
+          <li><a href="#top" data-nav-toast="الرئيسية">الرئيسية</a></li>
+          <li aria-hidden="true">/</li>
+          <li>العهد والمستودع</li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">متابعة الفروع</li>
+        </ol>
+      </div>
+
+      <div class="trk-cycle-bar" aria-label="مراحل دورة العهدة">
+        <span class="trk-cycle-item"><span class="trk-cycle-num">${bdi('1')}</span><span>تسليم</span></span>
+        <span class="trk-cycle-sep" aria-hidden="true"></span>
+        <span class="trk-cycle-item"><span class="trk-cycle-num">${bdi('2')}</span><span>إقرار المدير</span></span>
+        <span class="trk-cycle-sep" aria-hidden="true"></span>
+        <span class="trk-cycle-item"><span class="trk-cycle-num">${bdi('3')}</span><span>استلام نهاية الفترة</span></span>
+        <span class="trk-cycle-sep" aria-hidden="true"></span>
+        <span class="trk-cycle-item"><span class="trk-cycle-num">${bdi('4')}</span><span>إخلاء الطرف</span></span>
+      </div>
+
+      <div class="trk-kpi-grid" role="group" aria-label="حالة الفروع">
+        <button type="button" class="trk-kpi-card is-amber" data-trk-stage="ack" aria-pressed="${state.trackingStageFilter === 'ack'}">
+          <div class="trk-kpi-top">
+            <span class="trk-kpi-lbl">عدد الفروع</span>
+            <span class="trk-kpi-num">${bdi(countAck)}</span>
+          </div>
+          <div class="trk-kpi-title">بانتظار إقرار المدراء</div>
+          <div class="trk-kpi-sub">سندات تسليم لم يقر بها مدير الفرع بعد</div>
+        </button>
+
+        <button type="button" class="trk-kpi-card is-blue" data-trk-stage="return" aria-pressed="${state.trackingStageFilter === 'return'}">
+          <div class="trk-kpi-top">
+            <span class="trk-kpi-lbl">عدد الفروع</span>
+            <span class="trk-kpi-num">${bdi(countEndReturn)}</span>
+          </div>
+          <div class="trk-kpi-title">بانتظار استلام نهاية الفترة</div>
+          <div class="trk-kpi-sub">فروع لديها عهد متبقية قبل الجرد والإرجاع</div>
+        </button>
+
+        <button type="button" class="trk-kpi-card is-plum" data-trk-stage="clearance" aria-pressed="${state.trackingStageFilter === 'clearance'}">
+          <div class="trk-kpi-top">
+            <span class="trk-kpi-lbl">عدد الفروع</span>
+            <span class="trk-kpi-num">${bdi(countClearance)}</span>
+          </div>
+          <div class="trk-kpi-title">بانتظار الإخلاء</div>
+          <div class="trk-kpi-sub">فروع لم يكتمل إخلاء طرفها لعام ${bdi(year)}</div>
+        </button>
+      </div>
+
+      <div class="trk-mob-kpis" role="group" aria-label="ملخص الفروع">
+        <button type="button" class="trk-mob-kpi" data-trk-stage="ack" aria-pressed="${state.trackingStageFilter === 'ack'}">
+          <span class="trk-mob-kpi-num">${bdi(countAck)}</span>
+          <span class="trk-mob-kpi-lbl">بانتظار الإقرار</span>
+        </button>
+        <button type="button" class="trk-mob-kpi" data-trk-stage="return" aria-pressed="${state.trackingStageFilter === 'return'}">
+          <span class="trk-mob-kpi-num">${bdi(countEndReturn)}</span>
+          <span class="trk-mob-kpi-lbl">بانتظار الاستلام</span>
+        </button>
+        <button type="button" class="trk-mob-kpi" data-trk-stage="clearance" aria-pressed="${state.trackingStageFilter === 'clearance'}">
+          <span class="trk-mob-kpi-num">${bdi(countClearance)}</span>
+          <span class="trk-mob-kpi-lbl">بانتظار الإخلاء</span>
+        </button>
+      </div>
+
+      <section class="section-card-clip mob-flat-wrap">
+        <div class="trk-card-head">
+          <div class="trk-card-head-title">
+            <span>عهد الفروع</span>
+            <span class="trk-year-chip">${bdi(year)}</span>
+          </div>
+          <span class="trk-card-head-note">الأرقام محسوبة من سندات التسليم واستلام نهاية الفترة</span>
+        </div>
+
+        <div class="card-toolbar">
+          <div class="toolbar-group toolbar-filters-mob">
+            <div class="m-search-row">
+              <div class="search-box">
+                ${ICONS.search}
+                <input type="search" id="trk-search" class="ui-input" placeholder="بحث باسم الفرع أو المدير" value="${esc(state.trackingSearch)}">
+                ${state.trackingSearch ? `<button type="button" class="search-clear" id="btn-clear-trk-search" aria-label="مسح البحث">${ICONS.x}</button>` : ''}
+              </div>
+              <select id="trk-branch-filter" class="ui-select hide-on-mob" style="width:176px" aria-label="تصفية حسب الفرع">
+                <option value="all" ${state.trackingBranchFilter === 'all' ? 'selected' : ''}>كل الفروع (${state.branches.length})</option>
+                ${state.branches.map(b => `<option value="${b.id}" ${state.trackingBranchFilter === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}
+              </select>
+              <select id="trk-year-select" class="ui-select hide-on-mob" style="width:118px" aria-label="عام العمل">
+                <option value="2026" ${year === '2026' ? 'selected' : ''}>عام 2026</option>
+                <option value="2025" ${year === '2025' ? 'selected' : ''}>عام 2025</option>
+              </select>
+            </div>
+            <div class="m-chips-row mob-only-flex" role="group" aria-label="تصفية الفروع">
+              <button type="button" class="m-chip ${state.trackingStageFilter === 'all' ? 'is-active' : ''}" data-trk-stage="all" aria-pressed="${state.trackingStageFilter === 'all'}">كل الفروع (${bdi(allStats.length)})</button>
+              <button type="button" class="m-chip ${state.trackingStageFilter === 'ack' ? 'is-active' : ''}" data-trk-stage="ack" aria-pressed="${state.trackingStageFilter === 'ack'}">بانتظار الإقرار</button>
+              <button type="button" class="m-chip ${state.trackingStageFilter === 'return' ? 'is-active' : ''}" data-trk-stage="return" aria-pressed="${state.trackingStageFilter === 'return'}">بانتظار الاستلام</button>
+              <button type="button" class="m-chip ${state.trackingStageFilter === 'clearance' ? 'is-active' : ''}" data-trk-stage="clearance" aria-pressed="${state.trackingStageFilter === 'clearance'}">بانتظار الإخلاء</button>
+            </div>
+          </div>
+          ${hasActiveFilters ? `<button type="button" class="btn-calm hide-on-mob" id="btn-reset-trk-filter">إظهار كل الفروع</button>` : `<span class="toolbar-desc hide-on-mob">عرض ${bdi(filtered.length)} من ${bdi(allStats.length)} فروع</span>`}
+        </div>
+
+        ${filtered.length ? `
+          <div class="tbl-wrap tbl-keep-tablet">
+            <table class="data-table trk-tbl">
+              <colgroup>
+                <col style="width:21%">
+                <col style="width:7%">
+                <col style="width:7%">
+                <col style="width:11%">
+                <col style="width:11%">
+                <col style="width:6%">
+                <col style="width:6%">
+                <col style="width:8%">
+                <col style="width:23%">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col" class="ta-start">الفرع</th>
+                  <th scope="col">السندات</th>
+                  <th scope="col">المسلم</th>
+                  <th scope="col">بانتظار الإقرار</th>
+                  <th scope="col">المعاد سليما</th>
+                  <th scope="col">التالف</th>
+                  <th scope="col">الناقص</th>
+                  <th scope="col">المتبقي</th>
+                  <th scope="col">حالة الإخلاء</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+              <tfoot>
+                <tr>
+                  <td class="ta-start">المجموع</td>
+                  <td>${bdi(totals.vouchers)}</td>
+                  <td>${bdi(totals.delivered)}</td>
+                  <td class="${totals.awaitingManager > 0 ? 'val-warn' : 'val-zero'}">${bdi(totals.awaitingManager)}</td>
+                  <td>${bdi(totals.returnedGood)}</td>
+                  <td class="${totals.damaged > 0 ? 'val-bad' : 'val-zero'}">${bdi(totals.damaged)}</td>
+                  <td class="${totals.missing > 0 ? 'val-bad' : 'val-zero'}">${bdi(totals.missing)}</td>
+                  <td class="${totals.remaining > 0 ? 'val-ok' : 'val-zero'}">${bdi(totals.remaining)}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="m-list-card mob-only">
+            ${mobRowsHtml}
+            <div class="m-list-total">
+              <span class="m-list-total-lbl">المجموع (${bdi(filtered.length)} فروع)</span>
+              <div class="m-list-total-vals">
+                <span>المسلم ${bdi(totals.delivered)}</span>
+                <span class="${totals.remaining > 0 ? 'val-ok' : 'val-zero'}">المتبقي ${bdi(totals.remaining)}</span>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="empty-state">
+            ${ICONS.inbox}
+            <strong>لا توجد فروع مطابقة للتصفية</strong>
+            <p>يمكن مسح البحث أو إظهار جميع الفروع لمتابعة حالتها.</p>
+            <button type="button" class="btn-calm" id="btn-reset-trk-filter">إظهار كل الفروع</button>
           </div>
         `}
       </section>
@@ -7072,15 +8516,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   }
 
   /* ==================== الشاشة 4: كشف نهاية الفترة والنسخ (1.9) ==================== */
-  function getCurrentBranchHoldings() {
-    const base = [
-      { id: 1, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0001', qty: 8 },
-      { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', qty: 5 }
-    ];
+  function getCurrentBranchHoldings(branchId) {
+    const bid = branchId || getActiveBranchId();
+    const wf = getWorkflow(bid);
+    const base = wf.baseHoldings.map(x => ({ ...x }));
     state.purchases
-      .filter(p => p.status === 'in_custody')
+      .filter(p => p.branchId === bid && p.status === 'in_custody')
       .forEach((p, idx) => {
-        base.push({ id: 100 + p.id, name: p.itemName, sourceLabel: 'شراء', ref: String(idx + 1), qty: p.qty });
+        base.push({ id: 100 + p.id, name: p.itemName, sourceLabel: 'شراء', ref: String(p.id), qty: p.qty });
       });
     return base;
   }
@@ -7095,37 +8538,80 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
   function renderPeriodStatementScreen() {
     const isOfficer = state.periodRole === 'officer';
-    const verObj = state.periodVersions.find(v => v.version === state.periodActiveVersion) || state.periodVersions[state.periodVersions.length - 1];
+    const branch = getActiveBranch();
+    const wf = getWorkflow(branch.id);
+    const verObj = wf.periodVersions.find(v => v.version === wf.periodActiveVersion) || wf.periodVersions[wf.periodVersions.length - 1] || null;
+    const branchBarHtml = isOfficer ? renderOfficerBranchBar({ allowAll: false }) : '';
 
     const roleBarHtml = `
       <div class="subswitch-bar">
         <div class="subswitch-right">
-          <div class="version-pills" aria-label="نسخ كشف نهاية الفترة">
-            ${state.periodVersions.map(v => `
-              <button type="button" class="ver-pill ${!state.periodCreatingNew && v.version === verObj.version ? 'is-active' : ''}" data-select-ver="${v.version}">
-                <span>النسخة ${bdi(v.version)}</span>
-                <span style="font-size:12px;color:var(--footer-gray)">(${v.status === 'draft' ? 'مسودة' : v.status === 'sent' ? 'مرسلة' : 'مطابقة'})</span>
-              </button>
-            `).join('')}
-          </div>
+          ${wf.periodVersions.length ? `
+            <div class="version-pills" aria-label="نسخ كشف نهاية الفترة">
+              ${wf.periodVersions.map(v => `
+                <button type="button" class="ver-pill ${!wf.periodCreatingNew && verObj && v.version === verObj.version ? 'is-active' : ''}" data-select-ver="${v.version}">
+                  <span>النسخة ${bdi(v.version)}</span>
+                  <span style="font-size:12px;color:var(--footer-gray)">(${v.status === 'draft' ? 'مسودة' : v.status === 'sent' ? 'مرسلة' : 'مطابقة'})</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
           <div class="subswitch-actions">
-            ${isOfficer ? `
-              <button type="button" class="btn-calm" id="btn-period-new-ver" aria-pressed="${state.periodCreatingNew}" aria-label="إعداد نسخة جديدة" title="إعداد نسخة جديدة">
+            ${isOfficer && getCurrentBranchHoldings(branch.id).length ? `
+              <button type="button" class="btn-calm" id="btn-period-new-ver" aria-pressed="${wf.periodCreatingNew}" aria-label="إعداد نسخة جديدة" title="إعداد نسخة جديدة">
                 ${ICONS.plus}<span>إعداد نسخة جديدة</span>
               </button>
             ` : ''}
-            <button type="button" class="btn-pdf-outline" data-print-period="${verObj.version}" aria-label="طباعة الكشف" title="طباعة الكشف">
-              ${ICONS.printer}<span>طباعة الكشف</span>
-            </button>
+            ${verObj ? `
+              <button type="button" class="btn-pdf-outline" data-print-period="${verObj.version}" aria-label="طباعة الكشف" title="طباعة الكشف">
+                ${ICONS.printer}<span>طباعة الكشف</span>
+              </button>
+            ` : ''}
           </div>
         </div>
       </div>
     `;
 
+    // فرع بدون عهد أو كشوف بعد (مثل فرع العقيق التجريبي)
+    if (isOfficer && !verObj && !wf.periodCreatingNew) {
+      screenRoot.innerHTML = `
+        <div class="page-header">
+          <div class="page-header-title">
+            <button type="button" class="mob-back-btn" data-go-view="tracking" aria-label="الرجوع إلى متابعة الفروع">${ICONS.arrowRight}</button>
+            <h1>كشف نهاية الفترة</h1>
+          </div>
+          <ol class="breadcrumb" aria-label="مسار التنقل">
+            <li><a href="#top" data-nav-toast="الرئيسية">الرئيسية</a></li>
+            <li aria-hidden="true">/</li>
+            <li><button type="button" data-go-view="tracking">متابعة الفروع</button></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">كشف نهاية الفترة</li>
+          </ol>
+        </div>
+
+        ${branchBarHtml}
+
+        <div class="mob-meta-summary">
+          <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span><span class="status-pill st-off">لا توجد عهد</span></div>
+          <div class="mob-meta-line2">عام ${bdi('2026')} · لم يصدر كشف نهاية فترة بعد</div>
+        </div>
+
+        <section class="section-card">
+          <div class="empty-state">
+            ${ICONS.inbox}
+            <strong>لا توجد عهد مسجلة على ${esc(branch.name)} بعد</strong>
+            <p>يبدأ إعداد كشف نهاية الفترة بمجرد تسليم عهدة أو إدخال شراء على الفرع.</p>
+            <button type="button" class="btn-calm" data-go-view="tracking">العودة إلى متابعة الفروع</button>
+          </div>
+        </section>
+      `;
+      return;
+    }
+
     // 1) شاشة مسؤول العهد — وضع معاينة الحيازة لإعداد نسخة جديدة
-    if (isOfficer && state.periodCreatingNew) {
-      const holdings = getCurrentBranchHoldings();
-      const pendingPurchases = state.purchases.filter(p => p.status === 'pending').length;
+    if (isOfficer && wf.periodCreatingNew) {
+      const holdings = getCurrentBranchHoldings(branch.id);
+      const pendingPurchases = getBranchPendingPurchasesCount(branch.id);
 
       const tRows = holdings.map(h => `
         <tr>
@@ -7151,24 +8637,25 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       screenRoot.innerHTML = `
         <div class="page-header">
           <div class="page-header-title">
-            <button type="button" class="mob-back-btn" data-nav-toast="الرجوع إلى متابعة الفرع" aria-label="الرجوع إلى متابعة الفرع">${ICONS.arrowRight}</button>
+            <button type="button" class="mob-back-btn" data-go-view="tracking" aria-label="الرجوع إلى متابعة الفروع">${ICONS.arrowRight}</button>
             <h1>كشف نهاية الفترة</h1>
           </div>
           <ol class="breadcrumb" aria-label="مسار التنقل">
             <li><a href="#top" data-nav-toast="الرئيسية">الرئيسية</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="#top" data-nav-toast="متابعة الفرع">متابعة الفرع</a></li>
+            <li><button type="button" data-go-view="tracking">متابعة الفروع</button></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page">كشف نهاية الفترة</li>
           </ol>
         </div>
 
+        ${branchBarHtml}
         ${roleBarHtml}
 
         ${pendingPurchases ? `
           <div class="calm-info-bar is-warn">
-            <span class="calm-info-msg">${ICONS.info}<span>توجد ${bdi(pendingPurchases)} مشتريات مسجلة لم تدخل عهدة على الفرع بعد.</span></span>
-            <button type="button" class="btn-row" data-go-view="posting">فتح المشتريات</button>
+            <span class="calm-info-msg">${ICONS.info}<span>توجد ${bdi(pendingPurchases)} مشتريات مسجلة لم تدخل عهدة على ${esc(branch.name)} بعد.</span></span>
+            <button type="button" class="btn-row" data-open-branch-view="posting:${branch.id}">فتح المشتريات</button>
           </div>
         ` : ''}
 
@@ -7177,8 +8664,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             <div class="toolbar-group">
               <label class="ctrl-label-inline" for="period-mgr-sel">مدير الفرع</label>
               <select id="period-mgr-sel" class="ui-select" style="width:190px">
-                <option value="سارة منصور" ${state.periodPrepareManager === 'سارة منصور' ? 'selected' : ''}>سارة منصور</option>
-                <option value="خالد العتيبي" ${state.periodPrepareManager === 'خالد العتيبي' ? 'selected' : ''}>خالد العتيبي</option>
+                ${branch.managers.map(m => `<option value="${esc(m)}" ${wf.periodPrepareManager === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
               </select>
               <button type="button" class="btn-primary" id="btn-period-prepare">إعداد الكشف</button>
             </div>
@@ -7187,14 +8673,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
           <div class="meta-strip-wrap-mob" style="padding:12px 18px 0">
             <div class="mob-meta-summary">
-              <div class="mob-meta-line1"><span>فرع الندى التجريبي · ${esc(state.periodPrepareManager)}</span></div>
-              <div class="mob-meta-line2">عام ${bdi('2026')} · النسخة القادمة ${bdi(state.periodVersions.length + 1)}</div>
+              <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(wf.periodPrepareManager)}</span></div>
+              <div class="mob-meta-line2">عام ${bdi('2026')} · النسخة القادمة ${bdi(wf.periodVersions.length + 1)}</div>
             </div>
             <div class="meta-strip-card has-mob-summary" style="box-shadow:none">
               <div class="meta-strip-grid">
-                <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">فرع الندى التجريبي</span></div>
+                <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">${esc(branch.name)}</span></div>
                 <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi('2026')}</span></div>
-                <div class="meta-cell"><span class="meta-lbl">النسخة القادمة</span><span class="meta-val is-num">${bdi(state.periodVersions.length + 1)}</span></div>
+                <div class="meta-cell"><span class="meta-lbl">النسخة القادمة</span><span class="meta-val is-num">${bdi(wf.periodVersions.length + 1)}</span></div>
               </div>
             </div>
           </div>
@@ -7225,6 +8711,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     // 2) شاشة مسؤول العهد — عرض نسخة معدة (مسودة / تم الإرسال / تمت المطابقة)
     if (isOfficer) {
       const isMatched = verObj.status === 'matched';
+      const pendingPurchases = getBranchPendingPurchasesCount(branch.id);
       const tRows = verObj.lines.map(ln => `
         <tr>
           <td class="ta-start"><span class="cell-item-title">${esc(ln.name)}</span></td>
@@ -7256,19 +8743,27 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       screenRoot.innerHTML = `
         <div class="page-header">
           <div class="page-header-title">
-            <button type="button" class="mob-back-btn" data-nav-toast="الرجوع إلى متابعة الفرع" aria-label="الرجوع إلى متابعة الفرع">${ICONS.arrowRight}</button>
+            <button type="button" class="mob-back-btn" data-go-view="tracking" aria-label="الرجوع إلى متابعة الفروع">${ICONS.arrowRight}</button>
             <h1>كشف نهاية الفترة</h1>
           </div>
           <ol class="breadcrumb" aria-label="مسار التنقل">
             <li><a href="#top" data-nav-toast="الرئيسية">الرئيسية</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="#top" data-nav-toast="متابعة الفرع">متابعة الفرع</a></li>
+            <li><button type="button" data-go-view="tracking">متابعة الفروع</button></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page">كشف نهاية الفترة</li>
           </ol>
         </div>
 
+        ${branchBarHtml}
         ${roleBarHtml}
+
+        ${pendingPurchases && verObj.status === 'draft' ? `
+          <div class="calm-info-bar is-warn">
+            <span class="calm-info-msg">${ICONS.info}<span>توجد ${bdi(pendingPurchases)} مشتريات مسجلة لم تدخل عهدة على ${esc(branch.name)} بعد.</span></span>
+            <button type="button" class="btn-row" data-open-branch-view="posting:${branch.id}">فتح المشتريات</button>
+          </div>
+        ` : ''}
 
         <div class="mob-meta-summary">
           <div class="mob-meta-line1">
@@ -7311,15 +8806,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
         <div class="form-actions is-sticky-mob">
           ${verObj.status === 'draft' ? `<button type="button" class="btn-primary" id="btn-period-send">إرسال الكشف لمدير الفرع</button>` : ''}
-          ${verObj.status === 'sent' ? `<button type="button" class="btn-calm" data-period-role="manager">الانتقال لمطابقة مدير الفرع</button>` : ''}
+          ${verObj.status === 'sent' && branch.id === 'nada' ? `<button type="button" class="btn-calm" data-period-role="manager">الانتقال لمطابقة مدير الفرع</button>` : ''}
           ${verObj.status === 'matched' ? `<button type="button" class="btn-primary" data-go-view="inventory">الانتقال لجرد نهاية الفترة</button>` : ''}
         </div>
       `;
       return;
     }
 
-    // 3) شاشة مدير الفرع — المطابقة أو عرض المطابقة المحفوظة
-    if (verObj.status === 'draft') {
+    // 3) شاشة مدير الفرع — المطابقة أو عرض المطابقة المحفوظة (لفرع الندى التجريبي فقط)
+    if (!verObj || verObj.status === 'draft') {
       screenRoot.innerHTML = `
         <div class="page-header">
           <div class="page-header-title">
@@ -7338,8 +8833,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         <section class="section-card">
           <div class="empty-state">
             ${ICONS.inbox}
-            <strong>النسخة ${bdi(verObj.version)} ما زالت مسودة عند مسؤول العهد</strong>
-            <p>تظهر هذه النسخة للمطابقة فور ضغط مسؤول العهد على «إرسال الكشف لمدير الفرع».</p>
+            <strong>النسخة ${verObj ? bdi(verObj.version) : ''} ما زالت مسودة عند مسؤول العهد</strong>
+            <p>تظهر هذه النسخة للمطابقة فور إرسالها من مسؤول العهد.</p>
           </div>
         </section>
       `;
@@ -7349,8 +8844,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const isWaiting = verObj.status === 'sent';
     const mgrRows = verObj.lines.map(ln => {
       if (isWaiting) {
-        const draft = state.periodDraftInputs[ln.id] || { qty: '', note: '' };
-        const err = state.periodErrors[ln.id] || '';
+        const draft = wf.periodDraftInputs[ln.id] || { qty: '', note: '' };
+        const err = wf.periodErrors[ln.id] || '';
         return `
           <tr>
             <td class="ta-start"><span class="cell-item-title">${esc(ln.name)}</span></td>
@@ -7380,12 +8875,12 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     let mgrMobSection = '';
     if (isWaiting) {
       const filledCount = verObj.lines.filter(ln => {
-        const d = state.periodDraftInputs[ln.id];
+        const d = wf.periodDraftInputs[ln.id];
         return d && /^\d+$/.test(normalizeDigits(d.qty));
       }).length;
       const rowsMob = verObj.lines.map(ln => {
-        const draft = state.periodDraftInputs[ln.id] || { qty: '', note: '' };
-        const err = state.periodErrors[ln.id] || '';
+        const draft = wf.periodDraftInputs[ln.id] || { qty: '', note: '' };
+        const err = wf.periodErrors[ln.id] || '';
         const hasNote = !!(draft.note && draft.note.trim());
         const noteOpen = state.mobNoteOpen[ln.id] !== undefined ? !!state.mobNoteOpen[ln.id] : hasNote;
         return `
@@ -7452,7 +8947,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
       ${isWaiting ? `
         <div class="calm-info-bar is-info">
-          <span class="calm-info-msg">${ICONS.info}<span>اكتب العدد الموجود فعليا لكل بند ثم أرسل الكشف لمسؤول العهد.</span></span>
+          <span class="calm-info-msg">${ICONS.info}<span>يدخل العدد الموجود فعليا لكل بند ثم يرسل الكشف لمسؤول العهد.</span></span>
         </div>
       ` : ''}
 
@@ -7523,7 +9018,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
   function renderInventoryScreen() {
     const isOfficer = state.invRole === 'officer';
-    const roleBarHtml = `
+    const branch = getActiveBranch();
+    const wf = getWorkflow(branch.id);
+    const branchBarHtml = isOfficer ? renderOfficerBranchBar({ allowAll: false }) : '';
+    const roleBarHtml = wf.invLines.length ? `
       <div class="subswitch-bar">
         <div class="version-pills">
           <button type="button" class="btn-pdf-outline" data-go-view="paper-period">
@@ -7531,42 +9029,80 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           </button>
         </div>
       </div>
-    `;
+    ` : '';
 
     // شاشة مسؤول العهد — جرد نهاية الفترة
     if (isOfficer) {
-      const hasShortage = state.invLines.some(ln => {
+      if (!wf.invLines.length) {
+        const st = getBranchTrackingStats(branch, '2026');
+        screenRoot.innerHTML = `
+          <div class="page-header">
+            <div class="page-header-title">
+              <button type="button" class="mob-back-btn" data-go-view="tracking" aria-label="الرجوع إلى متابعة الفروع">${ICONS.arrowRight}</button>
+              <h1>جرد نهاية الفترة</h1>
+            </div>
+            <ol class="breadcrumb" aria-label="مسار التنقل">
+              <li><a href="#top" data-nav-toast="الرئيسية">الرئيسية</a></li>
+              <li aria-hidden="true">/</li>
+              <li><button type="button" data-go-view="tracking">متابعة الفروع</button></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">جرد نهاية الفترة</li>
+            </ol>
+          </div>
+
+          ${branchBarHtml}
+
+          <div class="mob-meta-summary">
+            <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span><span class="status-pill ${st.statusCls}">${esc(st.statusLabel)}</span></div>
+            <div class="mob-meta-line2">عام ${bdi('2026')} · لا يوجد جرد مفتوح حاليا</div>
+          </div>
+
+          <section class="section-card">
+            <div class="empty-state">
+              ${ICONS.inbox}
+              <strong>${st.awaitingManager > 0 ? 'الجرد معلق حتى إقرار مدير الفرع' : `لا توجد عهد جاهزة للجرد في ${esc(branch.name)}`}</strong>
+              <p>${esc(wf.invEmptyReason || 'لا توجد بنود مسجلة لجرد نهاية الفترة على هذا الفرع حاليا.')}</p>
+              <button type="button" class="btn-calm" data-go-view="tracking">العودة إلى متابعة الفروع</button>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      const hasShortage = wf.invLines.some(ln => {
         const c = computeInvRow(ln);
         return c.valid && c.missing > 0;
       });
-      const showReasonCol = state.invPhase !== 'start';
-      const showPostedCol = state.invPhase === 'saved';
-      const isEditable = state.invPhase === 'start' || state.invPhase === 'confirm';
+      const showReasonCol = wf.invPhase !== 'start';
+      const showPostedCol = wf.invPhase === 'saved';
+      const isEditable = wf.invPhase === 'start' || wf.invPhase === 'confirm';
 
       let bannerText = 'جرد المسؤول هو عدد القطع السليمة المستلمة لكل بند.';
       let bannerCls = 'is-info';
-      if (state.invPhase === 'waiting') {
+      if (wf.invPhase === 'waiting') {
         bannerText = 'جاري انتظار إفادة مدير الفرع.';
         bannerCls = 'is-warn';
-      } else if (state.invPhase === 'confirm') {
+      } else if (wf.invPhase === 'confirm') {
         bannerText = 'تم إرسال إفادة الاستكمال. يدخل في الجرد العدد السليم الذي تم استلامه.';
         bannerCls = 'is-info';
-      } else if (state.invPhase === 'saved') {
-        bannerText = `تم حفظ الجرد بتاريخ ${fmtDateDMY(state.invSavedDate)}.`;
+      } else if (wf.invPhase === 'saved') {
+        bannerText = `تم حفظ الجرد وإخلاء الفرع بتاريخ ${fmtDateDMY(wf.invSavedDate || '2026-12-10')}.`;
         bannerCls = 'is-ok';
       }
 
-      const tRows = state.invLines.map(ln => {
+      const firstVer = wf.periodVersions[0] || { version: 1, year: '2026', preparedAt: '2026-12-10', sentAt: '2026-12-10' };
+
+      const tRows = wf.invLines.map(ln => {
         const c = computeInvRow(ln);
-        const err = state.invErrors[ln.id] || '';
-        const lockedInConfirm = state.invPhase === 'confirm' && !ln.claimed;
+        const err = wf.invErrors[ln.id] || '';
+        const lockedInConfirm = wf.invPhase === 'confirm' && !ln.claimed;
         const countCell = isEditable
           ? `<input type="text" inputmode="numeric" class="tbl-field is-num-center is-num-compact ${err ? 'is-invalid' : ''}" data-inv-qty="${ln.id}" value="${esc(ln.officerQty)}" ${lockedInConfirm ? 'readonly' : ''} aria-label="جرد المسؤول: ${esc(ln.name)}">${err ? `<div class="field-err">${esc(err)}</div>` : ''}`
           : bdi(ln.officerQty);
 
         let reasonHtml = '—';
         if (showReasonCol) {
-          if (state.invPhase === 'waiting') {
+          if (wf.invPhase === 'waiting') {
             reasonHtml = (c.missing && c.missing > 0) ? '<span class="val-warn">السبب غير محدد</span>' : '—';
           } else if (ln.reason) {
             const extra = ln.claimed
@@ -7594,12 +9130,12 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
       let invMobSection = '';
       if (isEditable) {
-        const filledInv = state.invLines.filter(ln => computeInvRow(ln).valid).length;
-        const shortInv = state.invLines.filter(ln => { const r = computeInvRow(ln); return r.valid && r.missing > 0; }).length;
-        const mobRows = state.invLines.map(ln => {
+        const filledInv = wf.invLines.filter(ln => computeInvRow(ln).valid).length;
+        const shortInv = wf.invLines.filter(ln => { const r = computeInvRow(ln); return r.valid && r.missing > 0; }).length;
+        const mobRows = wf.invLines.map(ln => {
           const c = computeInvRow(ln);
-          const err = state.invErrors[ln.id] || '';
-          const lockedInConfirm = state.invPhase === 'confirm' && !ln.claimed;
+          const err = wf.invErrors[ln.id] || '';
+          const lockedInConfirm = wf.invPhase === 'confirm' && !ln.claimed;
           const noteLine = showReasonCol && ln.reason
             ? `<div class="mob-in-sub">${esc(REASON_LABELS[ln.reason])}${ln.reasonNote ? ': ' + esc(ln.reasonNote) : ''}${ln.claimed ? ' · أفاد المدير بالاستكمال' : ''}</div>`
             : '';
@@ -7623,14 +9159,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         invMobSection = `
           <div class="mob-only">
             <div class="mob-progress-bar">
-              <span id="mob-inv-progress">تم إدخال ${bdi(filledInv)} من ${bdi(state.invLines.length)}</span>
+              <span id="mob-inv-progress">تم إدخال ${bdi(filledInv)} من ${bdi(wf.invLines.length)}</span>
               <span class="mob-progress-sub" id="mob-inv-short-sub">${shortInv > 0 ? `بنود ناقصة: ${bdi(shortInv)}` : 'لا يوجد نقص'}</span>
             </div>
             <div class="mob-input-list">${mobRows}</div>
           </div>
         `;
       } else {
-        const readMob = state.invLines.map(ln => {
+        const readMob = wf.invLines.map(ln => {
           const c = computeInvRow(ln);
           const badgeHtml = showPostedCol
             ? `<span class="m-badge st-ok">المرحل ${bdi(ln.postedQty ?? ln.officerQty)}</span>`
@@ -7654,37 +9190,38 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       screenRoot.innerHTML = `
         <div class="page-header">
           <div class="page-header-title">
-            <button type="button" class="mob-back-btn" data-go-view="period" aria-label="الرجوع إلى كشف نهاية الفترة">${ICONS.arrowRight}</button>
+            <button type="button" class="mob-back-btn" data-go-view="tracking" aria-label="الرجوع إلى متابعة الفروع">${ICONS.arrowRight}</button>
             <h1>جرد نهاية الفترة</h1>
           </div>
           <ol class="breadcrumb" aria-label="مسار التنقل">
             <li><a href="#top" data-nav-toast="الرئيسية">الرئيسية</a></li>
             <li aria-hidden="true">/</li>
-            <li><button type="button" data-go-view="period">كشف نهاية الفترة</button></li>
+            <li><button type="button" data-go-view="tracking">متابعة الفروع</button></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page">جرد نهاية الفترة</li>
           </ol>
         </div>
 
+        ${branchBarHtml}
         ${roleBarHtml}
 
         <div class="calm-info-bar ${bannerCls}">
           <span class="calm-info-msg">${ICONS.info}<span>${esc(bannerText)}</span></span>
-          ${state.invPhase === 'waiting' ? `<button type="button" class="btn-row" data-inv-role="manager">الانتقال لإفادة مدير الفرع</button>` : ''}
+          ${wf.invPhase === 'waiting' && branch.id === 'nada' ? `<button type="button" class="btn-row" data-inv-role="manager">الانتقال لإفادة مدير الفرع</button>` : ''}
         </div>
 
         <div class="mob-meta-summary">
-          <div class="mob-meta-line1"><span>فرع الندى التجريبي · سارة منصور</span></div>
-          <div class="mob-meta-line2">النسخة ${bdi('1')} · الإرسال ${bdi('10-12-2026')}</div>
+          <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span></div>
+          <div class="mob-meta-line2">النسخة ${bdi(firstVer.version)} · الإرسال ${bdi(fmtDateDMY(firstVer.sentAt || firstVer.preparedAt))}</div>
         </div>
         <div class="meta-strip-card has-mob-summary">
           <div class="meta-strip-grid">
-            <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">فرع الندى التجريبي</span></div>
-            <div class="meta-cell"><span class="meta-lbl">مدير الفرع</span><span class="meta-val">سارة منصور</span></div>
+            <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">${esc(branch.name)}</span></div>
+            <div class="meta-cell"><span class="meta-lbl">مدير الفرع</span><span class="meta-val">${esc(branch.manager)}</span></div>
             <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi('2026')}</span></div>
-            <div class="meta-cell"><span class="meta-lbl">النسخة</span><span class="meta-val is-num">${bdi('1')}</span></div>
-            <div class="meta-cell"><span class="meta-lbl">تاريخ الإعداد</span><span class="meta-val is-num">${bdi('10-12-2026')}</span></div>
-            <div class="meta-cell"><span class="meta-lbl">تاريخ الإرسال</span><span class="meta-val is-num">${bdi('10-12-2026')}</span></div>
+            <div class="meta-cell"><span class="meta-lbl">النسخة</span><span class="meta-val is-num">${bdi(firstVer.version)}</span></div>
+            <div class="meta-cell"><span class="meta-lbl">تاريخ الإعداد</span><span class="meta-val is-num">${bdi(fmtDateDMY(firstVer.preparedAt))}</span></div>
+            <div class="meta-cell"><span class="meta-lbl">تاريخ الإرسال</span><span class="meta-val is-num">${bdi(fmtDateDMY(firstVer.sentAt || firstVer.preparedAt))}</span></div>
           </div>
         </div>
 
@@ -7723,7 +9260,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           ${isEditable ? `
             <div class="form-actions is-sticky-mob" style="margin-top:14px">
               <button type="button" class="btn-primary" id="btn-inv-save">حفظ</button>
-              <button type="button" class="btn-calm" id="btn-inv-return" ${state.invPhase === 'start' && hasShortage ? '' : 'hidden'}>إعادة لاستكمال النقص</button>
+              <button type="button" class="btn-calm" id="btn-inv-return" ${wf.invPhase === 'start' && hasShortage ? '' : 'hidden'}>إعادة لاستكمال النقص</button>
             </div>
           ` : ''}
         </form>
@@ -7731,8 +9268,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
-    // شاشة مدير الفرع — استكمال نقص العهد
-    const shortageLines = state.invLines.filter(ln => {
+    // شاشة مدير الفرع — استكمال نقص العهد (لفرع الندى التجريبي فقط)
+    const shortageLines = wf.invLines.filter(ln => {
       const c = computeInvRow(ln);
       return c.valid && c.missing > 0;
     });
@@ -7764,10 +9301,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
-    const submitted = state.invManagerSubmitted;
+    const submitted = wf.invManagerSubmitted;
     const mRows = shortageLines.map(ln => {
       const c = computeInvRow(ln);
-      const err = state.invMgrErrors[ln.id] || {};
+      const err = wf.invMgrErrors[ln.id] || {};
       if (submitted) {
         return `
           <tr>
@@ -7825,7 +9362,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       const reasonFilled = shortageLines.filter(ln => !!ln.reason).length;
       const editMob = shortageLines.map(ln => {
         const c = computeInvRow(ln);
-        const err = state.invMgrErrors[ln.id] || {};
+        const err = wf.invMgrErrors[ln.id] || {};
         const hasRNote = !!(ln.reasonNote && ln.reasonNote.trim());
         const rNoteOpen = ln.reason === 'other' || !!err.note || (state.mobReasonNoteOpen[ln.id] !== undefined ? !!state.mobReasonNoteOpen[ln.id] : hasRNote);
         return `
@@ -7892,13 +9429,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       ` : ''}
 
       <div class="mob-meta-summary">
-        <div class="mob-meta-line1"><span>فرع الندى التجريبي · سارة منصور</span></div>
+        <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span></div>
         <div class="mob-meta-line2">النسخة ${bdi('1')} · الإرسال ${bdi('10-12-2026')}</div>
       </div>
       <div class="meta-strip-card has-mob-summary">
         <div class="meta-strip-grid">
-          <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">فرع الندى التجريبي</span></div>
-          <div class="meta-cell"><span class="meta-lbl">مدير الفرع</span><span class="meta-val">سارة منصور</span></div>
+          <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">${esc(branch.name)}</span></div>
+          <div class="meta-cell"><span class="meta-lbl">مدير الفرع</span><span class="meta-val">${esc(branch.manager)}</span></div>
           <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi('2026')}</span></div>
           <div class="meta-cell"><span class="meta-lbl">النسخة</span><span class="meta-val is-num">${bdi('1')}</span></div>
           <div class="meta-cell"><span class="meta-lbl">تاريخ الإعداد</span><span class="meta-val is-num">${bdi('10-12-2026')}</span></div>
@@ -8230,10 +9767,12 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     if (state.view === 'paper-period') {
-      const verObj = state.periodVersions.find(v => v.version === state.paperPeriodVer) || state.periodVersions[0];
-      const useInv = verObj.version === 1;
+      const wfRaw = getWorkflow();
+      const wf = wfRaw.periodVersions.length ? wfRaw : state.branchWorkflows.nada;
+      const verObj = wf.periodVersions.find(v => v.version === state.paperPeriodVer) || wf.periodVersions[0];
+      const useInv = verObj.version === 1 && wf.invLines.length > 0;
       const lines = useInv
-        ? state.invLines.map(ln => {
+        ? wf.invLines.map(ln => {
             const c = computeInvRow(ln);
             const reasonTxt = ln.reason
               ? `${REASON_LABELS[ln.reason]}${ln.reasonNote ? ': ' + ln.reasonNote : ''}${ln.claimed ? ' (أفاد بالاستكمال)' : ''}`
@@ -8246,7 +9785,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
               officerQty: c.valid ? c.num : '—',
               missing: c.valid ? c.missing : '—',
               note: reasonTxt,
-              posted: state.invPhase === 'saved' ? (ln.postedQty ?? c.num) : '—'
+              posted: wf.invPhase === 'saved' ? (ln.postedQty ?? c.num) : '—'
             };
           })
         : verObj.lines.map(ln => ({
@@ -8265,7 +9804,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       const totOff = lines.every(x => x.officerQty !== '—') ? lines.reduce((s, x) => s + Number(x.officerQty), 0) : '—';
       const totMiss = lines.every(x => x.missing !== '—') ? lines.reduce((s, x) => s + Number(x.missing), 0) : '—';
 
-      const statusTxt = useInv && state.invPhase === 'saved'
+      const statusTxt = useInv && wf.invPhase === 'saved'
         ? 'تم حفظ الجرد'
         : verObj.status === 'matched' ? 'تمت المطابقة' : verObj.status === 'sent' ? 'تم الإرسال' : 'مسودة';
 
@@ -8273,7 +9812,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         <div class="pdf-actions-left">
           <span class="pdf-hint">ورقة ${bdi('A4')}: كشف نهاية الفترة</span>
           <select id="paper-period-ver" class="ui-select" style="width:170px" aria-label="نسخة الكشف">
-            ${state.periodVersions.map(v => `<option value="${v.version}" ${v.version === verObj.version ? 'selected' : ''}>النسخة ${v.version} (${v.status === 'matched' ? 'مطابقة' : v.status === 'sent' ? 'مرسلة' : 'مسودة'})</option>`).join('')}
+            ${wf.periodVersions.map(v => `<option value="${v.version}" ${v.version === verObj.version ? 'selected' : ''}>النسخة ${v.version} (${v.status === 'matched' ? 'مطابقة' : v.status === 'sent' ? 'مرسلة' : 'مسودة'})</option>`).join('')}
           </select>
         </div>
         <button type="button" class="btn-primary" id="btn-print-paper">${ICONS.printer}<span>طباعة الورقة</span></button>
@@ -8303,7 +9842,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                 <th>جرد المسؤول</th>
                 <th>الناقص</th>
                 <th class="ta-start">الملاحظة / الإفادة</th>
-                ${useInv && state.invPhase === 'saved' ? '<th>المرحل للمخزون</th>' : ''}
+                ${useInv && wf.invPhase === 'saved' ? '<th>المرحل للمخزون</th>' : ''}
               </tr>
             </thead>
             <tbody>
@@ -8317,7 +9856,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                   <td>${r.officerQty === '—' ? '—' : bdi(r.officerQty)}</td>
                   <td class="${r.missing > 0 ? 'val-bad' : 'val-zero'}">${r.missing === '—' ? '—' : bdi(r.missing)}</td>
                   <td class="ta-start">${esc(r.note)}</td>
-                  ${useInv && state.invPhase === 'saved' ? `<td class="val-ok">${bdi(r.posted)}</td>` : ''}
+                  ${useInv && wf.invPhase === 'saved' ? `<td class="val-ok">${bdi(r.posted)}</td>` : ''}
                 </tr>
               `).join('')}
             </tbody>
@@ -8329,7 +9868,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                 <td>${totOff === '—' ? '—' : bdi(totOff)}</td>
                 <td class="${totMiss > 0 ? 'val-bad' : ''}">${totMiss === '—' ? '—' : bdi(totMiss)}</td>
                 <td></td>
-                ${useInv && state.invPhase === 'saved' ? `<td class="val-ok">${totOff === '—' ? '—' : bdi(totOff)}</td>` : ''}
+                ${useInv && wf.invPhase === 'saved' ? `<td class="val-ok">${totOff === '—' ? '—' : bdi(totOff)}</td>` : ''}
               </tr>
             </tfoot>
           </table></div>
@@ -8355,7 +9894,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
-    // الورقة الرابعة: جدول العهد فقط (تتطلب اعتماد أنوار قبل برمجتها — 1.12ج)
+    // الورقة الرابعة: جدول العهد فقط
     const voucher = state.vouchers.find(v => v.code === state.paperVoucherCode) || state.vouchers[0];
     const sumQty = voucher.items.reduce((s, x) => s + x.qty, 0);
 
@@ -8522,6 +10061,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         ${options}<optgroup label="مبدل مقاس الشاشة">${sizes}</optgroup>
       </select>
       <button type="button" id="r9-reset" aria-label="إعادة البيانات" title="إعادة البيانات">${resetIcon}</button>
+      ${state.role === 'manager' && state.view === 'purchases' ? `
+        <button type="button" class="proto-perm-btn" style="grid-column:1 / -1;justify-content:center;min-height:40px" data-toggle-money-perm="1" aria-pressed="${state.managerCanViewMoney}">
+          ${state.managerCanViewMoney ? 'صلاحية المبالغ: مفعلة' : 'صلاحية المبالغ: غير مفعلة'}
+        </button>
+      ` : ''}
     `;
   }
 
@@ -8529,6 +10073,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const title = $('.page-header-title', screenRoot);
     if (!title) return;
     const header = title.parentElement;
+    const wf = getWorkflow();
     const tools = document.createElement('div');
     tools.className = 'r9-head-tools';
     title.append(tools);
@@ -8545,21 +10090,69 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       tools.append(print);
     }
 
+    // عام العمل في رأس شاشة متابعة الفروع على الجوال
+    if (state.view === 'tracking') {
+      const trkYear = $('#trk-year-select', screenRoot);
+      if (trkYear) {
+        trkYear.classList.remove('hide-on-mob');
+        trkYear.classList.add('r9-year');
+        trkYear.style.removeProperty('width');
+        trkYear.setAttribute('aria-label', `عام العمل ${trkYear.value}`);
+        tools.prepend(trkYear);
+      }
+    }
+
     const meta = $('.mob-meta-summary', screenRoot);
     const stepper = $('.stepper-card', screenRoot);
     const versionList = $('.subswitch-right .version-pills', screenRoot);
+    const isOfficerBranchScreen = state.role === 'officer' && (
+      (state.view === 'posting' && state.postingMode === 'list') ||
+      state.view === 'period' ||
+      state.view === 'inventory'
+    );
     const context = document.createElement('div');
     context.className = 'r9-context';
-    if (meta || stepper || versionList) header.after(context);
-    if (meta) context.append(meta);
-    const postingTitle = $('.toolbar-title-wrap', screenRoot);
-    if (state.view === 'posting' && postingTitle) {
-      $('h1', title).textContent = $('h2', postingTitle).textContent;
-      const count = $('.count-pill', postingTitle);
-      count.classList.add('phone-pending-count');
-      header.after(count);
+    if (meta || stepper || versionList || isOfficerBranchScreen) header.after(context);
+
+    // مبدل الفرع الواضح بضغطة واحدة في أعلى كل شاشة لمسؤول العهد على الجوال
+    if (isOfficerBranchScreen) {
+      const isPosting = state.view === 'posting';
+      const selId = isPosting ? state.officerBranchFilter : state.activeBranchId;
+      const brObj = selId === 'all' ? null : getBranchById(selId);
+      const pendingCnt = isPosting
+        ? state.purchases.filter(p => p.status === 'pending' && (selId === 'all' || p.branchId === selId)).length
+        : 0;
+      const brBtn = document.createElement('button');
+      brBtn.type = 'button';
+      brBtn.className = 'r9-branch-trigger';
+      brBtn.dataset.mobSheet = isPosting ? 'r9-branch:posting' : 'r9-branch:active';
+      brBtn.setAttribute('aria-haspopup', 'dialog');
+      brBtn.innerHTML = `
+        <span class="r9-branch-trigger-main">
+          <span class="r9-branch-trigger-title">${brObj ? esc(brObj.name) : 'كل الفروع'}</span>
+          <span class="r9-branch-trigger-sub">${brObj ? esc(brObj.manager) : `${bdi(state.branches.length)} فروع`}${isPosting ? ` · بانتظار الإدخال ${bdi(pendingCnt)}` : ''}</span>
+        </span>
+        <span class="r9-branch-trigger-act">تغيير الفرع ${mobileChevron}</span>
+      `;
+      context.append(brBtn);
     }
-    if (state.view === 'period' && state.periodCreatingNew) {
+
+    if (meta) {
+      if (isOfficerBranchScreen) {
+        const line1 = $('.mob-meta-line1', meta);
+        if (line1) {
+          const pill = $('.status-pill', line1);
+          if (pill) {
+            line1.innerHTML = '';
+            line1.append(pill);
+          } else {
+            line1.hidden = true;
+          }
+        }
+      }
+      context.append(meta);
+    }
+    if (state.view === 'period' && wf.periodCreatingNew) {
       const control = $('.card-toolbar', screenRoot);
       control.classList.add('r9-prepare-control');
       const description = $('.toolbar-desc', control);
@@ -8567,7 +10160,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     if (stepper) {
-      const step = state.invPhase === 'saved' ? 4 : 3;
+      const step = state.branchWorkflows.nada.invPhase === 'saved' ? 4 : 3;
       const current = $('.stepper-list .is-active .step-label', stepper).textContent;
       const label = `الخطوة ${step} من 4`;
       const summary = document.createElement('button');
@@ -8600,7 +10193,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       actions.className = 'r9-context-actions';
       actions.append(version);
       context.append(actions);
-      if (!state.periodCreatingNew) {
+      if (!wf.periodCreatingNew) {
         const line = $('.mob-meta-line2', context);
         if (line) {
           line.innerHTML = line.innerHTML.replace(/(?: · )?النسخة <bdi[^>]*>\d+<\/bdi>(?: · )?/, m => (m.startsWith(' · ') && m.endsWith(' · ') ? ' · ' : ''));
@@ -8626,13 +10219,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       const toolbar = searchRow.closest('.card-toolbar');
       toolbar.classList.add('r9-filter-toolbar');
       const chips = $('.m-chips-row', toolbar);
-      const filter = mobileButton({
-        label: chips.getAttribute('aria-label'),
-        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="8" cy="7" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/></svg>',
-        key: 'r9-filter'
-      });
-      filter.setAttribute('aria-pressed', String(!!$('[aria-pressed="true"]:not([data-mob-purch-status="all"],[data-mob-officer-status="all"]), [data-clear-mob-date]', chips)));
-      searchRow.append(filter);
+      if (chips) {
+        const filter = mobileButton({
+          label: chips.getAttribute('aria-label'),
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="8" cy="7" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/></svg>',
+          key: 'r9-filter'
+        });
+        filter.setAttribute('aria-pressed', String(!!$('[aria-pressed="true"]:not([data-mob-purch-status="all"],[data-mob-officer-status="all"],[data-trk-stage="all"]), [data-clear-mob-date]', chips)));
+        searchRow.append(filter);
+      }
     }
 
     const calendar = $('.cal-pop', screenRoot);
@@ -8677,28 +10272,29 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         preview.type = 'button';
         preview.className = 'r9-note-preview';
         preview.dataset.mobSheet = note.dataset.mobSheet;
-        preview.textContent = state.periodDraftInputs[id]?.note.trim() || '';
+        preview.textContent = wf.periodDraftInputs[id]?.note.trim() || '';
         preview.hidden = !preview.textContent;
         row.append(preview);
       });
     }
 
-    $$('.m-list-btn:has(.m-badge.st-off)', screenRoot).forEach(row => {
-      const chevron = $('.m-row-mid > .m-row-chev', row);
-      if (!chevron) return;
-      const side = document.createElement('span');
-      side.className = 'phone-count-side';
-      side.append($('.m-badge.st-off', row), chevron);
-      row.classList.add('has-count-side');
-      row.append(side);
-    });
+    if (state.view !== 'tracking') {
+      $$('.m-list-btn:has(.m-badge.st-off)', screenRoot).forEach(row => {
+        const chevron = $('.m-row-mid > .m-row-chev', row);
+        if (!chevron) return;
+        const side = document.createElement('span');
+        side.className = 'phone-count-side';
+        side.append($('.m-badge.st-off', row), chevron);
+        row.classList.add('has-count-side');
+        row.append(side);
+      });
+    }
 
     const prepare = $('#btn-period-prepare');
     const bar = prepare ? document.createElement('div') :
       $('.next-step-bar, .form-actions.is-sticky-mob, .mob-sticky-cta', screenRoot);
     if (!bar) return;
     if ($('[data-period-role="manager"]', bar)) {
-      // تبديل الدور موجود أصلاً في أدوات النموذج.
       bar.hidden = true;
       return;
     }
@@ -8712,7 +10308,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       bar.before(holder);
     }
 
-    // زر الإرسال يبقى مرتبطًا بالنموذج عند نقله أسفل منطقة التمرير.
     const form = bar.closest('form');
     if (form) {
       $$('button[type="submit"]', bar).forEach(button => button.setAttribute('form', form.id));
@@ -8723,6 +10318,43 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   }
 
   function openMobileControl(kind, id, trigger) {
+    const wf = getWorkflow();
+    if (kind === 'r9-branch') {
+      const allowAll = id === 'posting';
+      const currentSel = allowAll ? state.officerBranchFilter : state.activeBranchId;
+      const items = [];
+      if (allowAll) {
+        items.push(`
+          <button type="button" class="m-chip ${currentSel === 'all' ? 'is-active' : ''}" data-switch-officer-branch="all" data-branch-scope="posting" aria-pressed="${currentSel === 'all'}">
+            <span>كل الفروع (${bdi(state.branches.length)})</span>
+          </button>
+        `);
+      }
+      state.branches.forEach(br => {
+        const st = getBranchTrackingStats(br, '2026');
+        const isAct = currentSel === br.id;
+        const shortBadge = st.statusKey === 'pending_purchases'
+          ? `مشتريات ${bdi(st.pendingPurchases)}`
+          : st.statusKey === 'shortage'
+            ? 'جرد بنقص'
+            : st.statusKey === 'awaiting_ack'
+              ? 'بانتظار الإقرار'
+              : st.statusLabel;
+        items.push(`
+          <button type="button" class="m-chip is-br-opt ${isAct ? 'is-active' : ''}" data-switch-officer-branch="${br.id}" data-branch-scope="${allowAll ? 'posting' : 'active'}" aria-pressed="${isAct}">
+            <span class="r9-br-opt-text"><strong>${esc(br.name)}</strong><small>${esc(br.manager)}</small></span>
+            <span class="m-badge ${st.statusCls}">${shortBadge}</span>
+          </button>
+        `);
+      });
+      openMobSheet({
+        title: 'اختيار الفرع',
+        sub: allowAll ? 'التبديل السريع بين مشتريات الفروع' : 'التبديل السريع بين الفروع',
+        bodyHtml: `<div class="r9-options">${items.join('')}</div>`,
+        trigger
+      });
+      return;
+    }
     if (kind === 'r9-steps') {
       const steps = $('.stepper-list', screenRoot).cloneNode(true);
       steps.classList.add('r9-steps-list');
@@ -8730,22 +10362,23 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     } else if (kind === 'r9-info') {
       openMobSheet({ title: $('h1', screenRoot).textContent, bodyHtml: $('.calm-info-bar', screenRoot).innerHTML, trigger });
     } else if (kind === 'r9-note') {
-      const line = state.periodVersions.find(v => v.version === state.periodActiveVersion)?.lines.find(ln => ln.id === Number(id));
+      const line = wf.periodVersions.find(v => v.version === wf.periodActiveVersion)?.lines.find(ln => ln.id === Number(id));
       if (!line) return;
       openMobSheet({
         title: line.name,
-        bodyHtml: `<input type="text" class="tbl-field mob-note-input" data-pm-note="${line.id}" value="${esc(state.periodDraftInputs[line.id]?.note || '')}" placeholder="ملاحظة اختيارية" aria-label="ملاحظة: ${esc(line.name)}">`,
+        bodyHtml: `<input type="text" class="tbl-field mob-note-input" data-pm-note="${line.id}" value="${esc(wf.periodDraftInputs[line.id]?.note || '')}" placeholder="ملاحظة اختيارية" aria-label="ملاحظة: ${esc(line.name)}">`,
         trigger
       });
     } else {
       const list = $(kind === 'r9-versions' ? '.subswitch-right .version-pills' : '.m-chips-row', screenRoot);
+      if (!list) return;
       const buttons = $$('button', list).map(btn => {
         const clone = btn.cloneNode(true);
         clone.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
         if (clone.dataset.selectVer) clone.setAttribute('aria-pressed', String(clone.classList.contains('is-active')));
         return clone.outerHTML;
       });
-      if (kind === 'r9-versions' && state.periodRole === 'officer') {
+      if (kind === 'r9-versions' && state.periodRole === 'officer' && getCurrentBranchHoldings().length) {
         buttons.push('<button type="button" class="btn-calm" data-r9-new-version>إعداد نسخة جديدة</button>');
       }
       openMobSheet({
@@ -8787,14 +10420,16 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     if (state.view === 'my') renderMyScreen();
     else if (state.view === 'purchases') renderPurchasesManagerScreen();
+    else if (state.view === 'tracking') renderTrackingOfficerScreen();
     else if (state.view === 'posting') renderPostingOfficerScreen();
     else if (state.view === 'period') renderPeriodStatementScreen();
     else if (state.view === 'inventory') renderInventoryScreen();
     if (mobileLayout) {
+      const wf = getWorkflow();
       renderMobileLayout();
       sizePhoneFrame();
       const phonePage = [state.view, state.myTab, state.purchaseMode, state.postingMode,
-        state.periodRole, state.periodCreatingNew, state.invRole].join(':');
+        state.periodRole, wf.periodCreatingNew, state.invRole, state.activeBranchId, state.officerBranchFilter].join(':');
       mobileScrollport.scrollTop = phonePage === renderedPhonePage ? phoneScrollTop : 0;
       renderedPhonePage = phonePage;
     }
@@ -8995,6 +10630,62 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
+    if (kind === 'branch-hub') {
+      const br = getBranchById(parts[1]);
+      const st = getBranchTrackingStats(br, state.trackingYear);
+      const wf = getWorkflow(br.id);
+      const branchPurch = state.purchases.filter(p => p.branchId === br.id);
+      const pendingPurch = branchPurch.filter(p => p.status === 'pending').length;
+      const latestVer = wf.periodVersions[wf.periodVersions.length - 1];
+      const periodNote = latestVer
+        ? `النسخة ${latestVer.version} (${latestVer.status === 'matched' ? 'مطابقة' : latestVer.status === 'sent' ? 'مرسلة للمدير' : 'مسودة'})`
+        : 'لا يوجد كشف بعد';
+      const invNote = !wf.invLines.length
+        ? (st.awaitingManager > 0 ? 'بانتظار إقرار المدير' : 'لا توجد عهد للجرد')
+        : wf.invPhase === 'saved'
+          ? 'تم حفظ الجرد'
+          : st.missing > 0
+            ? `ناقص ${st.missing} قطع`
+            : 'جاهز للجرد';
+      openMobSheet({
+        title: br.name,
+        sub: `${br.manager} · عام العمل ${state.trackingYear}`,
+        trigger,
+        bodyHtml: `
+          <div class="m-kv-list" style="margin-bottom:12px">
+            <div class="m-kv-row"><span class="m-kv-lbl">حالة الإخلاء</span><span class="m-badge ${st.statusCls}">${esc(st.statusLabel)}</span></div>
+            <div class="branch-hub-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0">
+              <div class="branch-hub-stat"><span>عدد السندات</span><b>${bdi(st.vouchers)}</b></div>
+              <div class="branch-hub-stat"><span>المسلم</span><b>${bdi(st.delivered)}</b></div>
+            </div>
+            <div class="m-kv-row"><span class="m-kv-lbl">بانتظار الإقرار</span><span class="m-kv-val ${st.awaitingManager > 0 ? 'val-warn' : 'val-zero'}">${bdi(st.awaitingManager)}</span></div>
+            <div class="branch-hub-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0">
+              <div class="branch-hub-stat"><span>المعاد سليما</span><b>${bdi(st.returnedGood)}</b></div>
+              <div class="branch-hub-stat"><span>التالف</span><b>${bdi(st.damaged)}</b></div>
+              <div class="branch-hub-stat"><span>الناقص</span><b>${bdi(st.missing)}</b></div>
+            </div>
+            <div class="m-kv-row"><span class="m-kv-lbl">المتبقي لدى الفرع</span><span class="m-kv-val ${st.remaining > 0 ? 'val-ok' : 'val-zero'}">${bdi(st.remaining)}</span></div>
+            <div class="m-kv-row"><span class="m-kv-lbl">مشتريات بانتظار الإدخال</span><span class="m-kv-val ${pendingPurch > 0 ? 'val-warn' : 'val-zero'}">${bdi(pendingPurch)}</span></div>
+          </div>
+          <div class="branch-hub-actions">
+            <button type="button" class="branch-hub-act" data-open-branch-view="posting:${br.id}">
+              <strong>مشتريات الفرع</strong>
+              <small>${branchPurch.length ? `${bdi(branchPurch.length)} سجل${pendingPurch ? ` · بانتظار الإدخال ${bdi(pendingPurch)}` : ''}` : 'لا توجد مشتريات بعد'}</small>
+            </button>
+            <button type="button" class="branch-hub-act" data-open-branch-view="period:${br.id}">
+              <strong>كشف نهاية الفترة</strong>
+              <small>${esc(periodNote)}</small>
+            </button>
+            <button type="button" class="branch-hub-act" data-open-branch-view="inventory:${br.id}">
+              <strong>جرد نهاية الفترة</strong>
+              <small>${esc(invNote)}</small>
+            </button>
+          </div>
+        `
+      });
+      return;
+    }
+
     if (kind === 'purch' || kind === 'post') {
       const id = Number(parts[1]);
       const p = state.purchases.find(x => x.id === id);
@@ -9002,6 +10693,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       const isOfficerSheet = kind === 'post';
       const isMine = p.ownerId === 'sara';
       const isIn = p.status === 'in_custody';
+      const showMoney = isOfficerSheet || state.managerCanViewMoney;
       const badgeHtml = isIn
         ? '<span class="m-badge st-ok">عهدة على الفرع</span>'
         : '<span class="m-badge st-info">وصل لمسؤول العهد</span>';
@@ -9026,7 +10718,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             <div class="m-kv-row"><span class="m-kv-lbl">العدد</span><span class="m-kv-val">${bdi(p.qty)}</span></div>
             <div class="m-kv-row"><span class="m-kv-lbl">الحالة</span><span class="m-kv-val">${p.condition === 'new' ? 'جديدة' : 'مستعملة'}</span></div>
             <div class="m-kv-row"><span class="m-kv-lbl">مكان الشراء</span><span class="m-kv-val">${esc(p.place)}</span></div>
-            <div class="m-kv-row"><span class="m-kv-lbl">مبلغ الشراء</span><span class="m-kv-val">${amountVal}</span></div>
+            ${showMoney ? `<div class="m-kv-row"><span class="m-kv-lbl">مبلغ الشراء</span><span class="m-kv-val">${amountVal}</span></div>` : ''}
             <div class="m-kv-row"><span class="m-kv-lbl">ملاحظات</span><span class="m-kv-val">${esc(p.notes || '—')}</span></div>
           </div>
         `,
@@ -9054,9 +10746,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     if (kind === 'period-line') {
+      const wf = getWorkflow();
       const verNum = Number(parts[1]);
       const id = Number(parts[2]);
-      const verObj = state.periodVersions.find(v => v.version === verNum);
+      const verObj = wf.periodVersions.find(v => v.version === verNum);
       const ln = verObj ? verObj.lines.find(x => x.id === id) : null;
       if (!ln) return;
       const isMatched = verObj.status === 'matched';
@@ -9079,8 +10772,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     if (kind === 'inv-line' || kind === 'inv-mgr') {
+      const wf = getWorkflow();
       const id = Number(parts[1]);
-      const ln = state.invLines.find(x => x.id === id);
+      const ln = wf.invLines.find(x => x.id === id);
       if (!ln) return;
       const c = computeInvRow(ln);
       if (kind === 'inv-mgr') {
@@ -9098,9 +10792,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           `
         });
       } else {
-        const showReason = state.invPhase !== 'start';
-        const showPosted = state.invPhase === 'saved';
-        const reasonTxt = state.invPhase === 'waiting'
+        const showReason = wf.invPhase !== 'start';
+        const showPosted = wf.invPhase === 'saved';
+        const reasonTxt = wf.invPhase === 'waiting'
           ? ((c.missing && c.missing > 0) ? 'السبب غير محدد' : '—')
           : (ln.reason ? `${REASON_LABELS[ln.reason]}${ln.reasonNote ? ': ' + ln.reasonNote : ''}${ln.claimed ? ' · أفاد المدير باستكمال النقص' : ''}` : ((c.missing && c.missing > 0) ? 'السبب غير محدد' : '—'));
         openMobSheet({
@@ -9357,10 +11051,83 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
+    if (e.target.closest('#btn-toggle-money-perm') || e.target.closest('[data-toggle-money-perm]')) {
+      state.managerCanViewMoney = !state.managerCanViewMoney;
+      render();
+      showToast(state.managerCanViewMoney ? 'تم تفعيل صلاحية عرض المبالغ لمدير الفرع' : 'تم إخفاء المبالغ والمجموع لمدير الفرع');
+      return;
+    }
+
+    const switchBranchBtn = e.target.closest('[data-switch-officer-branch]');
+    if (switchBranchBtn) {
+      const nextId = switchBranchBtn.dataset.switchOfficerBranch;
+      const scope = switchBranchBtn.dataset.branchScope;
+      if (switchBranchBtn.closest('#mob-sheet')) closeMobSheet(false);
+      if (scope === 'posting') {
+        state.officerBranchFilter = nextId;
+        if (nextId !== 'all') state.activeBranchId = nextId;
+      } else if (nextId !== 'all') {
+        state.activeBranchId = nextId;
+      }
+      render();
+      const lbl = nextId === 'all' ? 'كل الفروع' : getBranchById(nextId).name;
+      showToast('تم فتح ' + lbl);
+      return;
+    }
+
+    const openBranchViewBtn = e.target.closest('[data-open-branch-view]');
+    if (openBranchViewBtn) {
+      const [targetView, targetBranchId] = openBranchViewBtn.dataset.openBranchView.split(':');
+      closeConfirmDialog(false);
+      closeMobSheet(false);
+      state.role = 'officer';
+      state.periodRole = 'officer';
+      state.invRole = 'officer';
+      state.activeBranchId = targetBranchId;
+      if (targetView === 'posting') {
+        state.officerBranchFilter = targetBranchId;
+        state.postingMode = 'list';
+      }
+      getWorkflow(targetBranchId).periodCreatingNew = false;
+      state.view = targetView;
+      render();
+      scrollToPageTop();
+      return;
+    }
+
+    const openBranchHubRow = e.target.closest('[data-open-branch-hub]');
+    if (openBranchHubRow) {
+      openBranchHubDialog(openBranchHubRow.dataset.openBranchHub, openBranchHubRow);
+      return;
+    }
+
+    const trkStageBtn = e.target.closest('[data-trk-stage]');
+    if (trkStageBtn) {
+      const nextStage = trkStageBtn.dataset.trkStage;
+      state.trackingStageFilter = (state.trackingStageFilter === nextStage && nextStage !== 'all') ? 'all' : nextStage;
+      preserveScroll(trkStageBtn, render);
+      return;
+    }
+
+    if (e.target.closest('#btn-clear-trk-search')) {
+      state.trackingSearch = '';
+      render();
+      return;
+    }
+
+    if (e.target.closest('#btn-reset-trk-filter')) {
+      state.trackingSearch = '';
+      state.trackingBranchFilter = 'all';
+      state.trackingStageFilter = 'all';
+      render();
+      return;
+    }
+
     const toggleMobNote = e.target.closest('[data-toggle-mob-note]');
     if (toggleMobNote) {
+      const wf = getWorkflow();
       const id = Number(toggleMobNote.dataset.toggleMobNote);
-      const draft = state.periodDraftInputs[id] || { qty: '', note: '' };
+      const draft = wf.periodDraftInputs[id] || { qty: '', note: '' };
       const cur = state.mobNoteOpen[id] !== undefined ? !!state.mobNoteOpen[id] : !!(draft.note && draft.note.trim());
       state.mobNoteOpen[id] = !cur;
       preserveScroll(toggleMobNote, render);
@@ -9369,8 +11136,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     const toggleMobRNote = e.target.closest('[data-toggle-mob-rnote]');
     if (toggleMobRNote) {
+      const wf = getWorkflow();
       const id = Number(toggleMobRNote.dataset.toggleMobRnote);
-      const ln = state.invLines.find(x => x.id === id);
+      const ln = wf.invLines.find(x => x.id === id);
       const cur = state.mobReasonNoteOpen[id] !== undefined ? !!state.mobReasonNoteOpen[id] : !!(ln && ln.reasonNote && ln.reasonNote.trim());
       state.mobReasonNoteOpen[id] = !cur;
       preserveScroll(toggleMobRNote, render);
@@ -9507,11 +11275,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const openPeriodMgr = e.target.closest('[data-open-period-mgr]');
     if (openPeriodMgr) {
       closeMobSheet(false);
-      state.periodActiveVersion = Number(openPeriodMgr.dataset.openPeriodMgr);
+      state.branchWorkflows.nada.periodActiveVersion = Number(openPeriodMgr.dataset.openPeriodMgr);
       state.role = 'manager';
       state.periodRole = 'manager';
       state.invRole = 'manager';
-      state.periodCreatingNew = false;
+      state.branchWorkflows.nada.periodCreatingNew = false;
       state.view = 'period';
       render();
       scrollToPageTop();
@@ -9598,7 +11366,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           <div class="dlg-summary">
             <div class="dlg-summary-row"><span>الصنف</span><strong>${esc(p.itemName)}</strong></div>
             <div class="dlg-summary-row"><span>العدد</span><strong>${bdi(p.qty)}</strong></div>
-            <div class="dlg-summary-row"><span>مبلغ الشراء</span><strong>${bdi(fmtMoney(p.amount))} ريال</strong></div>
+            ${state.managerCanViewMoney ? `<div class="dlg-summary-row"><span>مبلغ الشراء</span><strong>${bdi(fmtMoney(p.amount))} ريال</strong></div>` : ''}
           </div>
         `,
         confirmLabel: 'تأكيد الحذف',
@@ -9607,13 +11375,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         onConfirm: () => {
           state.purchases = state.purchases.filter(x => x.id !== id);
           render();
-          showToast('تم حذف شراء «' + p.itemName + '» بمبلغ ' + fmtMoney(p.amount) + ' ريال');
+          showToast(state.managerCanViewMoney
+            ? ('تم حذف شراء «' + p.itemName + '» بمبلغ ' + fmtMoney(p.amount) + ' ريال')
+            : ('تم حذف شراء «' + p.itemName + '»'));
         }
       });
       return;
     }
 
-    // ===== أحداث شاشة «إدخال الشراء على الفرع» =====
+    // ===== أحداث شاشة «مشتريات الفروع» =====
     if (e.target.closest('#btn-clear-officer-search')) {
       state.officerSearch = '';
       render();
@@ -9624,6 +11394,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       state.officerSearch = '';
       state.officerDateFilter = '';
       state.officerStatusFilter = 'all';
+      state.officerBranchFilter = 'all';
       render();
       return;
     }
@@ -9660,7 +11431,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         state.role = nextR;
         state.periodRole = nextR;
         state.invRole = nextR;
-        state.periodCreatingNew = false;
+        getWorkflow().periodCreatingNew = false;
         render();
       });
       return;
@@ -9668,52 +11439,56 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     const selVerBtn = e.target.closest('[data-select-ver]');
     if (selVerBtn) {
+      const wf = getWorkflow();
       preserveScroll(selVerBtn, () => {
-        state.periodActiveVersion = Number(selVerBtn.dataset.selectVer);
-        state.periodCreatingNew = false;
+        wf.periodActiveVersion = Number(selVerBtn.dataset.selectVer);
+        wf.periodCreatingNew = false;
         render();
       });
       return;
     }
 
     if (e.target.closest('#btn-period-new-ver')) {
-      state.periodCreatingNew = true;
+      getWorkflow().periodCreatingNew = true;
       render();
       return;
     }
 
     if (e.target.closest('#btn-period-prepare')) {
+      const br = getActiveBranch();
+      const wf = getWorkflow(br.id);
       const mgrSel = $('#period-mgr-sel');
-      const mgrName = mgrSel ? mgrSel.value : 'سارة منصور';
-      const nextNum = state.periodVersions.length + 1;
-      const lines = getCurrentBranchHoldings().map(h => ({ ...h, managerQty: '', managerNote: '' }));
-      state.periodVersions.push({
+      const mgrName = mgrSel ? mgrSel.value : br.manager;
+      const nextNum = wf.periodVersions.length + 1;
+      const lines = getCurrentBranchHoldings(br.id).map(h => ({ ...h, managerQty: '', managerNote: '' }));
+      wf.periodVersions.push({
         version: nextNum,
         status: 'draft',
-        branch: 'فرع الندى التجريبي',
+        branch: br.name,
         manager: mgrName,
         year: '2026',
         preparedAt: '2026-12-10',
         sentAt: '',
         lines
       });
-      state.periodActiveVersion = nextNum;
-      state.periodCreatingNew = false;
+      wf.periodActiveVersion = nextNum;
+      wf.periodCreatingNew = false;
       render();
-      showToast('تم إعداد النسخة ' + nextNum + ' من كشف نهاية الفترة');
+      showToast('تم إعداد النسخة ' + nextNum + ' من كشف نهاية الفترة لـ ' + br.shortName);
       return;
     }
 
     if (e.target.closest('#btn-period-send')) {
-      const verObj = state.periodVersions.find(v => v.version === state.periodActiveVersion);
+      const wf = getWorkflow();
+      const verObj = wf.periodVersions.find(v => v.version === wf.periodActiveVersion);
       if (verObj) {
         verObj.status = 'sent';
         verObj.sentAt = '2026-12-10';
-        state.periodDraftInputs = {};
-        verObj.lines.forEach(ln => { state.periodDraftInputs[ln.id] = { qty: String(ln.qty), note: '' }; });
-        state.periodErrors = {};
+        wf.periodDraftInputs = {};
+        verObj.lines.forEach(ln => { wf.periodDraftInputs[ln.id] = { qty: String(ln.qty), note: '' }; });
+        wf.periodErrors = {};
         render();
-        showToast('تم إرسال النسخة ' + verObj.version + ' لمدير الفرع وظهرت في «عهدي»');
+        showToast('تم إرسال النسخة ' + verObj.version + ' لمدير الفرع');
       }
       return;
     }
@@ -9742,13 +11517,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     if (e.target.closest('#btn-inv-return')) {
       if (!validateOfficerInventory()) { render(); return; }
-      const shortageCount = state.invLines.filter(ln => computeInvRow(ln).missing > 0).length;
+      const br = getActiveBranch();
+      const wf = getWorkflow(br.id);
+      const shortageCount = wf.invLines.filter(ln => computeInvRow(ln).missing > 0).length;
       openConfirmDialog({
         title: 'تأكيد إعادة لاستكمال النقص',
         bodyHtml: `
           <p>تأكيد إعادة البنود الناقصة إلى مدير الفرع لاستكمال النقص وتحديد الأسباب:</p>
           <div class="dlg-summary">
-            <div class="dlg-summary-row"><span>الفرع</span><strong>فرع الندى التجريبي</strong></div>
+            <div class="dlg-summary-row"><span>الفرع</span><strong>${esc(br.name)}</strong></div>
             <div class="dlg-summary-row"><span>عدد البنود الناقصة</span><strong class="is-num val-bad">${bdi(shortageCount)}</strong></div>
           </div>
         `,
@@ -9756,14 +11533,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         confirmDanger: false,
         trigger: e.target.closest('#btn-inv-return'),
         onConfirm: () => {
-          state.invLines.forEach(ln => {
+          wf.invLines.forEach(ln => {
             const c = computeInvRow(ln);
             ln.lockedMin = c.num;
             if (c.missing === 0) { ln.reason = ''; ln.reasonNote = ''; ln.claimed = false; }
           });
-          state.invPhase = 'waiting';
-          state.invManagerSubmitted = false;
-          state.invMgrErrors = {};
+          wf.invPhase = 'waiting';
+          wf.invManagerSubmitted = false;
+          wf.invMgrErrors = {};
           render();
           showToast('تم إعادة البنود الناقصة لمدير الفرع لاستكمال النقص');
         }
@@ -9773,14 +11550,16 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     if (e.target.closest('#btn-inv-save')) {
       if (!validateOfficerInventory()) { render(); return; }
-      const totalPosted = state.invLines.reduce((s, ln) => s + computeInvRow(ln).num, 0);
-      const totalMissing = state.invLines.reduce((s, ln) => s + computeInvRow(ln).missing, 0);
+      const br = getActiveBranch();
+      const wf = getWorkflow(br.id);
+      const totalPosted = wf.invLines.reduce((s, ln) => s + computeInvRow(ln).num, 0);
+      const totalMissing = wf.invLines.reduce((s, ln) => s + computeInvRow(ln).missing, 0);
       openConfirmDialog({
         title: 'تأكيد حفظ جرد نهاية الفترة',
         bodyHtml: `
           <p>تأكيد حفظ الجرد وترحيل القطع السليمة المستلمة إلى رصيد المستودع:</p>
           <div class="dlg-summary">
-            <div class="dlg-summary-row"><span>الفرع</span><strong>فرع الندى التجريبي</strong></div>
+            <div class="dlg-summary-row"><span>الفرع</span><strong>${esc(br.name)}</strong></div>
             <div class="dlg-summary-row"><span>إجمالي المرحل للمخزون</span><strong class="is-num" style="color:var(--green)">${bdi(totalPosted)}</strong></div>
             <div class="dlg-summary-row"><span>إجمالي الناقص المتبقي</span><strong class="is-num ${totalMissing > 0 ? 'val-bad' : ''}">${bdi(totalMissing)}</strong></div>
           </div>
@@ -9789,8 +11568,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         confirmDanger: false,
         trigger: e.target.closest('#btn-inv-save'),
         onConfirm: () => {
-          state.invLines.forEach(ln => { ln.postedQty = computeInvRow(ln).num; });
-          state.invPhase = 'saved';
+          wf.invLines.forEach(ln => { ln.postedQty = computeInvRow(ln).num; });
+          wf.invPhase = 'saved';
+          wf.invSavedDate = '2026-12-10';
           render();
           showToast('تم حفظ الجرد وترحيل ' + totalPosted + ' إلى المستودع');
         }
@@ -9805,9 +11585,28 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
   });
 
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const row = e.target.closest('tr[data-open-branch-hub]');
+      if (row) {
+        e.preventDefault();
+        openBranchHubDialog(row.dataset.openBranchHub, row);
+      }
+    }
+  });
+
   /* ==================== معالجة المدخلات والتغييرات الحية (القاعدتان 42 و59) ==================== */
   document.addEventListener('input', e => {
     const t = e.target;
+
+    if (t.id === 'trk-search') {
+      state.trackingSearch = t.value;
+      const pos = t.selectionStart;
+      render();
+      const el = $('#trk-search');
+      if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      return;
+    }
 
     if (t.id === 'purch-search') {
       state.purchaseSearch = t.value;
@@ -9853,9 +11652,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     // حقول مطابقة مدير الفرع في 1.9
     if (t.dataset.pmQty) {
+      const wf = getWorkflow();
       const id = Number(t.dataset.pmQty);
-      state.periodDraftInputs[id] = state.periodDraftInputs[id] || { qty: '', note: '' };
-      state.periodDraftInputs[id].qty = t.value;
+      wf.periodDraftInputs[id] = wf.periodDraftInputs[id] || { qty: '', note: '' };
+      wf.periodDraftInputs[id].qty = t.value;
       $$(`[data-pm-qty="${id}"]`).forEach(inp => {
         if (inp !== t) inp.value = t.value;
         inp.classList.remove('is-invalid');
@@ -9863,13 +11663,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         const errEl = row ? row.querySelector('.field-err') : null;
         if (errEl) errEl.remove();
       });
-      if (state.periodErrors[id]) delete state.periodErrors[id];
+      if (wf.periodErrors[id]) delete wf.periodErrors[id];
       const pmProg = $('#mob-pm-progress');
       if (pmProg) {
-        const verObj = state.periodVersions.find(v => v.version === state.periodActiveVersion);
+        const verObj = wf.periodVersions.find(v => v.version === wf.periodActiveVersion);
         if (verObj) {
           const cnt = verObj.lines.filter(ln => {
-            const d = state.periodDraftInputs[ln.id];
+            const d = wf.periodDraftInputs[ln.id];
             return d && /^\d+$/.test(normalizeDigits(d.qty));
           }).length;
           pmProg.innerHTML = `تم إدخال ${bdi(cnt)} من ${bdi(verObj.lines.length)}`;
@@ -9880,9 +11680,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
     if (t.dataset.pmNote) {
+      const wf = getWorkflow();
       const id = Number(t.dataset.pmNote);
-      state.periodDraftInputs[id] = state.periodDraftInputs[id] || { qty: '', note: '' };
-      state.periodDraftInputs[id].note = t.value;
+      wf.periodDraftInputs[id] = wf.periodDraftInputs[id] || { qty: '', note: '' };
+      wf.periodDraftInputs[id].note = t.value;
       $$(`[data-pm-note="${id}"]`).forEach(inp => { if (inp !== t) inp.value = t.value; });
       const noteBtn = $(`[data-toggle-mob-note="${id}"]`);
       if (noteBtn) noteBtn.classList.toggle('has-note', t.value.trim().length > 0);
@@ -9899,12 +11700,12 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     // حقول جرد المسؤول في 1.10 (حساب فوري للناقص وإظهار/إخفاء زر الإعادة دون إعادة رسم مزعجة)
     if (t.dataset.invQty) {
+      const wf = getWorkflow();
       const id = Number(t.dataset.invQty);
-      const ln = state.invLines.find(x => x.id === id);
+      const ln = wf.invLines.find(x => x.id === id);
       if (!ln) return;
       ln.officerQty = t.value;
-      delete state.invErrors[id];
-      // مزامنة الحقل النظير (جدول/جوال)
+      delete wf.invErrors[id];
       $$(`[data-inv-qty="${id}"]`).forEach(inp => {
         if (inp !== t) inp.value = t.value;
         inp.classList.remove('is-invalid');
@@ -9926,17 +11727,17 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       });
       const invProg = $('#mob-inv-progress');
       if (invProg) {
-        const filledInv = state.invLines.filter(x => computeInvRow(x).valid).length;
-        invProg.innerHTML = `تم إدخال ${bdi(filledInv)} من ${bdi(state.invLines.length)}`;
+        const filledInv = wf.invLines.filter(x => computeInvRow(x).valid).length;
+        invProg.innerHTML = `تم إدخال ${bdi(filledInv)} من ${bdi(wf.invLines.length)}`;
       }
       const invShortSub = $('#mob-inv-short-sub');
       if (invShortSub) {
-        const shortInv = state.invLines.filter(x => { const r = computeInvRow(x); return r.valid && r.missing > 0; }).length;
+        const shortInv = wf.invLines.filter(x => { const r = computeInvRow(x); return r.valid && r.missing > 0; }).length;
         invShortSub.innerHTML = shortInv > 0 ? `بنود ناقصة: ${bdi(shortInv)}` : 'لا يوجد نقص';
       }
       const retBtn = $('#btn-inv-return');
-      if (retBtn && state.invPhase === 'start') {
-        const anyShort = state.invLines.some(x => { const r = computeInvRow(x); return r.valid && r.missing > 0; });
+      if (retBtn && wf.invPhase === 'start') {
+        const anyShort = wf.invLines.some(x => { const r = computeInvRow(x); return r.valid && r.missing > 0; });
         retBtn.hidden = !anyShort;
       }
       return;
@@ -9944,13 +11745,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     // توضيح السبب في شاشة المدير (1.10)
     if (t.dataset.mgrNote) {
+      const wf = getWorkflow();
       const id = Number(t.dataset.mgrNote);
-      const ln = state.invLines.find(x => x.id === id);
+      const ln = wf.invLines.find(x => x.id === id);
       if (ln) {
         ln.reasonNote = t.value;
         $$(`[data-mgr-note="${id}"]`).forEach(inp => { if (inp !== t) inp.value = t.value; });
-        if (state.invMgrErrors[id]?.note) {
-          delete state.invMgrErrors[id].note;
+        if (wf.invMgrErrors[id]?.note) {
+          delete wf.invMgrErrors[id].note;
           t.classList.remove('is-invalid');
           const row = t.closest('.mob-in-row') || t.parentElement;
           const errEl = row ? row.querySelector('.field-err') : null;
@@ -9974,8 +11776,27 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
+    if (t.id === 'trk-branch-filter') {
+      state.trackingBranchFilter = t.value;
+      render();
+      return;
+    }
+
+    if (t.id === 'trk-year-select') {
+      state.trackingYear = t.value;
+      render();
+      showToast('تم عرض متابعة الفروع لعام العمل ' + state.trackingYear);
+      return;
+    }
+
     if (t.id === 'purch-status-filter') {
       state.purchaseStatusFilter = t.value;
+      render();
+      return;
+    }
+
+    if (t.id === 'officer-status-filter') {
+      state.officerStatusFilter = t.value;
       render();
       return;
     }
@@ -9999,18 +11820,19 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     if (t.id === 'period-mgr-sel') {
-      state.periodPrepareManager = t.value;
+      getWorkflow().periodPrepareManager = t.value;
       return;
     }
 
     if (t.dataset.mgrReason) {
+      const wf = getWorkflow();
       const id = Number(t.dataset.mgrReason);
-      const ln = state.invLines.find(x => x.id === id);
+      const ln = wf.invLines.find(x => x.id === id);
       if (ln) {
         ln.reason = t.value;
-        if (state.invMgrErrors[id]) {
-          delete state.invMgrErrors[id].reason;
-          if (ln.reason !== 'other') delete state.invMgrErrors[id].note;
+        if (wf.invMgrErrors[id]) {
+          delete wf.invMgrErrors[id].reason;
+          if (ln.reason !== 'other') delete wf.invMgrErrors[id].note;
         }
         preserveScroll(t, render);
       }
@@ -10018,8 +11840,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     if (t.dataset.mgrClaim) {
+      const wf = getWorkflow();
       const id = Number(t.dataset.mgrClaim);
-      const ln = state.invLines.find(x => x.id === id);
+      const ln = wf.invLines.find(x => x.id === id);
       if (ln) {
         ln.claimed = t.checked;
         preserveScroll(t, render);
@@ -10051,14 +11874,15 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
   /* ==================== التحقق والحفظ للنماذج ==================== */
   function validateOfficerInventory() {
+    const wf = getWorkflow();
     const errs = {};
-    state.invLines.forEach(ln => {
+    wf.invLines.forEach(ln => {
       const c = computeInvRow(ln);
       if (!c.valid) {
         errs[ln.id] = `العدد يجب أن يكون رقما صحيحا بين ${ln.lockedMin} و ${ln.recorded}.`;
       }
     });
-    state.invErrors = errs;
+    wf.invErrors = errs;
     return Object.keys(errs).length === 0;
   }
 
@@ -10080,9 +11904,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         if (!/^\d+$/.test(qNorm) || Number(qNorm) < 1) errs.qty = 'يرجى إدخال عدد صحيح أكبر من الصفر.';
         if (!d.place.trim()) errs.place = 'يرجى إدخال مكان الشراء.';
       }
-      const amtRaw = normalizeDigits(d.amount).replace(/[٫,]/g, '.');
-      if (!/^\d{1,7}(\.\d{1,2})?$/.test(amtRaw)) {
-        errs.amount = 'يرجى إدخال مبلغ صحيح بحد أقصى خانتين عشريتين.';
+      let amountNum = orig ? orig.amount : 0;
+      if (state.managerCanViewMoney) {
+        const amtRaw = normalizeDigits(d.amount).replace(/[٫,]/g, '.');
+        if (!/^\d{1,7}(\.\d{1,2})?$/.test(amtRaw)) {
+          errs.amount = 'يرجى إدخال مبلغ صحيح بحد أقصى خانتين عشريتين.';
+        } else {
+          amountNum = Number(amtRaw);
+        }
       }
 
       if (Object.keys(errs).length) {
@@ -10091,7 +11920,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         return;
       }
 
-      const amountNum = Number(amtRaw);
       if (isEdit && orig) {
         if (!locked) {
           orig.itemName = d.itemName.trim();
@@ -10099,13 +11927,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           orig.condition = d.condition;
           orig.place = d.place.trim();
         }
-        orig.amount = amountNum;
+        if (state.managerCanViewMoney) orig.amount = amountNum;
         orig.notes = d.notes.trim();
         showToast('تم حفظ التعديل على «' + orig.itemName + '»');
       } else {
         state.purchases.unshift({
           id: state.nextPurchaseId++,
           itemName: d.itemName.trim(),
+          branchId: 'nada',
           branch: 'فرع الندى التجريبي',
           ownerId: 'sara',
           ownerName: 'سارة منصور',
@@ -10144,6 +11973,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         bodyHtml: `
           <p>تأكيد إدخال الشراء التالي عهدة على الفرع وحفظه:</p>
           <div class="dlg-summary">
+            <div class="dlg-summary-row"><span>الفرع</span><strong>${esc(p.branch)}</strong></div>
             <div class="dlg-summary-row"><span>الصنف</span><strong>${esc(p.itemName)}</strong></div>
             <div class="dlg-summary-row"><span>العدد</span><strong class="is-num">${bdi(p.qty)}</strong></div>
             <div class="dlg-summary-row"><span>مبلغ الشراء</span><strong class="is-num">${bdi(fmtMoney(p.amount))} ريال</strong></div>
@@ -10174,7 +12004,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           state.postingMode = 'list';
           state.postingError = '';
           render();
-          showToast('تم إدخال «' + p.itemName + '» عهدة على الفرع');
+          showToast('تم إدخال «' + p.itemName + '» عهدة على ' + p.branch);
         }
       });
       return;
@@ -10182,22 +12012,23 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     // 3) إرسال مطابقة مدير الفرع (1.9)
     if (form.id === 'period-match-form') {
-      const verObj = state.periodVersions.find(v => v.version === state.periodActiveVersion);
+      const wf = getWorkflow();
+      const verObj = wf.periodVersions.find(v => v.version === wf.periodActiveVersion);
       if (!verObj) return;
       const errs = {};
       verObj.lines.forEach(ln => {
-        const dr = state.periodDraftInputs[ln.id] || { qty: '', note: '' };
+        const dr = wf.periodDraftInputs[ln.id] || { qty: '', note: '' };
         const qn = normalizeDigits(dr.qty);
         if (!/^\d+$/.test(qn)) errs[ln.id] = 'يرجى إدخال عدد صحيح من الصفر فأعلى.';
       });
       if (Object.keys(errs).length) {
-        state.periodErrors = errs;
+        wf.periodErrors = errs;
         render();
         return;
       }
       const totalLines = verObj.lines.length;
       const diffCount = verObj.lines.filter(ln => {
-        const dr = state.periodDraftInputs[ln.id];
+        const dr = wf.periodDraftInputs[ln.id];
         return Number(normalizeDigits(dr.qty)) !== ln.qty;
       }).length;
       openConfirmDialog({
@@ -10214,12 +12045,12 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         trigger: e.submitter || form.querySelector('button[type="submit"]'),
         onConfirm: () => {
           verObj.lines.forEach(ln => {
-            const dr = state.periodDraftInputs[ln.id];
+            const dr = wf.periodDraftInputs[ln.id];
             ln.managerQty = Number(normalizeDigits(dr.qty));
             ln.managerNote = dr.note.trim();
           });
           verObj.status = 'matched';
-          state.periodErrors = {};
+          wf.periodErrors = {};
           render();
           showToast('تم إرسال مطابقة الكشف لمسؤول العهد');
         }
@@ -10229,7 +12060,9 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     // 4) إرسال إفادة الاستكمال من مدير الفرع (1.10)
     if (form.id === 'inventory-mgr-form') {
-      const shortageLines = state.invLines.filter(ln => {
+      const br = getActiveBranch();
+      const wf = getWorkflow(br.id);
+      const shortageLines = wf.invLines.filter(ln => {
         const c = computeInvRow(ln);
         return c.valid && c.missing > 0;
       });
@@ -10245,7 +12078,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         }
       });
       if (Object.keys(errs).length) {
-        state.invMgrErrors = errs;
+        wf.invMgrErrors = errs;
         render();
         return;
       }
@@ -10254,7 +12087,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         bodyHtml: `
           <p>تأكيد إرسال إفادة استكمال النقص إلى مسؤول العهد:</p>
           <div class="dlg-summary">
-            <div class="dlg-summary-row"><span>الفرع</span><strong>فرع الندى التجريبي</strong></div>
+            <div class="dlg-summary-row"><span>الفرع</span><strong>${esc(br.name)}</strong></div>
             <div class="dlg-summary-row"><span>عدد البنود</span><strong class="is-num">${bdi(shortageLines.length)}</strong></div>
           </div>
         `,
@@ -10262,10 +12095,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         confirmDanger: false,
         trigger: e.submitter || form.querySelector('button[type="submit"]'),
         onConfirm: () => {
-          state.invMgrErrors = {};
-          state.invManagerSubmitted = true;
-          state.invPhase = 'confirm';
-          state.invLines.forEach(ln => {
+          wf.invMgrErrors = {};
+          wf.invManagerSubmitted = true;
+          wf.invPhase = 'confirm';
+          wf.invLines.forEach(ln => {
             const c = computeInvRow(ln);
             if (c.valid) ln.lockedMin = c.num;
           });
