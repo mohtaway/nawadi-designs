@@ -3041,6 +3041,35 @@ select.tbl-field {
   font-weight: 800;
 }
 
+.pdf-table.is-wh-purch {
+  table-layout: fixed;
+  font-size: 11px;
+}
+
+.pdf-table.is-wh-purch th,
+.pdf-table.is-wh-purch td {
+  padding: 6px 4px;
+}
+
+.pdf-table.is-wh-purch th.ta-start,
+.pdf-table.is-wh-purch td.ta-start {
+  padding-inline: 6px;
+}
+
+@media screen {
+  .pdf-table.is-wh-purch { min-width: 720px; }
+  .pdf-table.is-wh-purch td:not(.ta-start) { white-space: nowrap; }
+}
+
+.pdf-table .money-val {
+  font-size: 11px;
+  gap: 3px;
+}
+
+.pdf-table .money-unit {
+  font-size: 10px;
+}
+
 /* نمط جدول العهدة ومصادر الكميات في ورقة A4 «كشف العهدة» */
 .pdf-custody-table,
 .pdf-sources-table {
@@ -4829,6 +4858,10 @@ select.tbl-field {
 /* ==================== الطباعة A4 ==================== */
 @media print {
   @page { size: A4 portrait; margin: 10mm; }
+  .pdf-warehouse-group, .pdf-warehouse-group tr, .pdf-warehouse-group tfoot {
+    break-inside: avoid;
+  }
+  .pdf-warehouse-group .pdf-sec-head { break-after: avoid; }
   body { background: #FFFFFF !important; }
   .proto-bar, .device-frame, .legend-panel, .pdf-actions-bar, .live-toast, .dlg-overlay, .mob-sheet-overlay {
     display: none !important;
@@ -4916,8 +4949,7 @@ select.tbl-field {
 .r9-mobile .r9-progress-row { font-size: 13px; color: var(--r9-muted); }
 .r9-context-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .r9-context-actions:empty { display: none; }
-.r9-mobile .r9-version,
-.r9-mobile .r9-year {
+.r9-mobile .r9-version {
   min-height: 44px;
   padding: 0 8px;
   border: 1px solid var(--r9-rule);
@@ -4927,11 +4959,6 @@ select.tbl-field {
   font: inherit;
   font-size: 15px;
   font-weight: 500;
-}
-.r9-mobile .r9-year {
-  appearance: none;
-  padding-inline-end: 24px;
-  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231A3A5C' stroke-width='1.8'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") left 7px center / 14px 14px no-repeat;
 }
 .r9-mobile .r9-version { display: inline-flex; align-items: center; gap: 4px; }
 .r9-version svg { width: 14px; }
@@ -5881,7 +5908,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     <div class="proto-group" id="proto-papers-group">
       <span class="proto-group-lbl">أوراق <bdi class="num-ltr">A4</bdi>:</span>
       <button type="button" class="scr-btn is-paper" data-view="paper-statement" aria-pressed="false">كشف العهدة</button>
-      <button type="button" class="scr-btn is-paper" data-view="paper-warehouse" aria-pressed="false">جرد المستودع</button>
+      <button type="button" class="scr-btn is-paper" data-view="paper-warehouse" data-role-scope="officer" aria-pressed="false" hidden>جرد المستودع</button>
       <button type="button" class="scr-btn is-paper" data-view="paper-period" aria-pressed="false">كشف نهاية الفترة</button>
       <button type="button" class="scr-btn is-paper" data-view="paper-table-only" aria-pressed="false">جدول العهد فقط</button>
     </div>
@@ -6169,81 +6196,51 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
       // شاشة 1: عهدي
       myTab: 'current', // 'todo' | 'current' | 'history'
-      myYear: '2026',
       myExpanded: { '2026-2': true },
 
-      // بيانات عهدي الحالية حسب العام (مطابقة لـ 1.6)
-      myCustodyByYear: {
-        '2026': {
-          branch: 'فرع الندى التجريبي',
-          manager: 'سارة منصور',
-          items: [
-            {
-              id: '2026-1',
-              name: 'طاولات أنشطة',
-              category: 'أثاث',
-              unit: 'قطعة',
-              delivered: 4,
-              returnedGood: 0,
-              damaged: 0,
-              missing: 0,
-              remaining: 4,
-              sources: [
-                { voucher: 'CST-2026-0002', type: 'تسليم مباشر', qty: 4, returns: [] }
-              ]
-            },
-            {
-              id: '2026-2',
-              name: 'كراسي تدريب',
-              category: 'أثاث',
-              unit: 'قطعة',
-              delivered: 14,
-              returnedGood: 5,
-              damaged: 1,
-              missing: 1,
-              remaining: 7,
-              sources: [
-                {
-                  voucher: 'CST-2026-0001',
-                  type: 'تسليم من طلب عهدة',
-                  qty: 8,
-                  returns: [
-                    { code: 'RTN-2026-0001', good: 3, damaged: 1, missing: 0 },
-                    { code: 'RTN-2026-0002', good: 2, damaged: 0, missing: 1 }
-                  ]
-                },
-                { voucher: 'CST-2026-0002', type: 'تسليم مباشر', qty: 6, returns: [] }
-              ]
-            }
-          ]
-        },
-        '2025': {
-          branch: 'فرع الندى التجريبي',
-          manager: 'سارة منصور',
-          items: [
-            {
-              id: '2025-1',
-              name: 'مكبر صوت متنقل',
-              category: 'أجهزة',
-              unit: 'قطعة',
-              delivered: 2,
-              returnedGood: 2,
-              damaged: 0,
-              missing: 0,
-              remaining: 0,
-              sources: [
-                {
-                  voucher: 'CST-2025-0014',
-                  type: 'تسليم مباشر',
-                  qty: 2,
-                  returns: [
-                    { code: 'RTN-2025-0009', good: 2, damaged: 0, missing: 0 }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
+      myCustody: {
+        year: '2026',
+        branch: 'فرع الندى التجريبي',
+        manager: 'سارة منصور',
+        items: [
+          {
+            id: '2026-1',
+            name: 'طاولات أنشطة',
+            category: 'أثاث',
+            unit: 'قطعة',
+            delivered: 4,
+            returnedGood: 0,
+            damaged: 0,
+            missing: 0,
+            remaining: 4,
+            sources: [
+              { voucher: 'CST-2026-0002', type: 'تسليم مباشر', qty: 4, returns: [] }
+            ]
+          },
+          {
+            id: '2026-2',
+            name: 'كراسي تدريب',
+            category: 'أثاث',
+            unit: 'قطعة',
+            delivered: 14,
+            returnedGood: 5,
+            damaged: 1,
+            missing: 1,
+            remaining: 7,
+            sources: [
+              {
+                voucher: 'CST-2026-0001',
+                type: 'تسليم من طلب عهدة',
+                qty: 8,
+                returns: [
+                  { code: 'RTN-2026-0001', good: 3, damaged: 1, missing: 0 },
+                  { code: 'RTN-2026-0002', good: 2, damaged: 0, missing: 1 }
+                ]
+              },
+              { voucher: 'CST-2026-0002', type: 'تسليم مباشر', qty: 6, returns: [] }
+            ]
+          }
+        ]
       },
 
       // سندات لورقة «جدول العهد فقط» والسجل
@@ -6290,8 +6287,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         { id: 7, name: 'جهاز عرض تجريبي', category: 'أجهزة', location: 'خزانة الأجهزة: رف ب', unit: 'قطعة', total: 4, issued: 1, condition: 'جديد', active: true },
         { id: 8, name: 'مكبر صوت متنقل', category: 'أجهزة', location: 'خزانة الأجهزة: رف أ', unit: 'قطعة', total: 6, issued: 2, condition: 'جديد', active: true },
         { id: 9, name: 'ألوان خشبية', category: 'أدوات مكتبية', location: 'دولاب القرطاسية: درج 3', unit: 'علبة', total: 50, issued: 20, condition: 'جديد', active: true },
-        { id: 10, name: 'مكعبات بناء', category: 'ألعاب ووسائل تعليمية', location: 'مستودع ب: رف 4', unit: 'مجموعة', total: 16, issued: 5, condition: 'جديد', active: true },
-        { id: 11, name: 'ساعة توقيت رياضية', category: 'مشتريات الفروع', location: 'خزانة المشتريات: رف 1', unit: 'قطعة', total: 3, issued: 3, condition: 'جديد', active: true }
+        { id: 10, name: 'مكعبات بناء', category: 'ألعاب ووسائل تعليمية', location: 'مستودع ب: رف 4', unit: 'مجموعة', total: 16, issued: 5, condition: 'جديد', active: true }
       ],
 
       // فروع النادي الخمسة في النموذج (لكل فرع مديره وحالته المختلفة)
@@ -6301,50 +6297,39 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           name: 'فرع الندى التجريبي',
           shortName: 'الندى',
           manager: 'سارة منصور',
-          managers: ['سارة منصور', 'خالد العتيبي'],
-          stats2026: { vouchers: 3, delivered: 21, awaitingManager: 0, returnedGood: 5, damaged: 1, missing: 3, remaining: 12, cleared: false },
-          stats2025: { vouchers: 2, delivered: 12, awaitingManager: 0, returnedGood: 12, damaged: 0, missing: 0, remaining: 0, cleared: true }
+          stats: { vouchers: 3, delivered: 21, awaitingManager: 0, returnedGood: 5, damaged: 1, missing: 3, remaining: 12, cleared: false }
         },
         {
           id: 'narjis',
           name: 'فرع النرجس التجريبي',
           shortName: 'النرجس',
           manager: 'نورة السبيعي',
-          managers: ['نورة السبيعي'],
-          stats2026: { vouchers: 2, delivered: 14, awaitingManager: 6, returnedGood: 0, damaged: 0, missing: 0, remaining: 14, cleared: false },
-          stats2025: { vouchers: 2, delivered: 10, awaitingManager: 0, returnedGood: 10, damaged: 0, missing: 0, remaining: 0, cleared: true }
+          stats: { vouchers: 2, delivered: 14, awaitingManager: 6, returnedGood: 0, damaged: 0, missing: 0, remaining: 14, cleared: false }
         },
         {
           id: 'malqa',
           name: 'فرع الملقا التجريبي',
           shortName: 'الملقا',
           manager: 'هند القحطاني',
-          managers: ['هند القحطاني'],
-          stats2026: { vouchers: 2, delivered: 10, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 10, cleared: false },
-          stats2025: { vouchers: 1, delivered: 8, awaitingManager: 0, returnedGood: 8, damaged: 0, missing: 0, remaining: 0, cleared: true }
+          stats: { vouchers: 2, delivered: 10, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 10, cleared: false }
         },
         {
           id: 'yasmin',
           name: 'فرع الياسمين التجريبي',
           shortName: 'الياسمين',
           manager: 'منى الدوسري',
-          managers: ['منى الدوسري'],
-          stats2026: { vouchers: 2, delivered: 12, awaitingManager: 0, returnedGood: 12, damaged: 0, missing: 0, remaining: 0, cleared: true },
-          stats2025: { vouchers: 2, delivered: 11, awaitingManager: 0, returnedGood: 11, damaged: 0, missing: 0, remaining: 0, cleared: true }
+          stats: { vouchers: 2, delivered: 12, awaitingManager: 0, returnedGood: 12, damaged: 0, missing: 0, remaining: 0, cleared: true }
         },
         {
           id: 'aqiq',
           name: 'فرع العقيق التجريبي',
           shortName: 'العقيق',
           manager: 'عبير الشهري',
-          managers: ['عبير الشهري'],
-          stats2026: { vouchers: 0, delivered: 0, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 0, cleared: false },
-          stats2025: { vouchers: 0, delivered: 0, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 0, cleared: false }
+          stats: { vouchers: 0, delivered: 0, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 0, cleared: false }
         }
       ],
       activeBranchId: 'nada',
       officerBranchFilter: 'all',
-      trackingYear: '2026',
       trackingSearch: '',
       trackingBranchFilter: 'all',
       trackingStageFilter: 'all',
@@ -6591,7 +6576,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             { id: 2, name: 'أقماع تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0002', qty: 5 }
           ],
           periodCreatingNew: false,
-          periodPrepareManager: 'سارة منصور',
           periodActiveVersion: 2,
           periodVersions: [
             {
@@ -6647,7 +6631,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             { id: 2, name: 'مكعبات بناء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0014', qty: 6 }
           ],
           periodCreatingNew: false,
-          periodPrepareManager: 'نورة السبيعي',
           periodActiveVersion: 1,
           periodVersions: [
             {
@@ -6681,7 +6664,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             { id: 2, name: 'سبورة بيضاء', sourceLabel: 'سند تسليم', ref: 'CST-2026-0012', qty: 4 }
           ],
           periodCreatingNew: false,
-          periodPrepareManager: 'هند القحطاني',
           periodActiveVersion: 1,
           periodVersions: [
             {
@@ -6719,7 +6701,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             { id: 2, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0006', qty: 5 }
           ],
           periodCreatingNew: false,
-          periodPrepareManager: 'منى الدوسري',
           periodActiveVersion: 1,
           periodVersions: [
             {
@@ -6756,7 +6737,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         aqiq: {
           baseHoldings: [],
           periodCreatingNew: false,
-          periodPrepareManager: 'عبير الشهري',
           periodActiveVersion: 0,
           periodVersions: [],
           periodDraftInputs: {},
@@ -6812,6 +6792,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     return getBranchById(getActiveBranchId());
   }
 
+  function getVisibleVouchers() {
+    return currentRoleIsOfficer() ? state.vouchers : state.vouchers.filter(v => v.branch === getActiveBranch().name);
+  }
+
+  function getVisibleStatements(wf) {
+    return currentRoleIsOfficer() ? wf.periodVersions : wf.periodVersions.filter(v => v.sentAt);
+  }
+
   function getWorkflow(branchId) {
     return state.branchWorkflows[branchId || getActiveBranchId()] || state.branchWorkflows.nada;
   }
@@ -6820,10 +6808,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     return state.purchases.filter(p => p.branchId === branchId && p.status === 'pending').length;
   }
 
-  function getBranchTrackingStats(branch, year) {
-    const base = year === '2025' ? branch.stats2025 : branch.stats2026;
+  function getBranchTrackingStats(branch) {
+    const base = branch.stats;
     const wf = state.branchWorkflows[branch.id];
-    const pendingPurchases = year === '2026' ? getBranchPendingPurchasesCount(branch.id) : 0;
+    const pendingPurchases = getBranchPendingPurchasesCount(branch.id);
 
     let vouchers = base.vouchers;
     let delivered = base.delivered;
@@ -6834,7 +6822,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     let remaining = base.remaining;
     let cleared = base.cleared;
 
-    if (year === '2026' && wf && wf.invPhase === 'saved' && vouchers > 0) {
+    if (wf && wf.invPhase === 'saved' && vouchers > 0) {
       const postedMissing = wf.invLines.reduce((s, ln) => s + Math.max(0, ln.recorded - Number(ln.postedQty ?? ln.officerQty ?? 0)), 0);
       if (postedMissing === 0 && awaitingManager === 0) {
         returnedGood = Math.max(returnedGood, delivered - damaged);
@@ -6914,7 +6902,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const allowAll = !!options.allowAll;
     const selectedId = allowAll ? state.officerBranchFilter : state.activeBranchId;
     const activeBr = selectedId === 'all' ? null : getBranchById(selectedId);
-    const activeStats = activeBr ? getBranchTrackingStats(activeBr, '2026') : null;
+    const activeStats = activeBr ? getBranchTrackingStats(activeBr) : null;
 
     const pills = [];
     if (allowAll) {
@@ -6925,7 +6913,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       `);
     }
     state.branches.forEach(br => {
-      const st = getBranchTrackingStats(br, '2026');
+      const st = getBranchTrackingStats(br);
       const isAct = selectedId === br.id;
       pills.push(`
         <button type="button" class="obb-pill" data-switch-officer-branch="${br.id}" data-branch-scope="${allowAll ? 'posting' : 'active'}" aria-pressed="${isAct}" title="${esc(br.name)} · ${esc(br.manager)}">
@@ -6983,23 +6971,17 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     return state.role === 'officer';
   }
 
-  function syncRoleForView(view) {
-    if (view === 'my' || view === 'purchases') {
-      state.role = 'manager';
-      state.periodRole = 'manager';
-      state.invRole = 'manager';
-    } else if (view === 'tracking' || view === 'posting') {
-      state.role = 'officer';
-      state.periodRole = 'officer';
-      state.invRole = 'officer';
-    }
+  function viewAllowed(view) {
+    const control = $$('#screen-switcher [data-view]').find(btn => btn.dataset.view === view);
+    const scope = control?.dataset.roleScope;
+    return Boolean(control && (!scope || scope === 'both' || scope === state.role));
   }
 
   function syncProtoRoleUI() {
     $$('[data-proto-role]', protoBar).forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.protoRole === state.role));
     });
-    $$('#proto-screens-group button[data-role-scope]').forEach(btn => {
+    $$('#screen-switcher button[data-role-scope]').forEach(btn => {
       const scope = btn.dataset.roleScope;
       btn.hidden = scope !== 'both' && scope !== state.role;
     });
@@ -7167,7 +7149,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   /* ==================== الشاشة 1: عهدي (1.6) ==================== */
   function renderMyScreen() {
     const todos = getTodoTasks();
-    const yrData = state.myCustodyByYear[state.myYear] || state.myCustodyByYear['2026'];
+    const yrData = state.myCustody;
     const totals = yrData.items.reduce((acc, it) => {
       acc.delivered += it.delivered;
       acc.returnedGood += it.returnedGood;
@@ -7387,12 +7369,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       tabBody = `
         <div class="card-toolbar">
           <div class="toolbar-group toolbar-year-row">
-            <label class="ctrl-label-inline" for="my-year-select">عام العمل</label>
-            <select id="my-year-select" class="ui-select" style="width:118px">
-              <option value="2026" ${state.myYear === '2026' ? 'selected' : ''}>2026</option>
-              <option value="2025" ${state.myYear === '2025' ? 'selected' : ''}>2025</option>
-            </select>
-            <button type="button" class="btn-calm" id="btn-my-year-apply">عرض</button>
             <button type="button" class="btn-pdf-outline" data-go-view="paper-statement">
               ${ICONS.printer}<span>طباعة<span class="hide-on-mob"> كشف العهدة</span></span>
             </button>
@@ -7402,13 +7378,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         <div class="meta-strip-wrap-mob" style="padding:12px 18px 0">
           <div class="mob-meta-summary">
             <div class="mob-meta-line1"><span>${esc(yrData.branch)} · ${esc(yrData.manager)}</span></div>
-            <div class="mob-meta-line2">عام ${bdi(state.myYear)} · إجمالي المتبقي لدي <span class="val-ok">${bdi(totals.remaining)}</span></div>
+            <div class="mob-meta-line2">عام ${bdi(state.myCustody.year)} · إجمالي المتبقي لدي <span class="val-ok">${bdi(totals.remaining)}</span></div>
           </div>
           <div class="meta-strip-card has-mob-summary" style="box-shadow:none">
             <div class="meta-strip-grid">
               <div class="meta-cell is-wide"><span class="meta-lbl">الفرع</span><span class="meta-val">${esc(yrData.branch)}</span></div>
               <div class="meta-cell"><span class="meta-lbl">مدير الفرع</span><span class="meta-val">${esc(yrData.manager)}</span></div>
-              <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi(state.myYear)}</span></div>
+              <div class="meta-cell"><span class="meta-lbl">عام العمل</span><span class="meta-val is-num">${bdi(state.myCustody.year)}</span></div>
               <div class="meta-cell is-highlight"><span class="meta-lbl">إجمالي المتبقي لدي</span><span class="meta-val is-accent">${bdi(totals.remaining)}</span></div>
             </div>
           </div>
@@ -7455,7 +7431,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       `;
     } else {
       // تبويب السجل
-      const vRows = state.vouchers.map(v => {
+      const vRows = getVisibleVouchers().map(v => {
         const qtySum = v.items.reduce((s, x) => s + x.qty, 0);
         return `
           <tr>
@@ -7469,7 +7445,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         `;
       }).join('');
 
-      const vCards = state.vouchers.map(v => {
+      const vCards = getVisibleVouchers().map(v => {
         const qtySum = v.items.reduce((s, x) => s + x.qty, 0);
         return `
           <article class="item-card">
@@ -7491,7 +7467,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         `;
       }).join('');
 
-      const vMobRows = state.vouchers.map(v => {
+      const vMobRows = getVisibleVouchers().map(v => {
         const qtySum = v.items.reduce((s, x) => s + x.qty, 0);
         return `
           <button type="button" class="m-list-btn" data-mob-sheet="voucher:${esc(v.code)}">
@@ -8204,7 +8180,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   /* ==================== الشاشة 3ب: متابعة الفروع — مسؤول العهد ==================== */
   function openBranchHubDialog(branchId, trigger) {
     const br = getBranchById(branchId);
-    const st = getBranchTrackingStats(br, state.trackingYear);
+    const st = getBranchTrackingStats(br);
     const wf = getWorkflow(br.id);
     const branchPurch = state.purchases.filter(p => p.branchId === br.id);
     const pendingPurch = branchPurch.filter(p => p.status === 'pending').length;
@@ -8226,7 +8202,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     $('#dlg-title').textContent = br.name;
     $('#dlg-body').innerHTML = `
       <div class="branch-hub-meta">
-        <span>مدير الفرع: <strong>${esc(br.manager)}</strong> · عام العمل ${bdi(state.trackingYear)}</span>
+        <span>مدير الفرع: <strong>${esc(br.manager)}</strong> · عام العمل ${bdi(state.myCustody.year)}</span>
         <span class="status-pill ${st.statusCls}">${esc(st.statusLabel)}</span>
       </div>
       <div class="branch-hub-grid">
@@ -8263,8 +8239,8 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   }
 
   function renderTrackingOfficerScreen() {
-    const year = state.trackingYear || '2026';
-    const allStats = state.branches.map(br => getBranchTrackingStats(br, year));
+    const year = state.myCustody.year;
+    const allStats = state.branches.map(br => getBranchTrackingStats(br));
     const countAck = allStats.filter(s => s.needsAck).length;
     const countEndReturn = allStats.filter(s => s.needsEndReturn).length;
     const countClearance = allStats.filter(s => s.needsClearance).length;
@@ -8434,10 +8410,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
               <select id="trk-branch-filter" class="ui-select hide-on-mob" style="width:176px" aria-label="تصفية حسب الفرع">
                 <option value="all" ${state.trackingBranchFilter === 'all' ? 'selected' : ''}>كل الفروع (${state.branches.length})</option>
                 ${state.branches.map(b => `<option value="${b.id}" ${state.trackingBranchFilter === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}
-              </select>
-              <select id="trk-year-select" class="ui-select hide-on-mob" style="width:118px" aria-label="عام العمل">
-                <option value="2026" ${year === '2026' ? 'selected' : ''}>عام 2026</option>
-                <option value="2025" ${year === '2025' ? 'selected' : ''}>عام 2025</option>
               </select>
             </div>
             <div class="m-chips-row mob-only-flex" role="group" aria-label="تصفية الفروع">
@@ -8662,10 +8634,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         <section class="section-card-clip mob-flat-wrap">
           <div class="card-toolbar">
             <div class="toolbar-group">
-              <label class="ctrl-label-inline" for="period-mgr-sel">مدير الفرع</label>
-              <select id="period-mgr-sel" class="ui-select" style="width:190px">
-                ${branch.managers.map(m => `<option value="${esc(m)}" ${wf.periodPrepareManager === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
-              </select>
               <button type="button" class="btn-primary" id="btn-period-prepare">إعداد الكشف</button>
             </div>
             <span class="toolbar-desc">معاينة الحيازة</span>
@@ -8673,7 +8641,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
           <div class="meta-strip-wrap-mob" style="padding:12px 18px 0">
             <div class="mob-meta-summary">
-              <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(wf.periodPrepareManager)}</span></div>
+              <div class="mob-meta-line1"><span>${esc(branch.name)} · ${esc(branch.manager)}</span></div>
               <div class="mob-meta-line2">عام ${bdi('2026')} · النسخة القادمة ${bdi(wf.periodVersions.length + 1)}</div>
             </div>
             <div class="meta-strip-card has-mob-summary" style="box-shadow:none">
@@ -9034,7 +9002,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     // شاشة مسؤول العهد — جرد نهاية الفترة
     if (isOfficer) {
       if (!wf.invLines.length) {
-        const st = getBranchTrackingStats(branch, '2026');
+        const st = getBranchTrackingStats(branch);
         screenRoot.innerHTML = `
           <div class="page-header">
             <div class="page-header-title">
@@ -9492,11 +9460,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     `;
   }
 
-  function officialPaperFooter() {
+  function officialPaperFooter(showSinglePage = true) {
     return `
       <footer class="pdf-footer">
         <span>شركة نوادي الأجيال · س.ت: ${bdi('1010805802')} · ${bdi('nawadiksa.net')}</span>
-        <span>تاريخ الطباعة: ${bdi('10-12-2026')} · صفحة ${bdi('1')} من ${bdi('1')}</span>
+        <span>تاريخ الطباعة: ${bdi('10-12-2026')}${showSinglePage ? ` · صفحة ${bdi('1')} من ${bdi('1')}` : ''}</span>
       </footer>
     `;
   }
@@ -9506,7 +9474,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const paper = $('#pdf-paper');
 
     if (state.view === 'paper-statement') {
-      const yrData = state.myCustodyByYear[state.myYear] || state.myCustodyByYear['2026'];
+      const yrData = state.myCustody;
       const totals = yrData.items.reduce((a, it) => {
         a.delivered += it.delivered;
         a.returnedGood += it.returnedGood;
@@ -9575,20 +9543,16 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       bar.innerHTML = `
         <div class="pdf-actions-left">
           <span class="pdf-hint">معاينة ورقة ${bdi('A4')} الرسمية: كشف عهدة مدير الفرع</span>
-          <select id="paper-stmt-year" class="ui-select" style="width:116px" aria-label="عام العمل">
-            <option value="2026" ${state.myYear === '2026' ? 'selected' : ''}>عام 2026</option>
-            <option value="2025" ${state.myYear === '2025' ? 'selected' : ''}>عام 2025</option>
-          </select>
         </div>
         <button type="button" class="btn-primary" id="btn-print-paper">${ICONS.printer}<span>طباعة الورقة</span></button>
       `;
 
       paper.innerHTML = `
-        ${officialPaperHeader('كشف العهدة', `${esc(yrData.branch)} · ${esc(yrData.manager)} · عام العمل ${bdi(state.myYear)}`)}
+        ${officialPaperHeader('كشف العهدة', `${esc(yrData.branch)} · ${esc(yrData.manager)} · عام العمل ${bdi(state.myCustody.year)}`)}
         <div class="pdf-meta-strip">
           <div class="pdf-meta-cell"><span>الفرع</span><b>${esc(yrData.branch)}</b></div>
           <div class="pdf-meta-cell"><span>مدير الفرع</span><b>${esc(yrData.manager)}</b></div>
-          <div class="pdf-meta-cell"><span>عام العمل</span><b class="is-num">${bdi(state.myYear)}</b></div>
+          <div class="pdf-meta-cell"><span>عام العمل</span><b class="is-num">${bdi(state.myCustody.year)}</b></div>
           <div class="pdf-meta-cell is-highlight"><span>إجمالي المتبقي</span><b class="is-num">${bdi(totals.remaining)}</b></div>
         </div>
 
@@ -9677,9 +9641,26 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     if (state.view === 'paper-warehouse') {
-      const allCats = Array.from(new Set(state.warehouseItems.map(it => it.category)));
+      const PURCH_CAT = 'مشتريات الفروع';
+      const baseWarehouseItems = state.warehouseItems.filter(it => it.category !== PURCH_CAT);
+
+      // سجل المشتريات مشترك مع شاشة مشتريات الفروع، ويستمر رصيد المستودع بين الأعوام.
+      const purchaseWarehouseItems = state.purchases.map(p => ({
+        name: p.itemName,
+        category: PURCH_CAT,
+        location: p.branch,
+        unit: 'قطعة',
+        total: Number(p.qty),
+        issued: Number(p.qty),
+        amount: Number(p.amount),
+        condition: p.condition === 'used' ? 'مستعمل' : 'جديد',
+        active: true
+      }));
+
+      const combinedWarehouseItems = [...baseWarehouseItems, ...purchaseWarehouseItems];
+      const allCats = Array.from(new Set(combinedWarehouseItems.map(it => it.category)));
       const selCat = state.paperWarehouseCat;
-      const filtered = selCat === 'all' ? state.warehouseItems : state.warehouseItems.filter(it => it.category === selCat);
+      const filtered = selCat === 'all' ? combinedWarehouseItems : combinedWarehouseItems.filter(it => it.category === selCat);
       const sumTotal = filtered.reduce((s, x) => s + x.total, 0);
       const sumIssued = filtered.reduce((s, x) => s + x.issued, 0);
       const sumAvail = sumTotal - sumIssued;
@@ -9696,28 +9677,45 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       `;
 
       const groups = selCat === 'all'
-        ? allCats.map(c => ({ title: c, items: state.warehouseItems.filter(it => it.category === c) }))
+        ? allCats.map(c => ({ title: c, items: combinedWarehouseItems.filter(it => it.category === c) }))
         : [{ title: selCat, items: filtered }];
 
       const groupsHtml = groups.map(g => {
         const gTot = g.items.reduce((s, x) => s + x.total, 0);
         const gIss = g.items.reduce((s, x) => s + x.issued, 0);
+        const showPurchMoney = g.title === PURCH_CAT;
+        const gAmount = showPurchMoney ? g.items.reduce((s, x) => s + Number(x.amount || 0), 0) : 0;
         return `
-          <div>
+          <div class="pdf-warehouse-group">
             <div class="pdf-sec-head">
               <h3 class="pdf-sec-title">${esc(g.title)}</h3>
               <span class="pdf-sec-count">عدد الأصناف: ${bdi(g.items.length)}</span>
             </div>
-            <div class="pdf-tbl-wrap"><table class="pdf-table">
+            <div class="pdf-tbl-wrap"><table class="pdf-table${showPurchMoney ? ' is-wh-purch' : ''}">
+              ${showPurchMoney ? `
+                <colgroup>
+                  <col style="width:4%">
+                  <col style="width:19%">
+                  <col style="width:17%">
+                  <col style="width:6%">
+                  <col style="width:7%">
+                  <col style="width:8%">
+                  <col style="width:8%">
+                  <col style="width:14%">
+                  <col style="width:7%">
+                  <col style="width:10%">
+                </colgroup>
+              ` : ''}
               <thead>
                 <tr>
-                  <th style="width:28px">#</th>
+                  <th${showPurchMoney ? '' : ' style="width:28px"'}>#</th>
                   <th class="ta-start">الصنف</th>
                   <th class="ta-start">مكان الحفظ</th>
                   <th>الوحدة</th>
                   <th>الإجمالي</th>
                   <th>لدى الفروع</th>
                   <th>بالمستودع</th>
+                  ${showPurchMoney ? '<th>مبلغ الشراء</th>' : ''}
                   <th>الحالة</th>
                   <th>نشط / معطل</th>
                 </tr>
@@ -9732,6 +9730,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
                     <td>${bdi(it.total)}</td>
                     <td class="${it.issued === 0 ? 'val-zero' : ''}">${bdi(it.issued)}</td>
                     <td class="${(it.total - it.issued) > 0 ? 'val-ok' : 'val-zero'}">${bdi(it.total - it.issued)}</td>
+                    ${showPurchMoney ? `<td><span class="money-val">${bdi(fmtMoney(it.amount))}<span class="money-unit">ريال</span></span></td>` : ''}
                     <td>${esc(it.condition)}</td>
                     <td>${it.active ? 'نشط' : 'معطل'}</td>
                   </tr>
@@ -9739,10 +9738,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
               </tbody>
               <tfoot>
                 <tr>
-                  <td class="ta-start" colspan="4">مجموع ${esc(g.title)}</td>
+                  <td class="ta-start" colspan="4">${showPurchMoney ? 'مجموع مبالغ المشتريات' : `مجموع ${esc(g.title)}`}</td>
                   <td>${bdi(gTot)}</td>
                   <td>${bdi(gIss)}</td>
-                  <td class="val-ok">${bdi(gTot - gIss)}</td>
+                  <td class="${(gTot - gIss) > 0 ? 'val-ok' : 'val-zero'}">${bdi(gTot - gIss)}</td>
+                  ${showPurchMoney ? `<td><span class="money-val">${bdi(fmtMoney(gAmount))}<span class="money-unit">ريال</span></span></td>` : ''}
                   <td colspan="2"></td>
                 </tr>
               </tfoot>
@@ -9761,15 +9761,21 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
           <div class="pdf-meta-cell"><span>المتبقي بالمستودع</span><b class="is-num" style="color:var(--green)">${bdi(sumAvail)}</b></div>
         </div>
         ${groupsHtml}
-        ${officialPaperFooter()}
+        ${officialPaperFooter(false)}
       `;
       return;
     }
 
     if (state.view === 'paper-period') {
-      const wfRaw = getWorkflow();
-      const wf = wfRaw.periodVersions.length ? wfRaw : state.branchWorkflows.nada;
-      const verObj = wf.periodVersions.find(v => v.version === state.paperPeriodVer) || wf.periodVersions[0];
+      const wf = getWorkflow();
+      const statements = getVisibleStatements(wf);
+      const verObj = statements.find(v => v.version === state.paperPeriodVer) || statements[0];
+      if (!verObj) {
+        bar.innerHTML = '<div class="pdf-actions-left"><span class="pdf-hint">ورقة A4: كشف نهاية الفترة</span></div>';
+        paper.innerHTML = officialPaperHeader('كشف نهاية الفترة', esc(getActiveBranch().name))
+          + '<div class="empty-state"><strong>لا يوجد كشف متاح لهذا الفرع حاليا</strong></div>';
+        return;
+      }
       const useInv = verObj.version === 1 && wf.invLines.length > 0;
       const lines = useInv
         ? wf.invLines.map(ln => {
@@ -9812,7 +9818,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         <div class="pdf-actions-left">
           <span class="pdf-hint">ورقة ${bdi('A4')}: كشف نهاية الفترة</span>
           <select id="paper-period-ver" class="ui-select" style="width:170px" aria-label="نسخة الكشف">
-            ${wf.periodVersions.map(v => `<option value="${v.version}" ${v.version === verObj.version ? 'selected' : ''}>النسخة ${v.version} (${v.status === 'matched' ? 'مطابقة' : v.status === 'sent' ? 'مرسلة' : 'مسودة'})</option>`).join('')}
+            ${statements.map(v => `<option value="${v.version}" ${v.version === verObj.version ? 'selected' : ''}>النسخة ${v.version} (${v.status === 'matched' ? 'مطابقة' : v.status === 'sent' ? 'مرسلة' : 'مسودة'})</option>`).join('')}
           </select>
         </div>
         <button type="button" class="btn-primary" id="btn-print-paper">${ICONS.printer}<span>طباعة الورقة</span></button>
@@ -9895,14 +9901,14 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     // الورقة الرابعة: جدول العهد فقط
-    const voucher = state.vouchers.find(v => v.code === state.paperVoucherCode) || state.vouchers[0];
+    const voucher = getVisibleVouchers().find(v => v.code === state.paperVoucherCode) || getVisibleVouchers()[0];
     const sumQty = voucher.items.reduce((s, x) => s + x.qty, 0);
 
     bar.innerHTML = `
       <div class="pdf-actions-left">
         <span class="pdf-hint">ورقة ${bdi('A4')}: جدول العهد فقط (الجدول وتعريف الفرع والسند)</span>
         <select id="paper-voucher-sel" class="ui-select" style="width:170px" aria-label="اختيار السند">
-          ${state.vouchers.map(v => `<option value="${esc(v.code)}" ${v.code === voucher.code ? 'selected' : ''}>${esc(v.code)}</option>`).join('')}
+          ${getVisibleVouchers().map(v => `<option value="${esc(v.code)}" ${v.code === voucher.code ? 'selected' : ''}>${esc(v.code)}</option>`).join('')}
         </select>
       </div>
       <button type="button" class="btn-primary" id="btn-print-paper">${ICONS.printer}<span>طباعة الورقة</span></button>
@@ -10090,18 +10096,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       tools.append(print);
     }
 
-    // عام العمل في رأس شاشة متابعة الفروع على الجوال
-    if (state.view === 'tracking') {
-      const trkYear = $('#trk-year-select', screenRoot);
-      if (trkYear) {
-        trkYear.classList.remove('hide-on-mob');
-        trkYear.classList.add('r9-year');
-        trkYear.style.removeProperty('width');
-        trkYear.setAttribute('aria-label', `عام العمل ${trkYear.value}`);
-        tools.prepend(trkYear);
-      }
-    }
-
     const meta = $('.mob-meta-summary', screenRoot);
     const stepper = $('.stepper-card', screenRoot);
     const versionList = $('.subswitch-right .version-pills', screenRoot);
@@ -10173,15 +10167,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       context.append(summary);
       stepper.hidden = true;
 
-      const year = $('#my-year-select');
-      if (year) {
-        year.classList.add('r9-year');
-        year.style.removeProperty('width');
-        year.setAttribute('aria-label', `عام العمل ${year.value}`);
-        tools.prepend(year);
-        $('.toolbar-year-row', screenRoot).closest('.card-toolbar').hidden = true;
-        $('.mob-meta-line2', context).hidden = true;
-      }
+      if (print?.classList.contains('r9-icon')) $('.toolbar-year-row', screenRoot).closest('.card-toolbar').hidden = true;
     }
 
     if (versionList) {
@@ -10331,7 +10317,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         `);
       }
       state.branches.forEach(br => {
-        const st = getBranchTrackingStats(br, '2026');
+        const st = getBranchTrackingStats(br);
         const isAct = currentSel === br.id;
         const shortBadge = st.statusKey === 'pending_purchases'
           ? `مشتريات ${bdi(st.pendingPurchases)}`
@@ -10390,7 +10376,11 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
   }
 
   function render() {
+    if (!viewAllowed(state.view)) state.view = state.role === 'officer' ? 'tracking' : 'my';
+    state.periodRole = state.role;
+    state.invRole = state.role;
     const isPaper = state.view.startsWith('paper-');
+    if (!isPaper) $('#pdf-paper').replaceChildren();
     if (isMobSheetOpen() && $('#mob-sheet').classList.contains('r9-calendar-sheet') &&
         (!state.openCalId || isPaper)) closeMobSheet(false);
     deviceFrame.hidden = isPaper;
@@ -10493,7 +10483,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     if (kind === 'my-item') {
       const id = parts[1];
-      const yrData = state.myCustodyByYear[state.myYear] || state.myCustodyByYear['2026'];
+      const yrData = state.myCustody;
       const it = yrData.items.find(x => x.id === id);
       if (!it) return;
       const calcRem = s => {
@@ -10574,7 +10564,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     if (kind === 'voucher') {
       const code = parts.slice(1).join(':');
-      const v = state.vouchers.find(x => x.code === code);
+      const v = getVisibleVouchers().find(x => x.code === code);
       if (!v) return;
       const qtySum = v.items.reduce((s, x) => s + x.qty, 0);
       openMobSheet({
@@ -10632,7 +10622,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
 
     if (kind === 'branch-hub') {
       const br = getBranchById(parts[1]);
-      const st = getBranchTrackingStats(br, state.trackingYear);
+      const st = getBranchTrackingStats(br);
       const wf = getWorkflow(br.id);
       const branchPurch = state.purchases.filter(p => p.branchId === br.id);
       const pendingPurch = branchPurch.filter(p => p.status === 'pending').length;
@@ -10649,7 +10639,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
             : 'جاهز للجرد';
       openMobSheet({
         title: br.name,
-        sub: `${br.manager} · عام العمل ${state.trackingYear}`,
+        sub: `${br.manager} · عام العمل ${state.myCustody.year}`,
         trigger,
         bodyHtml: `
           <div class="m-kv-list" style="margin-bottom:12px">
@@ -10921,14 +10911,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
     const btn = e.target.closest('button[data-view]');
-    if (!btn) return;
+    if (!btn || !viewAllowed(btn.dataset.view)) return;
     closeMobSheet(false);
     closeConfirmDialog(false);
     state.openCalId = null;
     closeTopDropdowns();
     admShell.classList.remove('drawer-open');
     state.view = btn.dataset.view;
-    syncRoleForView(state.view);
     render();
     scrollToPageTop();
   });
@@ -11051,7 +11040,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
-    if (e.target.closest('#btn-toggle-money-perm') || e.target.closest('[data-toggle-money-perm]')) {
+    if (state.role === 'manager' && state.view === 'purchases' && e.target.closest('#btn-toggle-money-perm, [data-toggle-money-perm]')) {
       state.managerCanViewMoney = !state.managerCanViewMoney;
       render();
       showToast(state.managerCanViewMoney ? 'تم تفعيل صلاحية عرض المبالغ لمدير الفرع' : 'تم إخفاء المبالغ والمجموع لمدير الفرع');
@@ -11059,7 +11048,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     const switchBranchBtn = e.target.closest('[data-switch-officer-branch]');
-    if (switchBranchBtn) {
+    if (switchBranchBtn && currentRoleIsOfficer()) {
       const nextId = switchBranchBtn.dataset.switchOfficerBranch;
       const scope = switchBranchBtn.dataset.branchScope;
       if (switchBranchBtn.closest('#mob-sheet')) closeMobSheet(false);
@@ -11076,7 +11065,7 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     const openBranchViewBtn = e.target.closest('[data-open-branch-view]');
-    if (openBranchViewBtn) {
+    if (openBranchViewBtn && currentRoleIsOfficer()) {
       const [targetView, targetBranchId] = openBranchViewBtn.dataset.openBranchView.split(':');
       closeConfirmDialog(false);
       closeMobSheet(false);
@@ -11212,10 +11201,10 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     const goBtn = e.target.closest('[data-go-view]');
     if (goBtn) {
       e.preventDefault();
+      if (!viewAllowed(goBtn.dataset.goView)) return;
       if (mobileLayout && goBtn.closest('#mob-sheet')) closeMobSheet(false);
       admShell.classList.remove('drawer-open');
       state.view = goBtn.dataset.goView;
-      syncRoleForView(state.view);
       if (state.view === 'purchases') state.purchaseMode = 'list';
       if (state.view === 'posting') state.postingMode = 'list';
       render();
@@ -11249,16 +11238,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
         state.myExpanded[id] = !state.myExpanded[id];
         render();
       });
-      return;
-    }
-
-    if (e.target.closest('#btn-my-year-apply')) {
-      const sel = $('#my-year-select');
-      if (sel) {
-        state.myYear = sel.value;
-        render();
-        showToast('تم عرض عهد عام العمل ' + state.myYear);
-      }
       return;
     }
 
@@ -11457,15 +11436,13 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     if (e.target.closest('#btn-period-prepare')) {
       const br = getActiveBranch();
       const wf = getWorkflow(br.id);
-      const mgrSel = $('#period-mgr-sel');
-      const mgrName = mgrSel ? mgrSel.value : br.manager;
       const nextNum = wf.periodVersions.length + 1;
       const lines = getCurrentBranchHoldings(br.id).map(h => ({ ...h, managerQty: '', managerNote: '' }));
       wf.periodVersions.push({
         version: nextNum,
         status: 'draft',
         branch: br.name,
-        manager: mgrName,
+        manager: br.manager,
         year: '2026',
         preparedAt: '2026-12-10',
         sentAt: '',
@@ -11770,11 +11747,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       else $(`#screen-switcher [data-view="${key}"]`).click();
       return;
     }
-    if (mobileLayout && t.id === 'my-year-select') {
-      $('#btn-my-year-apply').click();
-      $('#my-year-select')?.focus({ preventScroll: true });
-      return;
-    }
 
     if (t.id === 'trk-branch-filter') {
       state.trackingBranchFilter = t.value;
@@ -11782,12 +11754,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
-    if (t.id === 'trk-year-select') {
-      state.trackingYear = t.value;
-      render();
-      showToast('تم عرض متابعة الفروع لعام العمل ' + state.trackingYear);
-      return;
-    }
 
     if (t.id === 'purch-status-filter') {
       state.purchaseStatusFilter = t.value;
@@ -11819,10 +11785,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
       return;
     }
 
-    if (t.id === 'period-mgr-sel') {
-      getWorkflow().periodPrepareManager = t.value;
-      return;
-    }
 
     if (t.dataset.mgrReason) {
       const wf = getWorkflow();
@@ -11851,11 +11813,6 @@ body:has(.r9-mobile:not([hidden])) .live-toast {
     }
 
     // مبدلات أوراق A4
-    if (t.id === 'paper-stmt-year') {
-      state.myYear = t.value;
-      renderPaperView();
-      return;
-    }
     if (t.id === 'paper-wh-cat') {
       state.paperWarehouseCat = t.value;
       renderPaperView();
