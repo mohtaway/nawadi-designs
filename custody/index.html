@@ -6126,6 +6126,100 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
   .pdf-table :is(td,th) { overflow-wrap:anywhere; white-space:normal; }
 }
 
+.custody-toolbar { margin-block-end: 12px; }
+.custody-record { padding: 16px; border-bottom: 1px solid #e2e8f0; }
+.custody-record:last-child { border-bottom: 0; }
+.custody-record-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--navy); }
+.custody-result-line { margin-block-start: 12px; border-block-start: 1px solid #e2e8f0; padding-block-start: 12px; }
+.custody-record .m-kv-row { padding-inline: 0; }
+.custody-record .m-kv-val { text-align: end; }
+.custody-record .btn-row { margin-block-start: 8px; }
+.custody-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 12px; }
+.custody-actions p { margin: 0; }
+.custody-review-foot { padding: 12px 16px; margin: 0; border: 1px solid #e2e8f0; border-radius: 12px; background: white; }
+.custody-suggestions { grid-column: 1 / -1; border: 1px solid #e2e8f0; border-radius: 8px; background: white; }
+.custody-suggestions :is(.m-list-btn) { min-height: 44px; }
+.custody-suggestions button:last-child { border-bottom: 0; }
+.custody-list-link { display: flex; align-items: center; justify-content: space-between; }
+.custody-list-link small { display: block; }
+.custody-list-link svg { width: 16px; }
+.custody-form, .custody-form .form-field { min-width: 0; }
+.custody-form .form-field small { color: #526075; font-weight: 400; }
+.custody-form .ui-input, .custody-form .ui-select { width: 100%; min-width: 0; }
+.custody-form input[type=number] { appearance: textfield; }
+.custody-form input::-webkit-inner-spin-button { appearance: none; }
+.custody-form .journey-request-line { grid-template-columns: minmax(0,1fr) minmax(0,2fr) minmax(72px,.6fr) auto; }
+.custody-remove-line { min-width: 44px; min-height: 44px; display: grid; place-items: center; font-size: 20px; padding: 0; }
+.custody-remove-line svg { width: 16px; }
+.journey-request-line:only-child .custody-remove-line { visibility: hidden; }
+.custody-links { margin-block-start: 12px; }
+.custody-links summary { color: var(--navy); cursor: pointer; font-weight: 700; }
+.custody-sources { color: #526075; display: flex; flex-wrap: wrap; gap: 4px 16px; padding-block-start: 4px; }
+.custody-review-table { width: 100%; border-collapse: collapse; }
+.custody-review-table thead { background: var(--navy); color: white; }
+.custody-review-table :is(thead th, tbody th, td) {
+  padding: 10px 8px; text-align: center; vertical-align: middle; border-block-end: 1px solid #e2e8f0;
+}
+.custody-review-table :is(thead th:first-child, .custody-review-item) { text-align: start; }
+.custody-review-table tbody th { font-weight: 400; padding-inline-start: 16px; }
+.custody-review-table tbody tr:last-child :is(th, td) { border-block-end: 0; }
+.custody-review-label { display: none; }
+.custody-review-sources { display: block; color: #526075; font-size: 13px; }
+.custody-stock-link { margin-block-start: 8px; max-width: 28rem; }
+.custody-strip { padding: 10px 12px; gap: 12px; }
+.custody-strip .trk-cycle-item { flex: 1 1 auto; white-space: normal; }
+.custody-strip small { display: block; color: #526075; font-size: 13px; }
+.custody-readiness { display: block; font-size: 13px; line-height: 1.45; color: #526075; text-wrap: pretty; }
+.custody-clearance-action { white-space: nowrap; min-height: 40px; }
+.trk-tbl .custody-tracking-status { padding-inline: 8px; }
+.custody-tracking-status .trk-status-cell {
+  display: grid; grid-template-columns: minmax(0, 1fr) 14px;
+  justify-items: center; align-items: center; width: 100%; gap: 4px 6px;
+}
+.custody-tracking-status .trk-status-cell > :not(.trk-open-chev) { grid-column: 1; }
+.custody-tracking-status .trk-open-chev { grid-column: 2; grid-row: 1 / span 2; }
+.custody-tracking-status .custody-clearance-action { padding-inline: 6px; font-size: 12px; }
+.branch-hub-actions > .custody-clearance-action { grid-column: 1 / -1; justify-content: center; }
+.branch-hub-actions > .custody-readiness { grid-column: 1 / -1; }
+.branch-hub-actions > .branch-hub-act:hover:not(:focus-visible) {
+  border-color: var(--field-border); background: var(--white);
+}
+.custody-ready-row { gap: 8px; }
+.custody-source-ref { display: block; color: #526075; font-size: .85em; }
+.custody-inventory-table th, .custody-inventory-table td { text-align: center; }
+@media (max-width: 767px) {
+  .custody-form .journey-request-line { grid-template-columns: minmax(0,1fr) 68px 44px; }
+  .custody-form .journey-request-line label:first-child { grid-column: 1 / -1; }
+  .custody-form .ui-input, .custody-form .ui-select { font-size: 16px; min-height: 44px; }
+  .custody-form .journey-request-line + .journey-request-line { border-block-start: 1px solid #e2e8f0; padding-block-start: 12px; }
+  .custody-actions > button, .custody-toolbar button, .custody-record .btn-row { min-height: 44px; font-size: 15px; }
+  .custody-actions > .btn-primary { flex: 1 0 100%; order: -1; }
+  .custody-review-foot { position: sticky; inset-block-end: 0; z-index: 2; box-shadow: 0 -4px 16px #1a3a5c12; }
+  .custody-review-foot p { font-size: 13px; }
+  .custody-sources { font-size: 13px; }
+  .custody-links summary { min-height: 36px; align-content: center; }
+  .custody-stock-link select { min-height: 44px; font-size: 16px; }
+  .custody-strip { display: none; }
+  .custody-review-table, .custody-review-table tbody { display: block; }
+  .custody-review-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .custody-review-table tbody tr {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 4px; align-items: end; padding: 12px; border-block-end: 1px solid #e2e8f0;
+  }
+  .custody-review-table tbody tr:last-child { border-block-end: 0; }
+  .custody-review-table tbody :is(th, td) { border: 0; padding: 0; }
+  .custody-review-item { grid-column: 1 / -1; font-size: 16px; }
+  .custody-review-label { display: block; font-size: 12px; line-height: 1.35; color: #526075; }
+  .custody-review-value { font-weight: 700; }
+  .custody-review-status { grid-column: 1 / -1; justify-self: start; }
+  .custody-clearance-action { min-height: 44px; }
+  .custody-mobile-issue { display: flex; align-items: center; justify-content: flex-end; padding: 4px 16px 12px; }
+  .custody-mobile-issue > * { width: 10rem; text-align: center; justify-content: center; }
+  .custody-mobile-issue > button { min-height: 44px; }
+  .custody-result-line .btn-row { margin-inline-end: 4px; }
+}
 </style>
 </head>
 <body>
@@ -6148,10 +6242,6 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       <button type="button" class="journey-toggle" id="guide-toggle" aria-expanded="true" aria-controls="guide-content">إخفاء الدليل</button>
     </div>
     <div id="guide-content">
-      <div class="journey-tabs" role="group" aria-label="مسارات التجربة">
-        <button class="btn-row" type="button" data-guide="purchases">طريقة المشتريات</button>
-        <button class="btn-row" type="button" data-guide="custody">سير العهدة</button>
-      </div>
       <div class="journey-step-scroll"><ol id="journey-steps"></ol></div>
       <div class="journey-step-help" id="journey-help"></div>
     </div>
@@ -6432,7 +6522,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           manager: 'سارة منصور',
           year: '2026',
           sourceType: 'تسليم من طلب عهدة',
-          status: 'مقر بالاستلام',
+          status: 'تم تأكيد الاستلام',
           items: [
             { name: 'كراسي تدريب', category: 'أثاث', unit: 'قطعة', qty: 8, condition: 'جديدة', notes: 'لقاعة التدريب الرئيسية' },
             { name: 'ألوان خشبية', category: 'أدوات مكتبية', unit: 'علبة', qty: 20, condition: 'جديدة', notes: 'لأنشطة الفنون الأسبوعية' },
@@ -6446,7 +6536,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           manager: 'سارة منصور',
           year: '2026',
           sourceType: 'تسليم مباشر',
-          status: 'مقر بالاستلام',
+          status: 'تم تأكيد الاستلام',
           items: [
             { name: 'طاولات أنشطة', category: 'أثاث', unit: 'قطعة', qty: 4, condition: 'جديدة', notes: 'لقاعة الأنشطة' },
             { name: 'كراسي تدريب', category: 'أثاث', unit: 'قطعة', qty: 6, condition: 'مستعملة', notes: 'إضافة تكميلية' },
@@ -6463,7 +6553,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         { id: 3, name: 'حصائر تمرين', category: 'أثاث', location: 'مستودع أ: رف 5', unit: 'قطعة', total: 20, issued: 5, condition: 'مستعمل', active: true },
         { id: 4, name: 'طاولات أنشطة', category: 'أثاث', location: 'مستودع أ: منطقة 1', unit: 'قطعة', total: 12, issued: 4, condition: 'جديد', active: true },
         { id: 5, name: 'أقماع تدريب', category: 'أدوات رياضية', location: 'خزانة الرياضة: رف 1', unit: 'قطعة', total: 40, issued: 12, condition: 'جديد', active: true },
-        { id: 6, name: 'كرات سلة', category: 'أدوات رياضية', location: 'خزانة الرياضة: رف 2', unit: 'قطعة', total: 18, issued: 6, condition: 'جديد', active: true },
+        { id: 6, name: 'كرات سلة', category: 'أدوات رياضية', location: 'خزانة الرياضة: رف 2', unit: 'قطعة', total: 9, issued: 6, condition: 'جديد', active: true },
         { id: 7, name: 'جهاز عرض تجريبي', category: 'أجهزة', location: 'خزانة الأجهزة: رف ب', unit: 'قطعة', total: 4, issued: 1, condition: 'جديد', active: true },
         { id: 8, name: 'مكبر صوت متنقل', category: 'أجهزة', location: 'خزانة الأجهزة: رف أ', unit: 'قطعة', total: 6, issued: 2, condition: 'جديد', active: true },
         { id: 9, name: 'ألوان خشبية', category: 'أدوات مكتبية', location: 'دولاب القرطاسية: درج 3', unit: 'علبة', total: 50, issued: 20, condition: 'جديد', active: true },
@@ -6477,7 +6567,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           name: 'فرع الندى التجريبي',
           shortName: 'الندى',
           manager: 'سارة منصور',
-          stats: { vouchers: 3, delivered: 21, awaitingManager: 0, returnedGood: 5, damaged: 1, missing: 0, remaining: 15, cleared: false }
+          stats: { vouchers: 3, delivered: 19, awaitingManager: 0, returnedGood: 5, damaged: 1, missing: 0, remaining: 13, cleared: false }
         },
         {
           id: 'narjis',
@@ -6498,7 +6588,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           name: 'فرع الياسمين التجريبي',
           shortName: 'الياسمين',
           manager: 'منى الدوسري',
-          stats: { vouchers: 2, delivered: 12, awaitingManager: 0, returnedGood: 12, damaged: 0, missing: 0, remaining: 0, cleared: true }
+          stats: { vouchers: 2, delivered: 12, awaitingManager: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 0, cleared: true }
         },
         {
           id: 'aqiq',
@@ -6697,6 +6787,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           date: '2026-11-26',
           year: '2026',
           qty: 1,
+          clearedQty: 1,
           condition: 'new',
           place: 'متجر الصوتيات',
           amount: 520.00,
@@ -6714,6 +6805,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           date: '2026-11-22',
           year: '2026',
           qty: 4,
+          clearedQty: 4,
           condition: 'new',
           place: 'معرض التجهيزات',
           amount: 380.00,
@@ -6832,7 +6924,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           invErrors: {},
           invMgrErrors: {},
           invManagerSubmitted: false,
-          invEmptyReason: 'لا يزال سند التسليم CST-2026-0014 (6 قطع) بانتظار إقرار مدير الفرع نورة السبيعي قبل بدء جرد نهاية الفترة.'
+          invEmptyReason: 'لا يزال سند التسليم CST-2026-0014 (6 قطع) بانتظار تأكيد مدير الفرع بالاستلام قبل بدء جرد نهاية الفترة.'
         },
         malqa: {
           baseHoldings: [
@@ -6871,8 +6963,8 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         },
         yasmin: {
           baseHoldings: [
-            { id: 1, name: 'ألوان خشبية', sourceLabel: 'سند تسليم', ref: 'CST-2026-0004', qty: 7 },
-            { id: 2, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0006', qty: 5 }
+            { id: 1, name: 'ألوان خشبية', sourceLabel: 'سند تسليم', ref: 'CST-2026-0004', qty: 0 },
+            { id: 2, name: 'كراسي تدريب', sourceLabel: 'سند تسليم', ref: 'CST-2026-0006', qty: 0 }
           ],
           periodVersions: [
             {
@@ -6918,7 +7010,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           invErrors: {},
           invMgrErrors: {},
           invManagerSubmitted: false,
-          invEmptyReason: 'لا توجد عهد مسجلة على فرع العقيق التجريبي حتى الآن.'
+          invEmptyReason: 'لا توجد عهد مسجلة على فرع العقيق التجريبي.'
         }
       },
 
@@ -6933,7 +7025,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     };
   }
 
-  const storageKey = 'nawadi-custody-journey-25';
+  const storageKey = 'nawadi-custody-dec15-v2';
   let state = loadJourney();
   let lastTriggerEl = null;
 
@@ -6983,7 +7075,8 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
   }
 
   function getBranchPendingPurchasesCount(branchId) {
-    return state.purchases.filter(p => p.branchId === branchId && p.status === 'pending').length;
+    return state.purchases.filter(p => p.branchId === branchId && p.status === 'pending').length +
+      state.orderPurchases.filter(p => p.branchId === branchId && p.status !== 'issued').length;
   }
 
   function getBranchTrackingStats(branch) {
@@ -7008,7 +7101,9 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       .reduce((sum,ln) => sum + (computeInvRow(ln).missing || 0),0);
     const missing = base.missing + differences.filter(ln => ln.reason !== 'damaged')
       .reduce((sum,ln) => sum + (computeInvRow(ln).missing || 0),0);
-    const remaining = cleared ? 0 : Math.max(0, delivered - returnedGood - damaged - missing);
+    const remaining = cleared ? 0 : wf.invPhase === 'saved'
+      ? getCurrentBranchHoldings(branch.id).reduce((total,line) => total + line.qty, 0)
+      : Math.max(0, delivered - returnedGood - damaged - missing);
 
     const needsAck = awaitingManager > 0;
     const needsEndReturn = delivered > 0 && !cleared && !needsAck && remaining > 0;
@@ -7131,52 +7226,54 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     rolePill.textContent = isOfficer ? 'مسؤول العهد' : 'مدير فرع';
 
     const sb = $('#sidebar-nav');
+    const view = state.view.startsWith('paper-') ? state.lastScreen : state.view;
+    const currentPage = isOfficer
+      ? ({holdings:'tracking', period:'tracking', inventory:'tracking', handover:'vouchers'}[view] || view)
+      : ({period:'my', inventory:'my', handover:'requests'}[view] || view);
+    const menuClass = key => currentPage === key ? 'is-active' : '';
+    const menuCurrent = key => currentPage === key ? 'aria-current="page"' : '';
     if (isOfficer) {
-      const isPurchasesActive = state.view === 'posting';
-      const isTrackingActive = ['tracking','holdings','period','inventory'].includes(state.view);
-      const totalPendingPurch = state.purchases.filter(p => p.status === 'pending').length;
+      const totalPendingPurch = state.branches.reduce((sum,branch) => sum + getBranchPendingPurchasesCount(branch.id), 0);
       sb.innerHTML = `
         <div class="sb-item">
           <button type="button" class="sb-link" data-nav-toast="لوحة التحكم">${ICONS.home}<span>لوحة التحكم</span></button>
         </div>
         <div class="sb-group-label">العهد والمستودع</div>
         <div class="sb-item">
-          <button type="button" class="sb-link ${isPurchasesActive ? 'is-active' : ''}" data-go-view="posting">
+          <button type="button" class="sb-link ${menuClass('posting')}" ${menuCurrent('posting')} data-go-view="posting">
             ${ICONS.bag}<span>مشتريات الفرع</span>
             ${totalPendingPurch ? `<span class="sb-badge">${bdi(totalPendingPurch)}</span>` : ''}
           </button>
         </div>
         <div class="sb-item is-open">
-          <button type="button" class="sb-link ${isTrackingActive ? 'is-active' : ''}" data-go-view="tracking">${ICONS.box}<span>العهد والمستودع</span>${ICONS.chev}</button>
+          <button type="button" class="sb-link" data-go-view="tracking">${ICONS.box}<span>العهد والمستودع</span>${ICONS.chev}</button>
           <ul class="sb-sub">
-            <li><button type="button" class="sb-sub-link" data-go-view="warehouse">جرد المستودع</button></li>
-            <li><button type="button" class="sb-sub-link" data-go-view="reviews">طلبات الفروع</button></li>
-            <li><button type="button" class="sb-sub-link" data-go-view="vouchers">سندات التسليم</button></li>
-            <li><button type="button" class="sb-sub-link ${isTrackingActive ? 'is-active' : ''}" data-go-view="tracking">متابعة الفروع</button></li>
-            <li><button type="button" class="sb-sub-link ${state.view === 'clearance' ? 'is-active' : ''}" data-go-view="clearance">إخلاء طرف</button></li>
+            <li><button type="button" class="sb-sub-link ${menuClass('warehouse')}" ${menuCurrent('warehouse')} data-go-view="warehouse">جرد المستودع</button></li>
+            <li><button type="button" class="sb-sub-link ${menuClass('reviews')}" ${menuCurrent('reviews')} data-go-view="reviews">طلبات الفروع</button></li>
+            <li><button type="button" class="sb-sub-link ${menuClass('vouchers')}" ${menuCurrent('vouchers')} data-go-view="vouchers">سندات التسليم</button></li>
+            <li><button type="button" class="sb-sub-link ${menuClass('tracking')}" ${menuCurrent('tracking')} data-go-view="tracking">متابعة الفروع</button></li>
+            <li><button type="button" class="sb-sub-link ${menuClass('clearance')}" ${menuCurrent('clearance')} data-go-view="clearance">إخلاء طرف</button></li>
             <li><button type="button" class="sb-sub-link" data-nav-toast="الإعدادات">الإعدادات</button></li>
           </ul>
         </div>
       `;
     } else {
-      const isMyActive = state.view === 'my' || state.view === 'period' || state.view === 'inventory';
-      const isPurchActive = state.view === 'purchases';
       sb.innerHTML = `
         <div class="sb-item">
           <button type="button" class="sb-link" data-nav-toast="لوحة التحكم">${ICONS.home}<span>لوحة التحكم</span></button>
         </div>
         <div class="sb-group-label">العهد والمستودع</div>
         <div class="sb-item">
-          <button type="button" class="sb-link ${isMyActive ? 'is-active' : ''}" data-go-view="my">
+          <button type="button" class="sb-link ${menuClass('my')}" ${menuCurrent('my')} data-go-view="my">
             ${ICONS.checkDoc}<span>عهدي</span>
             ${todos.length ? `<span class="sb-badge">${bdi(todos.length)}</span>` : ''}
           </button>
         </div>
         <div class="sb-item">
-          <button type="button" class="sb-link" data-go-view="requests">${ICONS.list}<span>طلبات عهدة الفرع</span></button>
+          <button type="button" class="sb-link ${menuClass('requests')}" ${menuCurrent('requests')} data-go-view="requests">${ICONS.list}<span>طلبات عهدة الفرع</span></button>
         </div>
         <div class="sb-item">
-          <button type="button" class="sb-link ${isPurchActive ? 'is-active' : ''}" data-go-view="purchases">${ICONS.bag}<span>مشتريات الفرع</span></button>
+          <button type="button" class="sb-link ${menuClass('purchases')}" ${menuCurrent('purchases')} data-go-view="purchases">${ICONS.bag}<span>مشتريات الفرع</span></button>
         </div>
       `;
     }
@@ -7244,17 +7341,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       return acc;
     }, { delivered: 0, returnedGood: 0, damaged: 0, missing: 0, remaining: 0 });
 
-    const step3Done = getWorkflow().invPhase === 'saved';
-    const stepperHtml = `
-      <section class="stepper-card" aria-label="مراحل دورة العهد">
-        <ol class="stepper-list">
-          <li class="step-node is-done"><span class="step-num">${ICONS.check}</span><span class="step-label">تسليم</span></li>
-          <li class="step-node is-done"><span class="step-num">${ICONS.check}</span><span class="step-label">إقرار المدير</span></li>
-          <li class="step-node ${step3Done ? 'is-done' : 'is-active'}"><span class="step-num">${step3Done ? ICONS.check : bdi(3)}</span><span class="step-label">استلام نهاية الفترة</span></li>
-          <li class="step-node ${step3Done ? 'is-active' : ''}"><span class="step-num">${bdi(4)}</span><span class="step-label">إخلاء الطرف</span></li>
-        </ol>
-      </section>
-    `;
+    const stepperHtml = custodyStrip();
 
     let tabBody = '';
 
@@ -7265,7 +7352,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           <div class="empty-state">
             ${ICONS.inbox}
             <strong>لا توجد مهام مطلوبة منك حاليا</strong>
-            <p>تظهر هنا السندات بانتظار الإقرار، وكشف نهاية الفترة، وطلبات استكمال النقص عند إرسالها من مسؤول العهد.</p>
+            <p>تظهر هنا السندات بانتظار تأكيد الاستلام، وكشف نهاية الفترة، وطلبات استكمال النقص عند إرسالها من مسؤول العهد.</p>
           </div>
         `;
       } else {
@@ -8268,7 +8355,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     const br = getBranchById(branchId);
     const st = getBranchTrackingStats(br);
     const branchPurch = state.purchases.filter(p => p.branchId === br.id);
-    const pendingPurch = branchPurch.filter(p => p.status === 'pending').length;
+    const pendingPurch = getBranchPendingPurchasesCount(br.id);
 
     const overlay = $('#dlg-overlay');
     const dlg = $('#dlg-confirm');
@@ -8282,7 +8369,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       <div class="branch-hub-grid">
         <div class="branch-hub-stat"><span>عدد السندات</span><b>${bdi(st.vouchers)}</b></div>
         <div class="branch-hub-stat"><span>المسلم</span><b>${bdi(st.delivered)}</b></div>
-        <div class="branch-hub-stat"><span>بانتظار الإقرار</span><b class="${st.awaitingManager > 0 ? 'val-warn' : 'val-zero'}">${bdi(st.awaitingManager)}</b></div>
+        <div class="branch-hub-stat"><span>بانتظار تأكيد الاستلام</span><b class="${st.awaitingManager > 0 ? 'val-warn' : 'val-zero'}">${bdi(st.awaitingManager)}</b></div>
         <div class="branch-hub-stat"><span>المتبقي</span><b class="${st.remaining > 0 ? 'val-ok' : 'val-zero'}">${bdi(st.remaining)}</b></div>
         <div class="branch-hub-stat"><span>المعاد سليما</span><b class="${st.returnedGood === 0 ? 'val-zero' : ''}">${bdi(st.returnedGood)}</b></div>
         <div class="branch-hub-stat"><span>التالف</span><b class="${st.damaged > 0 ? 'val-bad' : 'val-zero'}">${bdi(st.damaged)}</b></div>
@@ -8290,6 +8377,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         <div class="branch-hub-stat"><span>مشتريات منتظرة</span><b class="${pendingPurch > 0 ? 'val-warn' : 'val-zero'}">${bdi(pendingPurch)}</b></div>
       </div>
       <div class="branch-hub-actions">
+          ${clearanceEntry(br.id, true)}
         <button type="button" class="branch-hub-act" data-open-branch-view="holdings:${br.id}"><strong>عهد ${esc(br.name)}</strong></button>
         <button type="button" class="branch-hub-act" data-open-branch-view="posting:${br.id}">
           <strong>مشتريات الفرع</strong>
@@ -8361,9 +8449,10 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           <td class="${s.damaged > 0 ? 'val-bad' : 'val-zero'}">${bdi(s.damaged)}</td>
           <td class="${s.missing > 0 ? 'val-bad' : 'val-zero'}">${bdi(s.missing)}</td>
           <td class="${s.remaining > 0 ? 'val-ok' : 'val-zero'}">${bdi(s.remaining)}</td>
-          <td>
+          <td class="custody-tracking-status">
             <div class="trk-status-cell">
               <span class="status-pill ${s.statusCls}" data-period-surface="tracking">${esc(s.statusLabel)}</span>
+              ${clearanceEntry(s.branch.id)}
               <span class="trk-open-chev" aria-hidden="true">${ICONS.chevLeft}</span>
             </div>
           </td>
@@ -8375,7 +8464,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       let shortSub = `${esc(s.branch.manager)}`;
       if (s.statusKey === 'empty') shortSub += ' · لم تبدأ العهد بعد';
       else if (s.statusKey === 'cleared') shortSub += ` · أعيدت كاملة (${bdi(s.returnedGood)})`;
-      else if (s.statusKey === 'awaiting_ack') shortSub += ` · بانتظار الإقرار ${bdi(s.awaitingManager)}`;
+      else if (s.statusKey === 'awaiting_ack') shortSub += ` · بانتظار تأكيد الاستلام ${bdi(s.awaitingManager)}`;
       else if (s.statusKey === 'shortage') shortSub += ` · المتبقي ${bdi(s.remaining)} · ناقص ${bdi(s.missing)}`;
       else if (s.pendingPurchases > 0) shortSub += ` · المتبقي ${bdi(s.remaining)} · ${bdi(s.pendingPurchases)} مشتريات`;
       else shortSub += ` · المتبقي ${bdi(s.remaining)}`;
@@ -8391,6 +8480,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
             <span class="m-row-chev" aria-hidden="true">${ICONS.chevLeft}</span>
           </div>
         </button>
+        ${state.clearances[s.branch.id] ? '' : `<div class="custody-mobile-issue">${clearanceEntry(s.branch.id)}</div>`}
       `;
     }).join('');
 
@@ -8411,15 +8501,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         </ol>
       </div>
 
-      <div class="trk-cycle-bar" aria-label="مراحل دورة العهدة">
-        <span class="trk-cycle-item"><span class="trk-cycle-num">${bdi('1')}</span><span>تسليم</span></span>
-        <span class="trk-cycle-sep" aria-hidden="true"></span>
-        <span class="trk-cycle-item"><span class="trk-cycle-num">${bdi('2')}</span><span>إقرار المدير</span></span>
-        <span class="trk-cycle-sep" aria-hidden="true"></span>
-        <span class="trk-cycle-item"><span class="trk-cycle-num">${bdi('3')}</span><span>استلام نهاية الفترة</span></span>
-        <span class="trk-cycle-sep" aria-hidden="true"></span>
-        <span class="trk-cycle-item"><span class="trk-cycle-num">${bdi('4')}</span><span>إخلاء الطرف</span></span>
-      </div>
+      ${custodyStrip()}
 
       <div class="trk-kpi-grid" role="group" aria-label="حالة الفروع">
         <button type="button" class="trk-kpi-card is-amber" data-trk-stage="ack" aria-pressed="${state.trackingStageFilter === 'ack'}">
@@ -8427,7 +8509,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
             <span class="trk-kpi-lbl">عدد الفروع</span>
             <span class="trk-kpi-num">${bdi(countAck)}</span>
           </div>
-          <div class="trk-kpi-title">بانتظار إقرار المدراء</div>
+          <div class="trk-kpi-title">بانتظار تأكيد الاستلام</div>
           <div class="trk-kpi-sub">سندات تسليم لم يقر بها مدير الفرع بعد</div>
         </button>
 
@@ -8453,7 +8535,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       <div class="trk-mob-kpis" role="group" aria-label="ملخص الفروع">
         <button type="button" class="trk-mob-kpi" data-trk-stage="ack" aria-pressed="${state.trackingStageFilter === 'ack'}">
           <span class="trk-mob-kpi-num">${bdi(countAck)}</span>
-          <span class="trk-mob-kpi-lbl">بانتظار الإقرار</span>
+          <span class="trk-mob-kpi-lbl">بانتظار تأكيد الاستلام</span>
         </button>
         <button type="button" class="trk-mob-kpi" data-trk-stage="return" aria-pressed="${state.trackingStageFilter === 'return'}">
           <span class="trk-mob-kpi-num">${bdi(countEndReturn)}</span>
@@ -8489,7 +8571,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
             </div>
             <div class="m-chips-row mob-only-flex" role="group" aria-label="تصفية الفروع">
               <button type="button" class="m-chip ${state.trackingStageFilter === 'all' ? 'is-active' : ''}" data-trk-stage="all" aria-pressed="${state.trackingStageFilter === 'all'}">كافة الفروع (${bdi(allStats.length)})</button>
-              <button type="button" class="m-chip ${state.trackingStageFilter === 'ack' ? 'is-active' : ''}" data-trk-stage="ack" aria-pressed="${state.trackingStageFilter === 'ack'}">بانتظار الإقرار</button>
+              <button type="button" class="m-chip ${state.trackingStageFilter === 'ack' ? 'is-active' : ''}" data-trk-stage="ack" aria-pressed="${state.trackingStageFilter === 'ack'}">بانتظار تأكيد الاستلام</button>
               <button type="button" class="m-chip ${state.trackingStageFilter === 'return' ? 'is-active' : ''}" data-trk-stage="return" aria-pressed="${state.trackingStageFilter === 'return'}">بانتظار الاستلام</button>
               <button type="button" class="m-chip ${state.trackingStageFilter === 'clearance' ? 'is-active' : ''}" data-trk-stage="clearance" aria-pressed="${state.trackingStageFilter === 'clearance'}">بانتظار الإخلاء</button>
             </div>
@@ -8516,7 +8598,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
                   <th scope="col" class="ta-start">الفرع</th>
                   <th scope="col">السندات</th>
                   <th scope="col">المسلم</th>
-                  <th scope="col">بانتظار الإقرار</th>
+                  <th scope="col">بانتظار تأكيد الاستلام</th>
                   <th scope="col">المعاد سليما</th>
                   <th scope="col">التالف</th>
                   <th scope="col">الناقص</th>
@@ -8570,11 +8652,12 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     state.purchases
       .filter(p => p.branchId === bid && p.status === 'in_custody')
       .forEach(p => {
-        if (p.qty > (p.received || 0)) base.push({ id: 100 + p.id, name: p.itemName, sourceLabel: 'شراء', ref: String(p.id), qty: p.qty - (p.received || 0) });
+        const qty = p.qty - (p.clearedQty ?? p.received ?? 0);
+        if (qty > 0) base.push({ id: 100 + p.id, name: p.itemName, sourceLabel: 'شراء', ref: String(p.id), qty });
       });
     state.requests.filter(q => q.branchId === bid && q.status === 'received').forEach(q => {
       q.lines.forEach((line, index) => {
-        const qty = line.qty - (line.received || 0);
+        const qty = line.qty - (line.clearedQty ?? line.received ?? 0);
         if (qty > 0) base.push({id: 5000 + q.id * 100 + index, name: warehouseItem(line.itemId).name, sourceLabel: 'سند تسليم', ref: q.voucher, qty});
       });
     });
@@ -8588,7 +8671,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     preparing: { step: 1, label: PERIOD_STEPS[0], cls: 'st-off', dot: 'is-off', turn: 'مسؤول العهد' },
     matching: { step: 2, label: PERIOD_STEPS[1], cls: 'st-info', dot: 'is-info', turn: 'مدير الفرع' },
     matched: { step: 3, label: PERIOD_STEPS[2], cls: 'st-ok', dot: 'is-ok', turn: 'مسؤول العهد' },
-    awaiting_ack: { step: 3, label: 'بانتظار إقرار المدير', cls: 'st-warn', dot: 'is-warn', turn: 'مدير الفرع' },
+    awaiting_ack: { step: 3, label: 'بانتظار تأكيد مدير الفرع بالاستلام', cls: 'st-warn', dot: 'is-warn', turn: 'مدير الفرع' },
     inventory: { step: 4, label: PERIOD_STEPS[3], cls: 'st-info', dot: 'is-info', turn: 'مسؤول العهد' },
     shortage: { step: 4, label: 'بانتظار استكمال النقص', cls: 'st-warn', dot: 'is-warn', turn: 'مدير الفرع' },
     confirm: { step: 4, label: 'بانتظار مراجعة الإفادة', cls: 'st-info', dot: 'is-info', turn: 'مسؤول العهد' },
@@ -9113,7 +9196,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
           <section class="section-card">
             <div class="empty-state">
               ${ICONS.inbox}
-              <strong>${st.awaitingManager > 0 ? 'الجرد معلق حتى إقرار مدير الفرع' : `لا توجد عهد جاهزة للجرد في ${esc(branch.name)}`}</strong>
+              <strong>${st.awaitingManager > 0 ? 'الجرد معلق حتى تأكيد مدير الفرع بالاستلام' : `لا توجد عهد جاهزة للجرد في ${esc(branch.name)}`}</strong>
               <p>${esc(wf.invEmptyReason || 'لا توجد بنود مسجلة لجرد نهاية الفترة على هذا الفرع حاليا.')}</p>
               <button type="button" class="btn-calm" data-go-view="tracking">العودة إلى متابعة الفروع</button>
             </div>
@@ -9651,7 +9734,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         </div>
 
         <div>
-          <div class="pdf-sec-head"><h3 class="pdf-sec-title">ملخص العهدة المقرة</h3></div>
+          <div class="pdf-sec-head"><h3 class="pdf-sec-title">ملخص العهدة بعد تأكيد الاستلام</h3></div>
           <div class="pdf-tbl-wrap is-scrollable" tabindex="0" role="region" aria-label="جدول كشف العهدة"><table class="pdf-table pdf-custody-table">
             <colgroup>
               <col style="width:22%">
@@ -10618,7 +10701,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       const br = getBranchById(parts[1]);
       const st = getBranchTrackingStats(br);
       const branchPurch = state.purchases.filter(p => p.branchId === br.id);
-      const pendingPurch = branchPurch.filter(p => p.status === 'pending').length;
+      const pendingPurch = getBranchPendingPurchasesCount(br.id);
       openMobSheet({
         title: br.name,
         sub: `${br.manager} · عام العمل ${state.myCustody.year}`,
@@ -10630,7 +10713,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
               <div class="branch-hub-stat"><span>عدد السندات</span><b>${bdi(st.vouchers)}</b></div>
               <div class="branch-hub-stat"><span>المسلم</span><b>${bdi(st.delivered)}</b></div>
             </div>
-            <div class="m-kv-row"><span class="m-kv-lbl">بانتظار الإقرار</span><span class="m-kv-val ${st.awaitingManager > 0 ? 'val-warn' : 'val-zero'}">${bdi(st.awaitingManager)}</span></div>
+            <div class="m-kv-row"><span class="m-kv-lbl">بانتظار تأكيد الاستلام</span><span class="m-kv-val ${st.awaitingManager > 0 ? 'val-warn' : 'val-zero'}">${bdi(st.awaitingManager)}</span></div>
             <div class="branch-hub-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0">
               <div class="branch-hub-stat"><span>المعاد سليما</span><b>${bdi(st.returnedGood)}</b></div>
               <div class="branch-hub-stat"><span>التالف</span><b>${bdi(st.damaged)}</b></div>
@@ -10640,6 +10723,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
             <div class="m-kv-row"><span class="m-kv-lbl">مشتريات بانتظار الإدخال</span><span class="m-kv-val ${pendingPurch > 0 ? 'val-warn' : 'val-zero'}">${bdi(pendingPurch)}</span></div>
           </div>
           <div class="branch-hub-actions">
+          ${clearanceEntry(br.id, true)}
         <button type="button" class="branch-hub-act" data-open-branch-view="holdings:${br.id}"><strong>عهد ${esc(br.name)}</strong></button>
             <button type="button" class="branch-hub-act" data-open-branch-view="posting:${br.id}">
               <strong>مشتريات الفرع</strong>
@@ -10860,10 +10944,8 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
   $('#dlg-confirm').addEventListener('keydown', e => {
     if (e.key !== 'Tab' || !isConfirmDialogOpen()) return;
     const dlg = $('#dlg-confirm');
-    const cancelBtn = $('#dlg-foot [data-close-dlg="dlg-confirm"]');
-    const okBtn = $('#btn-dlg-ok');
-    const closeX = $('.dlg-x', dlg);
-    const order = [cancelBtn, okBtn, closeX].filter(Boolean);
+    const order = $$('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])',dlg)
+      .filter(el => el.getClientRects().length);
     if (!order.length) return;
     if (document.activeElement === dlg) {
       e.preventDefault();
@@ -11985,12 +12067,11 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
       if (saved) {
-        restoreGuideProgress(saved);
         return saved;
       }
     } catch {}
     const initial = createInitialState();
-    Object.assign(initial, {account: '', scope: {}, requests: [], clearances: {}, guideProgress: {}, guideBranches: {}, guidePurchases: {}, guideTab: 'purchases'});
+    Object.assign(initial, {account: '', scope: {}, requests: [], orders: [], orderPurchases: [], nextOrderPurchase: 1, clearances: {}, guidePurchases: {}});
     // The walkthrough starts before the current period has been sent for the two playable branches.
     for (const id of ['nada', 'malqa']) {
       const wf = initial.branchWorkflows[id];
@@ -12006,101 +12087,71 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     return initial;
   }
 
-  function restoreGuideProgress(saved) {
-    if (saved.guideProgress) return;
-    saved.guideProgress = {};
-    saved.guideBranches = {};
-    saved.guidePurchases = {};
-    const purchases = saved.purchases.filter(p => p.ownerId === p.branchId).sort((a, b) => a.id - b.id);
-    if (purchases.length) saved.guideBranches.purchases = purchases[0].branchId;
-    if (saved.requests.length) saved.guideBranches.custody = saved.requests.at(-1).branchId;
-    for (const purchase of purchases) {
-      const branch = purchase.branchId;
-      saved.guidePurchases[branch] = purchase.id;
-      const progress = (saved.guideProgress[branch] ??= {});
-      progress.purchase = true;
-      progress.reviewPurchase = purchase.status === 'in_custody' || Boolean(saved.progress?.reviewPurchase);
-      progress.post = !saved.purchases.some(p => p.branchId === branch && p.status === 'pending');
-      progress.purchaseHolding = purchase.status === 'in_custody' && Boolean(saved.progress?.purchaseHolding);
-      progress.warehouseReceipt = Boolean(purchase.received && saved.progress?.warehouseReceipt);
-    }
-    for (const request of saved.requests) {
-      const progress = (saved.guideProgress[request.branchId] ??= {});
-      progress.request = true;
-      progress.issue ||= request.status !== 'request';
-      progress.ack ||= request.status === 'received';
-      progress.statement ||= request.status === 'received' && Boolean(saved.progress?.statement);
-    }
-    for (const [branch, progress] of Object.entries(saved.guideProgress)) {
-      const workflow = saved.branchWorkflows[branch];
-      const period = workflow.periodVersions.at(-1);
-      progress.prepare = Boolean(period);
-      progress.send = Boolean(period?.sentAt);
-      progress.match = period?.status === 'matched';
-      progress.count = workflow.invPhase === 'saved';
-      progress.clearance = Boolean(saved.clearances[branch]);
-    }
-    delete saved.progress;
-  }
-
   function persistJourney() {
     try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
   }
 
-  const guideTracks = {
-    purchases: [
-      ['purchase','manager','تسجيل الشراء','يبدأ من «تسجيل الشراء» في مشتريات الفرع.'],
-      ['reviewPurchase','officer','مشتريات الفرع','تفتح المشتريات المسجلة من «إدخاله على الفرع».'],
-      ['post','officer','إدخاله على الفرع','يتم الحفظ من «إدخاله على الفرع وحفظه».'],
-      ['purchaseHolding','manager','طباعة كشف العهدة','يظهر الصنف في «طباعة كشف العهدة».'],
-      ['prepare','officer','إعداد الكشف','يبدأ كشف نهاية الفترة من «إعداد الكشف».'],
-      ['send','officer','إرسال الكشف','يرسل الكشف من «إرسال الكشف لمدير الفرع».'],
-      ['match','manager','فتح الكشف','بعد المطابقة، يتم «إرسال الكشف لمسؤول العهد».'],
-      ['count','officer','جرد نهاية الفترة','بعد عد السليم، يتم تثبيت الجرد من «حفظ».'],
-      ['warehouseReceipt','officer','جرد المستودع','يظهر ما وصل إلى المستودع في «طباعة الجرد».'],
-    ],
-    custody: [
-      ['request','manager','طلب عهدة جديد','بعد تحديد الصنف والعدد يتم «إرسال الطلب».'],
-      ['issue','officer','إصدار سند التسليم','بعد مراجعة الطلب، يتم «إصدار سند التسليم».'],
-      ['ack','manager','إقرار بالاستلام','يظهر سند التسليم في عهدي، وفيه «إقرار بالاستلام».'],
-      ['statement','manager','طباعة كشف العهدة','تظهر العهدة المستلمة في «طباعة كشف العهدة».'],
-      ['prepare','officer','إعداد الكشف','يبدأ كشف نهاية الفترة من «إعداد الكشف».'],
-      ['send','officer','إرسال الكشف','يرسل الكشف من «إرسال الكشف لمدير الفرع».'],
-      ['match','manager','فتح الكشف','بعد المطابقة، يتم «إرسال الكشف لمسؤول العهد».'],
-      ['count','officer','جرد نهاية الفترة','بعد عد السليم، يتم تثبيت الجرد من «حفظ».'],
-      ['clearance','officer','اعتماد إخلاء طرف','بعد معاينة المحضر، يتم «اعتماد إخلاء طرف».'],
-    ],
-  };
-  const guideNames = {purchases:'طريقة المشتريات', custody:'سير العهدة'};
+  const custodySteps = [
+    ['request', 'طلب العهدة', 'مدير الفرع'],
+    ['issue', 'مراجعة الطلب', 'مسؤول العهد'],
+    ['ack', 'الشراء وتأكيد الاستلام', 'المشتريات والعهد ومدير الفرع'],
+    ['count', 'كشف نهاية الفترة والجرد', 'مسؤول العهد ومدير الفرع'],
+    ['clearance', 'إخلاء الطرف', 'مسؤول العهد'],
+  ];
   let previewGuideStep = null;
   let guideHighlightTimer;
 
   function guideBranch() {
-    const pinned = state.guideBranches?.[state.guideTab];
-    if (pinned) return pinned;
-    const other = state.guideBranches?.[state.guideTab === 'purchases' ? 'custody' : 'purchases'];
-    const preferred = currentRoleIsOfficer() ? (state.guideTab === 'purchases' ? 'nada' : 'malqa') : state.account;
-    return preferred !== other ? preferred : preferred === 'nada' ? 'malqa' : 'nada';
+    return currentRoleIsOfficer() ? state.activeBranchId : state.account;
   }
 
   function getGuide() {
-    const steps = guideTracks[state.guideTab];
     const branch = guideBranch();
-    const progress = state.guideProgress?.[branch] || {};
-    const next = steps.findIndex(([key]) => !progress[key]);
-    return {steps, branch, progress, next};
+    const orders = state.orders.filter(order => order.branchId === branch);
+    const pendingOrder = orders.some(order => order.lines.some(line => !line.result));
+    const purchase = state.orderPurchases.find(p => p.branchId === branch && p.status !== 'issued');
+    const voucher = state.requests.find(q => q.branchId === branch && q.status === 'issued');
+    const workflow = getWorkflow(branch);
+    const progress = {
+      request:orders.length > 0, issue:orders.length > 0 && !pendingOrder,
+      ack:orders.length > 0 && !pendingOrder && !purchase && !voucher, count:workflow.invPhase === 'saved',
+      clearance:Boolean(state.clearances[branch])
+    };
+    const next = custodySteps.findIndex(([key]) => !progress[key]);
+    return {steps:custodySteps, branch, progress, next, purchase, voucher};
   }
 
   function mark(step, branch = getActiveBranchId()) {
-    const progress = (state.guideProgress ??= {});
-    (progress[branch] ??= {})[step] = true;
-    if (step === 'purchase' || step === 'request') {
-      const tab = step === 'purchase' ? 'purchases' : 'custody';
-      (state.guideBranches ??= {})[tab] ??= branch;
-      if (step === 'purchase') (state.guidePurchases ??= {})[branch] = state.purchases[0].id;
-    }
+    if (step === 'purchase') (state.guidePurchases ??= {})[branch] = state.purchases[0].id;
     previewGuideStep = null;
     persistJourney();
+  }
+
+  function guideDestination(key, guide = getGuide()) {
+    const {branch, purchase, voucher} = guide;
+    const wf = getWorkflow(branch);
+    const statement = latestPeriodStatement(wf);
+    if (key === 'request') return {account:branch, view:'requests', focus:'[data-start-request]', tip:'يتم إرسال الطلب من مدير الفرع، وتظهر نتيجة المراجعة في الطلب نفسه.'};
+    if (key === 'issue') return {account:'officer', view:'reviews', focus:'[data-fulfill-order]', tip:'يصدر مسؤول العهد سند المتاح ويحيل المتبقي للمشتريات.'};
+    if (key === 'ack' && purchase) return {account:'officer', view:'posting', focus:`[data-order-purchase="${purchase.id}"], [data-issue-purchase="${purchase.id}"]`,
+      tip:'بعد تسجيل الشراء والاستلام، يصدر مسؤول العهد سند التسليم.'};
+    if (key === 'ack') return {account:branch, view:voucher ? 'handover' : 'requests', focus:'[data-ack]',
+      tip:'يظهر سند التسليم لمدير الفرع لتأكيد الاستلام.'};
+    if (key === 'count' && state.purchases.some(p => p.branchId === branch && p.status === 'pending')) {
+      return {account:'officer', view:'posting', focus:'[data-open-posting], [data-journey-purchase]',
+        tip:'تتم إضافة مشتريات الفرع المسجلة إلى عهدته قبل إرسال الكشف.'};
+    }
+    if (key === 'count' && periodInventoryStarted(wf)) return {account:'officer', view:'inventory', focus:'#btn-inv-save', tip:'يحفظ مسؤول العهد الجرد بعد استلام المرتجع.'};
+    if (key === 'count' && statement?.status === 'sent') return {account:branch, view:'period', focus:'#period-match-form', tip:'يطابق مدير الفرع الكشف ويرسله لمسؤول العهد.'};
+    if (key === 'count') return {account:'officer', view:'period', focus:'#btn-period-inventory, #btn-period-send, [data-prepare-period]',
+      tip:'يرسل مسؤول العهد الكشف للمطابقة، ثم يستلم المرتجع ويحفظ الجرد.'};
+    return {account:'officer', view:'clearance', focus:'[data-approve-clearance]', tip:'يصدر مسؤول العهد المحضر بعد حفظ الجرد، ويطبعه من المحضر نفسه.'};
+  }
+
+  function custodyStrip() {
+    return `<div class="trk-cycle-bar custody-strip" aria-label="مراحل دورة العهدة">
+      ${custodySteps.map(([,name,role], i) => `<span class="trk-cycle-item"><span class="trk-cycle-num">${i + 1}</span><span><strong>${name}</strong><small>${role}</small></span></span>`).join('')}
+    </div>`;
   }
 
   function renderEntryOrSite() {
@@ -12133,17 +12184,16 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     const complete = next < 0;
     const counter = index => `الخطوة ${index + 1} من ${steps.length}`;
     $('#guide-bar-summary').textContent = folded
-      ? ` · ${guideNames[state.guideTab]} · ${complete ? 'اكتملت السلسلة' : counter(next)}` : '';
+      ? ` · ${complete ? 'اكتملت السلسلة' : counter(next)}` : '';
     const toggle = $('#guide-toggle');
     toggle.setAttribute('aria-expanded', String(!folded));
     toggle.textContent = folded ? 'إظهار' : 'إخفاء الدليل';
     $('#guide-content').hidden = folded;
-    $$('[data-guide]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.guide === state.guideTab)));
-    $('#journey-steps').innerHTML = steps.map(([key, actor, title], index) => {
+    $('#journey-steps').innerHTML = steps.map(([key, title, role], index) => {
       const done = Boolean(progress[key]);
       return `<li ${index === next ? 'aria-current="step"' : ''} data-journey-step="${key}" data-done="${done}">
         <span class="journey-step-mark" ${done ? 'aria-label="تمت الخطوة ' + (index + 1) + '"' : ''}>${done ? '✓' : index + 1}</span>
-        <span class="journey-step-name">${title}</span><span class="journey-step-role">${guideActor(actor)}</span></li>`;
+        <span class="journey-step-name">${title}</span><span class="journey-step-role">${role}</span></li>`;
     }).join('');
     const help = $('#journey-help');
     if (complete) {
@@ -12151,13 +12201,11 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       return;
     }
     const index = previewGuideStep ?? next;
-    const [key, actor, title, instruction] = steps[index];
-    const supportingPosting = (key === 'post' || key === 'send') && getBranchPendingPurchasesCount(branch) &&
-      (key === 'send' || state.purchases.find(p => p.id === guidedPurchaseId(branch))?.status === 'in_custody');
-    const tip = supportingPosting ? 'تحفظ المشتريات المتبقية من «إدخاله على الفرع».' : instruction;
+    const [key, title, role] = steps[index];
+    const tip = guideDestination(key).tip;
     help.innerHTML = `
-      <div class="journey-mobile-meta"><strong>${counter(index)} · ${title}</strong><span>${guideActor(actor)}</span></div>
-      <p class="journey-step-copy"><b>${counter(index)} · ${guideActor(actor)}: </b>${tip}</p>
+      <div class="journey-mobile-meta"><strong>${counter(index)} · ${title}</strong><span>${role}</span></div>
+      <p class="journey-step-copy"><b>${counter(index)} · ${role}: </b>${tip}</p>
       <button type="button" class="journey-next" data-guide-go="${key}" ${index > next ? 'disabled aria-disabled="true"' : ''}>خذني للخطوة</button>
       <div class="journey-step-arrows">
         <button type="button" data-guide-preview="-1" aria-label="الخطوة السابقة" ${index === 0 ? 'disabled' : ''}>${ICONS.arrowRight}</button>
@@ -12173,16 +12221,13 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     }
   }
 
-  function guideActor(actor) {
-    return actor === 'officer' ? 'مسؤول العهد' : 'مدير الفرع';
-  }
-
   function guidedPurchaseId(branch) {
     return state.guidePurchases?.[branch] || state.purchases.find(p => p.branchId === branch && p.status === 'pending')?.id;
   }
 
   function switchJourneyAccount(account) {
     state.account = account;
+    if (account !== 'officer') state.activeBranchId = account;
     state.role = account === 'officer' ? 'officer' : 'manager';
     state.myTab = 'todo';
     state.purchaseMode = state.postingMode = 'list';
@@ -12202,110 +12247,19 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
   }
 
   function goToGuideStep(key) {
-    const {steps, branch, next} = getGuide();
-    const index = steps.findIndex(([id]) => id === key);
-    if (index < 0 || index > next) return;
-    const [,actor] = steps[index];
-    const account = actor === 'officer' ? 'officer' : branch;
-    const switched = state.account !== account;
-    if (switched) switchJourneyAccount(account);
-    const request = state.requests.find(q => q.branchId === branch);
-    const purchaseId = guidedPurchaseId(branch);
-    let highlight;
-    state.activeBranchId = branch;
-    switch (key) {
-      case 'purchase':
-        state.purchaseMode = 'list';
-        gotoJourney('purchases');
-        highlight = '#btn-new-purchase,[data-new-purchase]';
-        break;
-      case 'reviewPurchase':
-      case 'post':
-        if (key === 'post' && state.view === 'posting' && state.postingMode === 'form') {
-          highlight = '[form="posting-form"][type="submit"],#posting-form [type="submit"]';
-          break;
-        }
-        highlight = openGuidePurchases(branch, key === 'reviewPurchase' ? purchaseId : undefined);
-        break;
-      case 'purchaseHolding':
-      case 'statement':
-        state.myTab = 'current';
-        gotoJourney('my');
-        highlight = '[data-go-view="paper-statement"]';
-        break;
-      case 'request':
-        state.requestDraft = false;
-        gotoJourney('requests');
-        highlight = '[data-start-request]';
-        break;
-      case 'issue':
-        state.selectedRequest = request?.id;
-        state.requestReview = Boolean(request);
-        gotoJourney('reviews');
-        highlight = '[data-issue]';
-        break;
-      case 'ack':
-        state.selectedRequest = request?.id;
-        gotoJourney('handover');
-        highlight = '[data-ack]';
-        break;
-      case 'prepare':
-        state.scope.period = branch;
-        gotoJourney('period');
-        highlight = '[data-prepare-period]';
-        break;
-      case 'send':
-        if (getBranchPendingPurchasesCount(branch)) {
-          highlight = openGuidePurchases(branch);
-        } else {
-          state.scope.period = branch;
-          gotoJourney('period');
-          highlight = '#btn-period-send';
-        }
-        break;
-      case 'match':
-        gotoJourney('period');
-        highlight = '[form="period-match-form"][type="submit"],#period-match-form [type="submit"]';
-        break;
-      case 'count':
-        state.scope.period = state.scope.inventory = branch;
-        if (periodInventoryStarted(getWorkflow())) gotoJourney('inventory');
-        else {
-          gotoJourney('period');
-          $('#btn-period-inventory')?.click();
-        }
-        highlight = '#btn-inv-save';
-        break;
-      case 'warehouseReceipt':
-        state.scope.warehouse = 'all';
-        state.paperWarehouseCat = 'all';
-        gotoJourney('warehouse');
-        highlight = '[data-open-paper="warehouse"]';
-        break;
-      case 'clearance':
-        state.scope.inventory = branch;
-        state.clearanceDraft = true;
-        gotoJourney('clearance');
-        highlight = '[data-approve-clearance]';
-        break;
-    }
-    if (highlight) highlightJourneyAction(highlight);
-    if (switched) {
-      const name = account === 'officer' ? 'ريم عبدالعزيز' : getBranchById(account).manager;
-      showToast(`دخلتِ بحساب ${name} · ${guideActor(actor)}`);
-    }
-  }
-
-  function openGuidePurchases(branch, purchaseId) {
-    state.officerBranchFilter = branch;
-    state.officerSearch = '';
-    state.officerDateFilter = '';
-    state.officerStatusFilter = 'all';
-    state.postingMode = 'list';
-    gotoJourney('posting');
-    const id = purchaseId || state.purchases.find(p => p.branchId === branch && p.status === 'pending')?.id;
-    if (id == null) return '';
-    return `[data-open-posting="${id}"],[data-mob-sheet="post:${id}"],[data-journey-purchase="${id}"]`;
+    const guide = getGuide();
+    const index = guide.steps.findIndex(([id]) => id === key);
+    if (index < 0 || index > guide.next) return;
+    const destination = guideDestination(key, guide);
+    switchJourneyAccount(destination.account);
+    state.activeBranchId = guide.branch;
+    state.scope.period = state.scope.inventory = guide.branch;
+    state.officerBranchFilter = guide.branch;
+    if (destination.view === 'reviews') state.requestReview = guide.branch;
+    if (destination.view === 'handover') state.selectedRequest = guide.voucher.id;
+    if (destination.view === 'clearance') state.clearanceDraft = true;
+    gotoJourney(destination.view);
+    highlightJourneyAction(destination.focus);
   }
 
   function warehouseItem(id) {
@@ -12389,19 +12343,20 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
   function groupedReport(kind, paper = false, groups = reportGroups(kind)) {
     const total = groups.flatMap(g => g.rows).reduce((sum,row) => sum + row.qty, 0);
     const amount = groups.flatMap(g => g.rows).reduce((sum,row) => sum + (row.amount || 0), 0);
-    const showMoney = kind === 'posting' || kind === 'inventory';
+    const showMoney = (kind === 'posting' || kind === 'inventory') && currentRoleIsOfficer();
+    const branchInventory = kind === 'holdings' || kind === 'inventory';
     return groups.map(({br, rows}) => `
       <section ${paper ? 'class="pdf-section"' : 'class="section-card journey-card"'} data-report-branch="${br.id}">
         <div class="${paper ? 'pdf-section-head' : 'journey-section-title'}"><h2>${esc(br.name)}</h2></div>
         ${!paper && ['period','inventory'].includes(kind) && groups.length > 1 ?
           `<div class="journey-tools">${button('عرض', `data-open-branch-view="${kind}:${br.id}"`)}</div>` : ''}
-        ${rows.length ? `<table class="${paper ? 'pdf-table' : 'admin-table journey-table'}">
+        ${rows.length ? `<table class="${paper ? 'pdf-table' : 'admin-table journey-table'}${branchInventory ? ' custody-inventory-table' : ''}">
           <thead><tr><th>الصنف</th><th>${kind === 'posting' ? 'مكان الشراء' : 'المصدر'}</th><th>العدد</th>
           ${showMoney ? '<th>مبلغ الشراء</th>' : ''}${kind === 'posting' || kind === 'inventory' ? '<th>الوضع</th>' : ''}
           ${kind === 'posting' && !paper ? '<th>إدخاله على الفرع</th>' : ''}</tr></thead>
-          <tbody>${rows.map(x => `<tr><td data-label="الصنف"><strong>${esc(x.name)}</strong></td><td data-label="${kind === 'posting' ? 'مكان الشراء' : 'المصدر'}">${esc(x.source)}${x.reference ? ' ' + bdi(x.reference) : ''}</td><td data-label="العدد">${bdi(x.qty)}</td>
-          ${showMoney ? `<td data-label="مبلغ الشراء">${x.amount == null ? 'غير متاح' : bdi(fmtMoney(x.amount)) + ' ريال'}</td>` : ''}
-          ${kind === 'posting' || kind === 'inventory' ? `<td data-label="الوضع">${esc(x.extra || 'غير متاح')}</td>` : ''}
+          <tbody>${rows.map(x => `<tr><td data-label="الصنف"><strong>${esc(x.name)}</strong></td><td data-label="${kind === 'posting' ? 'مكان الشراء' : 'المصدر'}"><span>${esc(branchInventory && x.source === 'سند تسليم' ? 'من المستودع' : x.source)}${x.reference ? branchInventory && x.source !== 'شراء' ? `<small class="custody-source-ref">${bdi(x.reference)}</small>` : ' ' + bdi(x.reference) : ''}</span></td><td data-label="العدد">${bdi(x.qty)}</td>
+          ${showMoney ? `<td data-label="مبلغ الشراء">${x.amount == null ? (branchInventory ? '—' : 'غير متاح') : bdi(fmtMoney(x.amount)) + ' ريال'}</td>` : ''}
+          ${kind === 'posting' || kind === 'inventory' ? `<td data-label="الوضع">${esc(x.extra || (branchInventory ? '—' : 'غير متاح'))}</td>` : ''}
           ${kind === 'posting' && !paper ? `<td>${x.action || ''}</td>` : ''}</tr>`).join('')}</tbody></table>` :
           '<p class="journey-tools">لا توجد سجلات لهذا الفرع حاليا</p>'}
         <div class="journey-total"><strong>مجموع الفرع</strong><span>${bdi(rows.reduce((sum,row) => sum + row.qty, 0))} قطعة
@@ -12412,50 +12367,240 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
 
   function renderHandoverInbox() {
     const awaiting = state.requests.filter(q => q.branchId === getActiveBranchId() && q.status === 'issued');
-    if (awaiting.length) screenRoot.insertAdjacentHTML('beforeend', listCard('سندات بانتظار الإقرار',
+    if (awaiting.length) screenRoot.insertAdjacentHTML('beforeend', listCard('سندات بانتظار تأكيد الاستلام',
       awaiting.map(q => `<button class="m-list-btn" type="button" data-handover="${q.id}">${bdi(q.voucher)} ${ICONS.chevLeft}</button>`).join('')));
   }
 
-  function renderRequestScreen(officer) {
-    const queue = state.requests.filter(q => officer || q.branchId === getActiveBranchId());
-    const q = queue.find(entry => entry.id === state.selectedRequest);
-    if (state.requestDraft && !officer) {
-      screenRoot.innerHTML = pageHeading('طلب عهدة جديد', 'requests') + listCard('طلب عهدة جديد',
-        `<form id="journey-request" class="form-card-body">
-          <strong>${esc(getActiveBranch().name)}</strong>
-          <div id="request-lines">${requestLine()}</div>
-          <div class="journey-tools">${button('إضافة صنف', 'data-add-request-line')}
-          <button type="submit" class="btn-primary">إرسال الطلب</button>
-          ${button('رجوع', 'data-end-request')}</div></form>`);
-      return;
+  const requestNameKey = name => name.trim().replace(/\s+/g, ' ').toLocaleLowerCase('ar');
+  const requestNumber = order => 'REQ-' + String(order.id).padStart(4, '0');
+
+  function kv(label, value) {
+    return `<div class="m-kv-row"><span class="m-kv-lbl">${label}</span><span class="m-kv-val">${value}</span></div>`;
+  }
+
+  function orderGroups(branchId) {
+    const groups = new Map();
+    for (const order of state.orders.filter(order => order.branchId === branchId)) {
+      for (const [index, line] of order.lines.entries()) {
+        if (line.result) continue;
+        const key = line.itemId ? 'stock:' + line.itemId : 'name:' + requestNameKey(line.name);
+        if (!groups.has(key)) groups.set(key, {name: line.name, category: line.category, itemId: line.itemId, qty: 0, sources: []});
+        const group = groups.get(key);
+        group.qty += line.qty;
+        group.sources.push({order, index, line});
+      }
     }
-    if (officer && q && state.requestReview) {
-      screenRoot.innerHTML = pageHeading('مراجعة طلب العهدة','reviews') +
-        listCard('طلب ' + bdi(q.id), `<div class="journey-tools"><strong>${esc(getBranchById(q.branchId).name)}</strong></div>
-          ${q.lines.map(ln => `<div class="m-kv-row"><span>${esc(warehouseItem(ln.itemId).name)}</span><b>${bdi(ln.qty)}</b></div>`).join('')}
-          <div class="journey-tools">${q.status === 'request' ? button('إصدار سند التسليم', `data-issue="${q.id}"`, true) : 'تم إصدار سند التسليم'}
-            ${button('رجوع','data-end-request')}</div>`);
-      return;
-    }
-    const title = officer ? 'طلبات الفروع' : 'طلبات عهدة الفرع';
-    screenRoot.innerHTML = pageHeading(title) + (!officer ?
-      `<div class="journey-tools"><strong>${esc(getActiveBranch().name)}</strong>${button('طلب عهدة جديد','data-start-request',true)}</div>` : '') +
-      listCard(officer ? 'سجل الطلبات' : title, queue.length ? queue.map(q => {
-        const br = getBranchById(q.branchId);
-        const status = {request:'جديد',issued:'بانتظار إقرار المدير',received:'مقر بالاستلام'}[q.status];
-        return `<div class="m-kv-row"><span>طلب ${bdi(q.id)} · ${esc(br.name)} · ${esc(br.manager)}</span>
-          <span class="status-pill ${q.status === 'received' ? 'st-ok' : 'st-info'}">${status}</span>
-          ${officer ? button('عرض', `data-request-review="${q.id}"`) : ''}</div>`;
-      }).join('') : '<div class="empty-state">لا توجد طلبات حاليا</div>');
+    const reserved = new Map();
+    return [...groups.values()].map(group => {
+      const item = warehouseItem(group.itemId);
+      const forDelivery = item ? state.orderPurchases.filter(p => p.status === 'received' && p.itemId === item.id)
+        .reduce((sum,p) => sum + p.qty, 0) : 0;
+      const balance = item ? Math.max(0, item.total - item.issued - forDelivery) : 0;
+      const available = Math.min(group.qty, Math.max(0, balance - (reserved.get(group.itemId) || 0)));
+      if (item) reserved.set(group.itemId, (reserved.get(group.itemId) || 0) + available);
+      return {...group, item, balance, available, remaining: group.qty - available};
+    });
   }
 
   function requestLine() {
-    const options = state.warehouseItems.filter(it => it.active && it.total > it.issued);
     return `<div class="journey-request-line">
-      <label class="form-field">الصنف<select class="ui-select" name="item" required><option value="">اختيار الصنف</option>
-        ${options.map(it => `<option value="${it.id}">${esc(it.name)}</option>`).join('')}</select></label>
-      <label class="form-field">العدد<input class="ui-input" name="qty" min="1" type="number" required></label>
-      ${button('حذف البند','data-remove-request-line')}</div>`;
+      <label class="form-field"><span>التصنيف <small>اختياري</small></span><select class="ui-select" name="category"><option value="">بدون تصنيف</option>
+        ${state.categories.map(category => `<option>${esc(category)}</option>`).join('')}</select></label>
+      <label class="form-field">اسم الصنف<input class="ui-input" name="item" placeholder="مثال: كرات سلة" maxlength="100" required autocomplete="off">
+      </label><label class="form-field">الكمية<input class="ui-input" name="qty" min="1" max="9999" type="number" inputmode="numeric" required></label>
+      <button type="button" class="btn-row custody-remove-line" data-remove-request-line aria-label="حذف الصنف">${ICONS.close || '×'}</button><div class="custody-suggestions" aria-label="الأصناف المطابقة" hidden></div></div>`;
+  }
+
+  function orderSources(sources) {
+    const totals = new Map();
+    for (const {order, line, qty} of sources) {
+      totals.set(order.id, (totals.get(order.id) || 0) + (qty ?? line.qty));
+    }
+    return `<div class="custody-sources">${[...totals].map(([id, qty]) => `<span>${bdi(requestNumber({id}))} · ${bdi(qty)} قطعة</span>`).join('')}</div>`;
+  }
+
+  function requestResult(order) {
+    const reviewed = order.lines.every(line => line.result);
+    return `<article class="custody-record">
+      <div class="custody-record-head"><strong>طلب ${bdi(requestNumber(order))}</strong>
+      <span class="status-pill ${reviewed ? 'st-ok' : 'st-info'}">${reviewed ? 'تمت المراجعة' : 'بانتظار المراجعة'}</span></div>
+      ${order.lines.map(line => {
+        const result = line.result;
+        const purchase = result?.purchaseId ? state.orderPurchases.find(p => p.id === result.purchaseId) : null;
+        const vouchers = [result?.voucher, purchase?.voucher].filter(Boolean);
+        return `<div class="custody-result-line">
+          <div class="custody-record-head"><strong>${esc(line.name)}</strong><span>${bdi(line.qty)} قطعة</span></div>
+          ${result?.available ? kv('متوفر', `${bdi(result.available)} قطعة · سند ${bdi(result.voucher)}`) : ''}
+          ${purchase ? kv(purchase.status === 'issued' ? 'تم توفيره بالشراء' : purchase.status === 'received' ? 'جاهز للتسليم' : 'قيد الشراء',
+            `${bdi(result.remaining)} قطعة${purchase.voucher ? ' · سند ' + bdi(purchase.voucher) : ''}`) : ''}
+          ${vouchers.map(code => {
+            const voucher = state.requests.find(entry => entry.voucher === code);
+            return button(voucher?.status === 'issued' ? 'تأكيد مدير الفرع بالاستلام' : 'عرض السند', `data-handover="${voucher?.id}"`);
+          }).join('')}
+        </div>`;
+      }).join('')}
+    </article>`;
+  }
+
+  function renderRequestScreen(officer) {
+    const branch = getActiveBranch();
+    if (!officer) {
+      const orders = state.orders.filter(order => order.branchId === branch.id).slice().reverse();
+      screenRoot.innerHTML = pageHeading(state.requestDraft ? 'طلب عهدة جديد' : 'طلبات عهدة الفرع', state.requestDraft ? 'requests' : '') +
+        (state.requestDraft ? listCard(esc(branch.name), `<form id="journey-request" class="form-card-body custody-form">
+          <div id="request-lines">${requestLine()}</div>
+          <div class="custody-actions">${button('إضافة صنف','data-add-request-line')}
+          <button type="submit" class="btn-primary">إرسال الطلب</button>${button('رجوع','data-end-request')}</div>
+        </form>`) : `<div class="custody-toolbar">${button('طلب عهدة جديد','data-start-request',true)}</div>` +
+        listCard('سجل الطلبات', orders.length ? orders.map(requestResult).join('') : '<div class="empty-state">لا توجد طلبات</div>'));
+      return;
+    }
+    const reviewing = state.requestReview && state.branches.find(item => item.id === state.requestReview);
+    if (!reviewing) {
+      screenRoot.innerHTML = pageHeading('طلبات الفروع') + listCard('طلبات بانتظار المراجعة', state.branches.map(item => {
+        const groups = orderGroups(item.id);
+        return groups.length ? `<button type="button" class="m-list-btn custody-list-link" data-review-branch="${item.id}">
+          <span><strong>${esc(item.name)}</strong><small>${bdi(new Set(groups.flatMap(g => g.sources.map(s => s.order.id))).size)} طلب</small></span>
+          ${ICONS.chevLeft}</button>` : '';
+      }).join('') || '<div class="empty-state">لا توجد طلبات بانتظار المراجعة</div>');
+      return;
+    }
+    const groups = orderGroups(reviewing.id);
+    const available = groups.reduce((total, group) => total + group.available, 0);
+    const remaining = groups.reduce((total, group) => total + group.remaining, 0);
+    const action = available ? (remaining ? 'إصدار السند والإحالة للمشتريات' : 'إصدار سند التسليم') : 'الإحالة للمشتريات';
+    const counts = ['المطلوب', 'المتاح بالمستودع', 'للتسليم', 'للمشتريات'];
+    const table = `<table class="admin-table custody-review-table" role="table">
+      <thead><tr><th scope="col">الصنف</th>${counts.map(label => `<th scope="col">${label}</th>`).join('')}<th scope="col">الحالة</th></tr></thead>
+      <tbody role="rowgroup">${groups.map((group, index) => {
+        const sourceTotals = new Map();
+        for (const {order, line} of group.sources) {
+          sourceTotals.set(order.id, (sourceTotals.get(order.id) || 0) + line.qty);
+        }
+        const sources = sourceTotals.size > 1 ? `<small class="custody-review-sources" aria-label="مصادر الطلب">
+          ${[...sourceTotals].map(([id, qty]) => `طلب ${bdi(id)}: ${bdi(qty)}`).join(' · ')}
+        </small>` : '';
+        const values = [group.qty, group.balance, group.available, group.remaining];
+        return `<tr class="custody-review-line" role="row">
+          <th scope="row" role="rowheader" class="custody-review-item">
+            <strong>${esc(group.item?.name || group.name)}</strong>${sources}
+            ${!group.item ? `<label class="form-field custody-stock-link">ربط بصنف في المستودع
+              <select class="ui-select" data-link-request="${index}"><option value="">بدون ربط</option>
+              ${state.warehouseItems.filter(item => item.active).map(item => `<option value="${item.id}">${esc(item.name)}</option>`).join('')}
+              </select></label>` : ''}
+          </th>
+          ${values.map((qty, i) => `<td role="cell" class="custody-review-value"><span class="custody-review-label">${counts[i]}</span>${bdi(qty)}</td>`).join('')}
+          <td role="cell" class="custody-review-status"><span class="status-pill ${group.remaining ? group.available ? 'st-warn' : 'st-off' : 'st-ok'}">
+            ${group.remaining ? group.available ? 'متوفر جزء منه' : 'غير متوفر' : 'متوفر'}</span></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+    screenRoot.innerHTML = pageHeading('مراجعة طلبات العهدة', 'reviews') + listCard(esc(reviewing.name), table) +
+      `<div class="custody-actions custody-review-foot">
+        ${groups.length ? `<p>للتسليم ${pieceCount(available)} · للمشتريات ${pieceCount(remaining)}</p>${button(action, `data-fulfill-order="${reviewing.id}"`,true)}` : ''}
+        ${button('رجوع','data-end-request')}</div>`;
+  }
+
+  function pieceCount(qty) {
+    if (qty === 1) return 'قطعة واحدة';
+    if (qty === 2) return 'قطعتان';
+    const lastTwo = qty % 100;
+    return bdi(qty) + (lastTwo >= 3 && lastTwo <= 10 ? ' قطع' : ' قطعة');
+  }
+
+  function issueOrderVoucher(branchId, quantities) {
+    const branch = getBranchById(branchId);
+    const id = 1 + Math.max(0, ...state.requests.map(request => request.id));
+    const voucher = 'CST-2026-' + String(20 + id).padStart(4, '0');
+    const lines = [...quantities].map(([itemId, qty]) => ({itemId, qty}));
+    for (const line of lines) warehouseItem(line.itemId).issued += line.qty;
+    const date = '2026-12-15';
+    state.requests.push({id, branchId, status:'issued', lines, voucher});
+    state.vouchers.push({code:voucher, date, branch:branch.name, manager:branch.manager, year:'2026',
+      sourceType:'تسليم من طلب عهدة', status:'بانتظار تأكيد مدير الفرع بالاستلام',
+      items:lines.map(({itemId, qty}) => {
+        const {name, category, unit, condition} = warehouseItem(itemId);
+        return {name, category, unit, qty, condition, notes:'غير متاح'};
+      })});
+    return voucher;
+  }
+
+  function reviewOrders(branchId) {
+    const groups = orderGroups(branchId);
+    if (!groups.length) return;
+    const stock = new Map();
+    for (const group of groups) {
+      if (group.available) stock.set(group.itemId, group.available);
+    }
+    const voucher = stock.size ? issueOrderVoucher(branchId, stock) : null;
+    for (const group of groups) {
+      let purchase;
+      if (group.remaining) {
+        purchase = state.orderPurchases.find(entry => entry.branchId === branchId && entry.status === 'pending' &&
+          (group.itemId ? entry.itemId === group.itemId : !entry.itemId && requestNameKey(entry.name) === requestNameKey(group.name)));
+        if (!purchase) {
+          purchase = {id: state.nextOrderPurchase++, branchId, name:group.item?.name || group.name, category:group.item?.category || group.category,
+            itemId:group.itemId, status:'pending', qty:0, sources:[]};
+          state.orderPurchases.push(purchase);
+        }
+      }
+      let available = group.available;
+      for (const {order, line} of group.sources) {
+        const take = Math.min(available, line.qty);
+        available -= take;
+        const remaining = line.qty - take;
+        line.result = {available:take, voucher:take ? voucher : null, remaining, purchaseId:remaining ? purchase.id : null};
+        if (remaining) {
+          purchase.qty += remaining;
+          purchase.sources.push({orderId:order.id, qty:remaining});
+        }
+      }
+    }
+    state.activeBranchId = branchId;
+    mark('issue', branchId);
+    const hasPurchase = groups.some(group => group.remaining);
+    state.requestReview = false;
+    if (hasPurchase) {
+      state.officerBranchFilter = branchId;
+      gotoJourney('posting');
+    } else {
+      state.selectedRequest = state.requests.find(entry => entry.voucher === voucher).id;
+      gotoJourney('handover');
+    }
+    showToast(voucher ? (hasPurchase ? 'تم إصدار السند وإحالة المتبقي للمشتريات' : 'تم إصدار سند التسليم') : 'تمت الإحالة للمشتريات');
+  }
+
+  function requestPurchasesCard() {
+    const branchId = state.officerBranchFilter;
+    const entries = state.orderPurchases.filter(p => branchId === 'all' || p.branchId === branchId);
+    if (!entries.length) return '';
+    const statuses = {pending:'قيد الشراء',received:'جاهز للتسليم',issued:'تم إصدار السند'};
+    return listCard('مشتريات طلبات العهدة', entries.map(p => `<article class="custody-record">
+      <div class="custody-record-head"><strong>${esc(p.name)}</strong><span class="status-pill ${p.status === 'issued' ? 'st-ok' : p.status === 'received' ? 'st-info' : 'st-warn'}">${statuses[p.status]}</span></div>
+      ${kv('الفرع', esc(getBranchById(p.branchId).name))}${kv('الكمية', `${bdi(p.qty)} قطعة`)}
+      <details class="custody-links" open><summary>مصادر الطلب</summary>${orderSources(p.sources.map(source => ({order:{id:source.orderId},qty:source.qty})))}</details>
+      <div class="custody-actions">${p.status === 'pending' ? button('تسجيل الشراء والاستلام', `data-order-purchase="${p.id}"`, true)
+        : p.status === 'received' ? button('إصدار سند التسليم', `data-issue-purchase="${p.id}"`, true)
+        : button(`عرض سند ${bdi(p.voucher)}`, `data-handover="${state.requests.find(q => q.voucher === p.voucher).id}"`)}</div>
+    </article>`).join(''));
+  }
+
+  function fulfillPurchase(id, receive) {
+    const record = state.orderPurchases.find(p => p.id === id);
+    if (!record || record.status !== (receive ? 'pending' : 'received')) return;
+    if (receive) {
+      const item = warehouseItem(record.itemId) || state.warehouseItems.find(item => requestNameKey(item.name) === requestNameKey(record.name));
+      record.itemId = item?.id ?? (1 + Math.max(0, ...state.warehouseItems.map(item => item.id)));
+      if (item) item.total += record.qty;
+      else state.warehouseItems.push({id:record.itemId, name:record.name, category:record.category || 'مشتريات الفروع',
+        location:'المستودع', unit:'قطعة', total:record.qty, issued:0, condition:'جديد', active:true});
+      record.status = 'received';
+    } else {
+      record.voucher = issueOrderVoucher(record.branchId, new Map([[record.itemId, record.qty]]));
+      record.status = 'issued';
+    }
+    render();
+    showToast(receive ? 'تم استلام المشتريات وأصبحت جاهزة للتسليم' : 'تم إصدار سند التسليم');
   }
 
   function countCondition(line, count) {
@@ -12465,6 +12610,12 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     </select>`;
   }
 
+  function releaseStock(stock, recorded, intact) {
+    const released = Math.min(stock.issued, recorded);
+    stock.issued -= released;
+    stock.total += intact - released;
+  }
+
   function settleInventory(wf) {
     const branch = getActiveBranch();
     for (const ln of wf.invLines) {
@@ -12472,7 +12623,9 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       ln.postedQty = n;
       if (ln.sourceLabel === 'شراء') {
         const p = state.purchases.find(row => row.id === Number(ln.ref));
-        if (!p || !n) continue;
+        if (!p) continue;
+        p.clearedQty = (p.clearedQty || 0) + ln.recorded;
+        if (!n) continue;
         p.received = (p.received || 0) + n;
         const stock = warehouseItem(p.linkedItemId);
         if (stock) stock.total += n;
@@ -12487,56 +12640,111 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         const line = q?.lines.find(row => warehouseItem(row.itemId).name === ln.name);
         if (!line) {
           const base = wf.baseHoldings.find(row => row.name === ln.name && row.ref === ln.ref);
-          if (base) base.qty = Math.max(0,base.qty - n);
+          if (base) {
+            base.qty = Math.max(0, base.qty - ln.recorded);
+            const stock = state.warehouseItems.find(item => item.name === ln.name);
+            if (stock) releaseStock(stock, ln.recorded, n);
+            else if (n) {
+              const id = Math.max(...state.warehouseItems.map(item => item.id)) + 1;
+              state.warehouseItems.push({id,name:ln.name,category:'مرتجعات العهد',location:'المستودع',
+                unit:'قطعة',total:n,issued:0,condition:'مستعمل',active:true});
+            }
+          }
         }
         if (line) {
+          line.clearedQty = (line.clearedQty || 0) + ln.recorded;
           line.received = (line.received || 0) + n;
           const stock = warehouseItem(line.itemId);
-          stock.issued = Math.max(0, stock.issued - n);
+          releaseStock(stock, ln.recorded, n);
         }
       }
     }
   }
 
+  function warehouseScope() {
+    return currentRoleIsOfficer() ? state.scope.warehouse || 'warehouse-only' : getActiveBranchId();
+  }
+
+  function warehousePicker() {
+    const scope = warehouseScope();
+    const options = [['warehouse-only','المستودع فقط'], ['all','كافة الفروع'], ...state.branches.map(branch => [branch.id,branch.name])];
+    return `<label class="journey-scope">المعروض<select class="ui-select" data-report-scope="warehouse">
+      ${options.map(([id,label]) => `<option value="${id}" ${scope === id ? 'selected' : ''}>${esc(label)}</option>`).join('')}
+    </select></label>`;
+  }
+
   function renderWarehouse() {
     screenRoot.innerHTML = pageHeading('جرد المستودع') +
-      `<div class="journey-tools">${scopePicker('warehouse')}${button('طباعة الجرد','data-open-paper="warehouse"',true)}</div>` +
+      `<div class="journey-tools journey-report-tools">${warehousePicker()}${button('طباعة الجرد','data-open-paper="warehouse"',true)}</div>` +
       warehouseGroups(false);
   }
 
   function warehouseGroups(paper) {
-    const kind = 'warehouse';
-    const branches = visibleBranches(kind);
-    const general = state.warehouseItems.filter(it => it.category !== 'مشتريات الفروع').map(it => {
-      const branchReceipts = state.purchases.filter(p => p.linkedItemId === it.id)
-        .reduce((sum,p) => sum + (p.received || 0), 0);
-      return {...it, total:it.total - branchReceipts};
-    });
-    const purchases = state.purchases.filter(p => branches.some(br => br.id === p.branchId));
-    const selectedCat = state.paperWarehouseCat;
-    const groups = [];
-    if (branches.length > 1) {
-      groups.push({title:'المستودع', rows:general.filter(it => selectedCat === 'all' || it.category === selectedCat)
-        .map(it => ({name:it.name, category:it.category, location:it.location, total:it.total, issued:it.issued, stock:it.total - it.issued}))});
+    const scope = warehouseScope();
+    const warehouse = scope === 'warehouse-only';
+    const branches = warehouse ? [] : scope === 'all' ? state.branches : [getBranchById(scope)];
+    const groups = warehouse
+      ? [{id:'warehouse-only', label:'رصيد المستودع', rows:state.warehouseItems.map(item => {
+          const reserved = state.orderPurchases.filter(p => p.status === 'received' && p.itemId === item.id).reduce((sum,p) => sum + p.qty, 0);
+          return {name:item.name, source:item.category, reference:item.location, qty:Math.max(0, item.total - item.issued), reserved};
+        }).filter(row => row.qty > 0)}]
+      : branches.map(branch => ({id:branch.id,label:branch.name,rows:getCurrentBranchHoldings(branch.id).map(row => {
+          const purchase = row.sourceLabel === 'شراء' && state.purchases.find(p => String(p.id) === row.ref);
+          const canSeeMoney = purchase && (currentRoleIsOfficer() || (state.managerCanViewMoney && ownsBranchPurchase(purchase)));
+          return {name:row.name, source:purchase ? 'مشتريات الفرع' : 'من المستودع', reference:purchase ? '' : row.ref,
+            qty:row.qty, amount:canSeeMoney ? purchase.amount : null};
+        })}));
+    const sum = rows => rows.reduce((total,row) => total + row.qty, 0);
+    return groups.map(({id,label,rows}) => {
+      const showMoney = rows.some(row => row.amount != null);
+      const headings = ['الصنف', ...(warehouse ? ['التصنيف', 'مكان الحفظ'] : ['المصدر']), 'الكمية', ...(showMoney ? ['مبلغ الشراء'] : [])];
+      return `<section class="${paper ? 'pdf-section' : 'section-card journey-card'}" data-warehouse-group="${id}">
+        <div class="${paper ? 'pdf-section-head' : 'journey-section-title'}">${paper ? '' : ICONS.list}<h2>${esc(label)}</h2></div>
+        ${rows.length ? `<table class="${paper ? 'pdf-table' : 'admin-table journey-table'}${warehouse ? '' : ' custody-inventory-table'}">
+          <thead><tr>${headings.map(head => `<th scope="col">${head}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(row => `<tr><td data-label="الصنف"><strong>${esc(row.name)}</strong></td>
+            <td data-label="${headings[1]}"><span>${esc(row.source)}${!warehouse && row.reference ? `<small class="custody-source-ref">${bdi(row.reference)}</small>` : ''}</span></td>
+            ${warehouse ? `<td data-label="مكان الحفظ">${esc(row.reference)}</td>` : ''}
+            <td data-label="الكمية">${bdi(row.qty)}${row.reserved ? ` <small>منها ${bdi(row.reserved)} للتسليم</small>` : ''}</td>
+            ${showMoney ? `<td data-label="مبلغ الشراء">${row.amount == null ? '—' : `<span class="money-val">${bdi(fmtMoney(row.amount))} ريال</span>`}</td>` : ''}</tr>`).join('')}</tbody>
+        </table>` : '<div class="empty-state">لا توجد عهد في هذا الفرع</div>'}
+        <div class="journey-total"><strong>${warehouse ? 'القطع الموجودة بالمستودع' : 'القطع في عهدة الفرع'}</strong><span>${bdi(sum(rows))} قطعة</span></div>
+      </section>`;
+    }).join('') + (scope === 'all' ? `<div class="journey-total"><strong>القطع في عهدة كافة الفروع</strong><span>${bdi(sum(groups.flatMap(group => group.rows)))} قطعة</span></div>` : '');
+  }
+
+  function clearanceState(branchId) {
+    const wf = getWorkflow(branchId);
+    if (state.clearances[branchId]) return {ready:false, label:'تم إصدار المحضر'};
+    if (wf.invPhase === 'saved') return {ready:true, label:'تم حفظ الجرد'};
+    if (state.orders.some(order => order.branchId === branchId && order.lines.some(line => !line.result))) {
+      return {ready:false, label:'بانتظار مراجعة الطلب'};
     }
-    for (const br of branches) {
-      const rows = selectedCat !== 'all' && selectedCat !== 'مشتريات الفروع' ? [] :
-        purchases.filter(p => p.branchId === br.id && p.status === 'in_custody')
-          .map(p => ({name:p.itemName, category:'مشتريات الفروع', location:br.name, total:p.qty, issued:p.qty - (p.received || 0), stock:p.received || 0, amount:p.amount}));
-      groups.push({title:br.name, branch:br.id, rows});
-    }
-    const sum = rows => rows.reduce((total,row) => total + row.stock, 0);
-    const rowsAll = groups.flatMap(g => g.rows);
-    return groups.map(g => `<section class="${paper ? 'pdf-section' : 'section-card journey-card'}" ${g.branch ? `data-report-branch="${g.branch}"` : ''}>
-      <div class="${paper ? 'pdf-section-head' : 'journey-section-title'}"><h2>${esc(g.title)}</h2></div>
-      ${g.rows.length ? `<table class="${paper ? 'pdf-table' : 'admin-table journey-table'}">
-        <thead><tr><th>الصنف</th><th>التصنيف</th><th>مكان الحفظ</th><th>الإجمالي</th><th>لدى الفروع</th><th>بالمستودع</th><th>مبلغ الشراء</th></tr></thead>
-        <tbody>${g.rows.map(row => `<tr><td data-label="الصنف"><strong>${esc(row.name)}</strong></td><td data-label="التصنيف">${esc(row.category)}</td><td data-label="مكان الحفظ">${esc(row.location || 'المستودع')}</td><td data-label="الإجمالي">${bdi(row.total)}</td>
-          <td data-label="لدى الفروع">${bdi(row.issued)}</td><td data-label="بالمستودع" data-stock>${bdi(row.stock)}</td>
-          <td data-label="مبلغ الشراء">${row.amount == null ? '—' : bdi(fmtMoney(row.amount)) + ' ريال'}</td></tr>`).join('')}</tbody></table>
-        <div class="journey-total"><strong>مجموع ${g.branch ? 'الفرع' : 'المستودع'}</strong><span>بالمستودع ${bdi(sum(g.rows))} قطعة</span></div>` :
-        `<p class="journey-tools">${g.branch ? 'لا توجد سجلات لهذا الفرع حاليا' : 'لا توجد سجلات للمستودع حاليا'}</p>`}
-    </section>`).join('') + `<div class="journey-total" data-grand-total><strong>المجموع الكلي</strong><span>بالمستودع ${bdi(sum(rowsAll))} قطعة</span></div>`;
+    if (getBranchPendingPurchasesCount(branchId)) return {ready:false, label:'بانتظار استكمال المشتريات'};
+    const stage = getPeriodStage(getBranchById(branchId));
+    const labels = {empty:'لا توجد عهد لبدء الجرد',awaiting_ack:'بانتظار تأكيد الاستلام',
+      matching:'بانتظار مطابقة الكشف',shortage:'بانتظار استكمال النقص',confirm:'بانتظار مراجعة الإفادة',
+      matched:'بانتظار حفظ الجرد',inventory:'بانتظار حفظ الجرد'};
+    return {ready:false, label:labels[stage.key] || 'بانتظار كشف نهاية الفترة'};
+  }
+
+  function clearanceEntry(id, primary = false) {
+    if (state.clearances[id]) return '';
+    const status = clearanceState(id);
+    return status.ready
+      ? `<button type="button" class="${primary ? 'btn-primary' : 'btn-row'} custody-clearance-action" data-open-clearance="${id}">إصدار إخلاء الطرف</button>`
+      : `<small class="custody-readiness">${status.label}</small>`;
+  }
+
+  function clearanceArchive() {
+    const ready = state.branches.filter(branch => clearanceState(branch.id).ready);
+    const waiting = state.branches.filter(branch => !clearanceState(branch.id).ready && !state.clearances[branch.id]);
+    return listCard('جاهز للإخلاء', ready.length ? ready.map(branch => `<div class="m-kv-row custody-ready-row"><strong>${esc(branch.name)}</strong>${clearanceEntry(branch.id)}</div>`).join('')
+      : '<div class="empty-state">لا توجد فروع جاهزة للإخلاء</div>') +
+      (waiting.length ? listCard('بانتظار الاستكمال', waiting.map(branch => `<div class="m-kv-row"><strong>${esc(branch.name)}</strong>${clearanceEntry(branch.id)}</div>`).join('')) : '') +
+      listCard('محاضر إخلاء الطرف', Object.entries(state.clearances).map(([id, c]) => `<div class="m-kv-row">
+        <strong>${esc(getBranchById(id).name)}</strong><span>${bdi(c.number)}</span>${button('عرض',`data-open-clearance="${id}"`)}</div>`).join('') ||
+        '<div class="empty-state">لا توجد محاضر صادرة</div>');
   }
 
   function renderJourneyView() {
@@ -12562,35 +12770,43 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       const heading = 'سند تسليم ' + q.voucher;
       screenRoot.innerHTML = pageHeading(heading, currentRoleIsOfficer() ? '' : 'my') +
         listCard('البنود', `<div class="journey-tools"><strong>${esc(getBranchById(q.branchId).name)}</strong>
-          <span class="status-pill ${q.status === 'received' ? 'st-ok' : 'st-info'}">${q.status === 'received' ? 'مقر بالاستلام' : 'بانتظار إقرار المدير'}</span>
+          <span class="status-pill ${q.status === 'received' ? 'st-ok' : 'st-info'}">${q.status === 'received' ? 'تم تأكيد الاستلام' : 'بانتظار تأكيد مدير الفرع بالاستلام'}</span>
           ${button('طباعة',`data-print-handover="${q.voucher}"`)}
           ${button('طباعة جدول العهد فقط',`data-open-voucher-paper="${q.voucher}"`)}</div>` +
           q.lines.map(ln => `<div class="m-kv-row"><span>${esc(warehouseItem(ln.itemId).name)}</span><strong>${bdi(ln.qty)}</strong></div>`).join('') +
           (!currentRoleIsOfficer() && q.status === 'issued' ?
-            `<div class="journey-tools">${button('إقرار بالاستلام',`data-ack="${q.id}"`,true)}</div>` : ''));
+            `<div class="journey-tools">${button('تأكيد مدير الفرع بالاستلام',`data-ack="${q.id}"`,true)}</div>` : ''));
       return;
     }
     if (state.view === 'clearance') {
       const br = getActiveBranch();
       const wf = getWorkflow();
       const document = state.clearances[br.id];
-      screenRoot.innerHTML = pageHeading(state.clearanceDraft ? 'معاينة محضر إخلاء طرف' : 'أرشيف إخلاء الطرف', 'tracking') +
-        listCard(state.clearanceDraft ? 'معاينة محضر إخلاء طرف' : 'محاضر إخلاء الطرف',
-          state.clearanceDraft ? `<div class="journey-tools"><strong>${esc(br.name)} · ${esc(br.manager)}</strong></div>` +
-            groupedReport('inventory',false,[{br,rows:document?.rows || reportData('inventory',br)}]) +
-            `<div class="journey-tools">${document ? button('طباعة المحضر','data-open-paper="clearance"') :
-              wf.invPhase === 'saved' ?
-                (wf.invLines.some(ln => ln.postedQty < ln.recorded) ?
-                  '<label class="form-field">ملاحظات الاعتماد<textarea class="ui-input" id="cl-notes" maxlength="1500"></textarea></label>' : '') +
-                button('اعتماد إخلاء طرف','data-approve-clearance',true) : 'يتم حفظ جرد نهاية الفترة قبل الاعتماد'}</div>` :
-            Object.entries(state.clearances).map(([id,c]) =>
-              `<div class="m-kv-row"><strong>${esc(getBranchById(id).name)}</strong><span>${bdi(c.number)}</span>${button('عرض',`data-open-clearance="${id}"`)}</div>`).join(''));
+      if (!state.clearanceDraft) {
+        screenRoot.innerHTML = pageHeading('إخلاء طرف', 'tracking') + clearanceArchive();
+        return;
+      }
+      screenRoot.innerHTML = pageHeading(document ? 'محضر إخلاء طرف' : 'معاينة محضر إخلاء طرف', 'tracking') +
+        listCard(esc(br.name),
+          `<div class="journey-tools"><strong>${esc(br.manager)}</strong>${document ? bdi(document.number) : ''}</div>` +
+          groupedReport('inventory',false,[{br,rows:document?.rows || reportData('inventory',br)}]) +
+          `<div class="journey-tools">${document ? button('طباعة المحضر','data-open-paper="clearance"',true) :
+            wf.invPhase === 'saved' ?
+              (wf.invLines.some(ln => ln.postedQty < ln.recorded) ?
+                '<label class="form-field">ملاحظات الاعتماد<textarea class="ui-input" id="cl-notes" maxlength="1500"></textarea></label>' : '') +
+              button('إصدار إخلاء الطرف','data-approve-clearance',true) : clearanceState(br.id).label}</div>`);
     }
   }
 
   function decorateJourneyView() {
     const kind = state.view;
     const officer = currentRoleIsOfficer();
+    if (kind === 'my' && state.myTab === 'todo') {
+      $('.page-header', screenRoot)?.insertAdjacentHTML('afterend', `<div class="custody-toolbar">${button('طلب عهدة جديد','data-new-order',true)}</div>`);
+    }
+    const addRequestPurchases = () => {
+      if (kind === 'posting') $('.page-header',screenRoot)?.insertAdjacentHTML('afterend', requestPurchasesCard());
+    };
     if (kind === 'my' && getWorkflow().invPhase === 'saved' && state.clearances[getActiveBranchId()]) {
       screenRoot.insertAdjacentHTML('beforeend', `<div class="journey-tools">${button('طباعة محضر إخلاء طرف', 'data-open-paper="clearance"')}</div>`);
     }
@@ -12602,6 +12818,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     if (groups.length > 1) {
       const filter = kind === 'posting' ? $('.card-toolbar',screenRoot)?.outerHTML || '' : '';
       screenRoot.innerHTML = pageHeading(title, kind === 'posting' ? '' : 'tracking') + toolbar + filter + groupedReport(kind);
+      addRequestPurchases();
       return;
     }
     const heading = $('.page-header', screenRoot);
@@ -12611,6 +12828,7 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     if (heading) {
       $('h1', heading).textContent = mobileLayout ? title : `${title} · ${groups[0].name}`;
       heading.insertAdjacentHTML('afterend', toolbar);
+      addRequestPurchases();
     }
     if (kind === 'holdings') return;
     if (kind === 'inventory' && !periodInventoryStarted(getWorkflow())) {
@@ -12634,17 +12852,17 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       const paperKind = kind || 'inventory';
       const branches = view === 'paper-clearance' ? [getActiveBranch()] : visibleBranches(paperKind);
       const title = view === 'paper-clearance' ? 'محضر إخلاء طرف' : journeyLabels[paperKind];
-      const scopeTitle = branches.length > 1 ? 'كافة الفروع' : branches[0].name;
+      const scopeTitle = paperKind === 'warehouse'
+        ? warehouseScope() === 'warehouse-only' ? 'المستودع فقط' : warehouseScope() === 'all' ? 'كافة الفروع' : getBranchById(warehouseScope()).name
+        : branches.length > 1 ? 'كافة الفروع' : branches[0].name;
       const clearance = view === 'paper-clearance' ? state.clearances[getActiveBranchId()] : null;
       const outcome = clearance?.notes ? 'مخلى مع ملاحظات' : clearance ? 'مخلى بلا التزامات' : '';
       paper.innerHTML = officialPaperHeader(title + ' · ' + scopeTitle, outcome) +
+        (clearance ? `<div class="journey-total"><strong>رقم المحضر</strong><span>${bdi(clearance.number)}</span></div>` : '') +
         (paperKind === 'warehouse' ? warehouseGroups(true) : groupedReport(paperKind,true,
           clearance?.rows ? [{br:branches[0],rows:clearance.rows}] : undefined)) +
         (clearance?.notes ? `<div class="journey-total"><strong>ملاحظات الاعتماد</strong><span>${esc(clearance.notes)}</span></div>` : '') + officialPaperFooter(false);
-      bar.innerHTML = `<div class="pdf-actions-left">${isScoped ? scopePicker(paperKind) : ''}
-        ${paperKind === 'warehouse' ? `<label class="journey-scope">التصنيف<select id="paper-wh-cat" class="ui-select">
-          <option value="all">كل التصنيفات</option>${[...new Set(state.warehouseItems.map(x => x.category)), 'مشتريات الفروع'].filter((x,i,a) => a.indexOf(x) === i)
-            .map(c => `<option value="${esc(c)}" ${state.paperWarehouseCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}</div>
+      bar.innerHTML = `<div class="pdf-actions-left">${paperKind === 'warehouse' ? warehousePicker() : isScoped ? scopePicker(paperKind) : ''}</div>
         <button type="button" class="btn-primary" id="btn-print-paper">${ICONS.printer} طباعة الورقة</button>`;
     } else {
       if (isTable && !getVisibleVouchers().some(v => v.code === state.paperVoucherCode)) {
@@ -12682,7 +12900,8 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         if (!name) continue;
         const stock = $('[data-stock]',row);
         const summary = cells.find(cell => cell.dataset.label === 'الوضع' && !cell.textContent.includes('غير متاح'));
-        const qty = cells.find(cell => cell.dataset.label === 'العدد');
+        const quantityCell = cells.find(cell => ['العدد','الكمية'].includes(cell.dataset.label));
+        const qty = quantityCell?.querySelector('bdi')?.textContent ?? quantityCell?.textContent.trim();
         const control = document.createElement('button');
         control.className = 'm-list-btn journey-report-row';
         control.type = 'button';
@@ -12691,8 +12910,8 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         control.innerHTML = `<div class="m-row-top"><span class="m-row-title">${esc(name)}</span>
           ${stock ? `<span class="m-badge st-ok" data-stock>${esc(stock.textContent)}</span>` :
             summary ? `<span class="m-badge ${summary.textContent.includes('وصل لمسؤول') ? 'st-info' : 'st-ok'}">${esc(summary.textContent)}</span>` : ''}</div>
-          <div class="m-row-mid"><span class="m-row-sub">${stock ? 'بالمستودع' : esc(cells[1]?.textContent.trim() || '')}
-            ${qty ? ' · ' + bdi(qty.textContent) + ' قطعة' : ''}</span><span class="m-row-chev">${ICONS.chevLeft}</span></div>`;
+          <div class="m-row-mid"><span class="m-row-sub">${stock ? 'بالمستودع' : esc(cells[1]?.querySelector('span')?.firstChild?.textContent.trim() || cells[1]?.textContent.trim() || '')}
+            ${qty ? ' · ' + bdi(qty) + ' قطعة' : ''}</span><span class="m-row-chev">${ICONS.chevLeft}</span></div>`;
         control.addEventListener('click', () => {
           const bodyHtml = cells.slice(1).map(cell => `<div class="m-kv-row"><span class="m-kv-lbl">${esc(cell.dataset.label)}</span>
             <span class="m-kv-val">${cell.innerHTML}</span></div>`).join('');
@@ -12723,19 +12942,17 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       (replacement.disabled ? $('.journey-step-arrows button:not(:disabled)') : replacement)?.focus();
     } else if (d.guideGo) {
       goToGuideStep(d.guideGo);
-    } else if (d.guide) {
-      previewGuideStep = null;
-      state.guideTab = d.guide;
-      renderEntryOrSite();
     } else if (control.id === 'btn-reset-demo' || 'guideReset' in d) {
-      if (!window.confirm('إعادة البيانات التجريبية والبدء من جديد؟')) return true;
-      const folded = state.guideFolded;
-      try { localStorage.removeItem(storageKey); } catch {}
-      state = loadJourney();
-      state.guideFolded = folded;
-      previewGuideStep = null;
-      render();
-      showToast('تمت إعادة البيانات');
+      openConfirmDialog({title:'إعادة البيانات التجريبية',bodyHtml:'<p>تتم العودة إلى بداية سلسلة العهدة.</p>',
+        confirmLabel:'إعادة البيانات',trigger:control,onConfirm:() => {
+          const folded = state.guideFolded;
+          try { localStorage.removeItem(storageKey); } catch {}
+          state = loadJourney();
+          state.guideFolded = folded;
+          previewGuideStep = null;
+          render();
+          showToast('تمت إعادة البيانات');
+        }});
     } else if (d.account) {
       previewGuideStep = null;
       switchJourneyAccount(d.account);
@@ -12743,6 +12960,9 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     } else if (d.navToast === 'تسجيل الخروج') {
       state.account = '';
       gotoJourney('my');
+    } else if ('newOrder' in d) {
+      state.requestDraft = true;
+      gotoJourney('requests');
     } else if ('startRequest' in d) {
       state.requestDraft = true;
       render();
@@ -12751,45 +12971,37 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       render();
     } else if ('addRequestLine' in d) {
       $('#request-lines').insertAdjacentHTML('beforeend', requestLine());
+    } else if (d.orderSuggestion) {
+      const field = $('input[name="item"]',control.closest('.journey-request-line'));
+      const item = warehouseItem(Number(d.orderSuggestion));
+      field.value = item.name;
+      field.setCustomValidity('');
+      control.parentElement.hidden = true;
+      field.focus();
     } else if ('removeRequestLine' in d) {
       if ($$('.journey-request-line').length > 1) control.closest('.journey-request-line').remove();
-    } else if (d.requestReview) {
-      state.selectedRequest = Number(d.requestReview);
-      state.requestReview = true;
-      render();
-    } else if (d.issue) {
-      const q = state.requests.find(q => q.id === Number(d.issue));
-      if (!currentRoleIsOfficer() || q?.status !== 'request') return true;
-      if (q.lines.some(ln => { const it = warehouseItem(ln.itemId); return it.total - it.issued < ln.qty; })) {
-        showToast('العدد المتاح بالمستودع لا يكفي');
-        return true;
-      }
-      openConfirmDialog({title:'إصدار سند التسليم', bodyHtml:`<p>${esc(getBranchById(q.branchId).name)}</p>`,
-        confirmLabel:'إصدار سند التسليم', trigger:control, onConfirm:() => {
-          q.status = 'issued';
-          q.voucher = 'CST-2026-' + String(20 + q.id).padStart(4,'0');
-          q.lines.forEach(ln => { warehouseItem(ln.itemId).issued += ln.qty; });
-          state.vouchers.push({code:q.voucher,date:'2026-12-14',branch:getBranchById(q.branchId).name,
-            manager:getBranchById(q.branchId).manager,year:'2026',sourceType:'تسليم من طلب عهدة',status:'بانتظار إقرار المدير',
-            items:q.lines.map(ln => {const item = warehouseItem(ln.itemId); return {name:item.name,category:item.category,
-              unit:item.unit,qty:ln.qty,condition:item.condition,notes:'غير متاح'};})});
-          mark('issue', q.branchId);
-          state.requestReview = false;
-          gotoJourney('handover');
-        }});
+    } else if (d.reviewBranch && currentRoleIsOfficer()) {
+      state.requestReview = d.reviewBranch;
+      state.activeBranchId = d.reviewBranch;
+      gotoJourney('reviews');
+    } else if (d.fulfillOrder && currentRoleIsOfficer()) {
+      reviewOrders(d.fulfillOrder);
+    } else if ((d.orderPurchase || d.issuePurchase) && currentRoleIsOfficer()) {
+      fulfillPurchase(Number(d.orderPurchase || d.issuePurchase), Boolean(d.orderPurchase));
     } else if (d.handover) {
       state.selectedRequest = Number(d.handover);
       gotoJourney('handover');
     } else if (d.ack) {
       const q = state.requests.find(q => q.id === Number(d.ack) && q.branchId === getActiveBranchId());
       if (currentRoleIsOfficer() || q?.status !== 'issued') return true;
-      openConfirmDialog({title:'إقرار بالاستلام', bodyHtml:`<p>${bdi(q.voucher)}</p>`,
-        confirmLabel:'نعم، أقر بالاستلام', trigger:control, onConfirm:() => {
+      openConfirmDialog({title:'تأكيد مدير الفرع بالاستلام', bodyHtml:`<p>${bdi(q.voucher)}</p>`,
+        confirmLabel:'تأكيد الاستلام', trigger:control, onConfirm:() => {
           q.status = 'received';
-          state.vouchers.find(v => v.code === q.voucher).status = 'مقر بالاستلام';
+          state.vouchers.find(v => v.code === q.voucher).status = 'تم تأكيد الاستلام';
           mark('ack');
           state.myTab = 'current';
-          gotoJourney('my');
+          gotoJourney('requests');
+          showToast('تم تأكيد الاستلام');
         }});
     } else if ('preparePeriod' in d) {
       const br = getActiveBranch();
@@ -12800,13 +13012,13 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         preparedAt:'2026-12-14',sentAt:'',lines:holdings});
       mark('prepare');
       render();
-    } else if (d.openClearance) {
+    } else if (d.openClearance && currentRoleIsOfficer()) {
       state.activeBranchId = d.openClearance;
       state.scope.inventory = d.openClearance;
       state.clearanceDraft = true;
       gotoJourney('clearance');
     } else if ('approveClearance' in d) {
-      if (!currentRoleIsOfficer() || getWorkflow().invPhase !== 'saved') return true;
+      if (!currentRoleIsOfficer() || !clearanceState(getActiveBranchId()).ready) return true;
       const noteField = $('#cl-notes');
       if (noteField && !noteField.value.trim()) {
         noteField.setCustomValidity('ملاحظات الاعتماد مطلوبة');
@@ -12826,13 +13038,6 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
       state.paperVoucherCode = d.printHandover;
       gotoJourney('paper-handover');
     } else if (d.openPaper) {
-      if (d.openPaper === 'warehouse' && currentRoleIsOfficer()) {
-        const branch = state.guideBranches?.purchases;
-        const purchase = state.purchases.find(p => p.id === state.guidePurchases?.[branch]);
-        if (purchase?.received && visibleBranches('warehouse').some(br => br.id === branch)) {
-          mark('warehouseReceipt', branch);
-        }
-      }
       const target = {posting:'paper-purchases',warehouse:'paper-warehouse',holdings:'paper-statement',
         period:'paper-period',inventory:'paper-inventory',clearance:'paper-clearance'}[d.openPaper];
       if (viewAllowed(target)) {
@@ -12855,10 +13060,6 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
         const [kind, branch] = d.openBranchView.split(':');
         state.scope[kind] = branch;
       }
-      if (d.goView === 'warehouse') {
-        state.scope.warehouse = 'all';
-        state.paperWarehouseCat = 'all';
-      }
       if (d.goView === 'clearance') state.clearanceDraft = false;
       return false;
     }
@@ -12866,6 +13067,19 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
   }
 
   document.addEventListener('change', e => {
+    if (e.target.matches('#journey-request select[name="category"]')) {
+      $('input[name="item"]',e.target.closest('.journey-request-line')).dispatchEvent(new Event('input',{bubbles:true}));
+      return;
+    }
+    if (e.target.matches('[data-link-request]') && currentRoleIsOfficer()) {
+      const item = warehouseItem(Number(e.target.value));
+      const group = orderGroups(state.requestReview)[Number(e.target.dataset.linkRequest)];
+      if (item && group) {
+        group.sources.forEach(({line}) => { line.itemId = item.id; });
+        render();
+      }
+      return;
+    }
     if (e.target.dataset.countCondition && currentRoleIsOfficer()) {
       const id = Number(e.target.dataset.countCondition);
       const line = getWorkflow().invLines.find(ln => ln.id === id);
@@ -12878,26 +13092,54 @@ body:has(.r9-mobile .period-flow):has(.r9-actions) .live-toast {
     const selected = e.target.value;
     state.scope[kind] = selected;
     if (kind === 'posting') state.officerBranchFilter = selected;
-    if (selected !== 'all') state.activeBranchId = selected;
+    if (kind !== 'warehouse' && selected !== 'all') state.activeBranchId = selected;
     state.paperPeriodSelection = null;
     render();
+  });
+
+  document.addEventListener('input', e => {
+    if (!e.target.matches('#journey-request input[name="item"]')) return;
+    const value = requestNameKey(e.target.value);
+    const row = e.target.closest('.journey-request-line');
+    const category = $('select',row).value;
+    const suggestions = $('.custody-suggestions',row);
+    const matches = value && state.warehouseItems.filter(item => item.active && (!category || item.category === category) &&
+      requestNameKey(item.name).includes(value) && requestNameKey(item.name) !== value).slice(0,4);
+    suggestions.hidden = !matches?.length;
+    suggestions.innerHTML = matches?.length ? matches.map(item =>
+      `<button type="button" class="m-list-btn" data-order-suggestion="${item.id}">${esc(item.name)}</button>`).join('') : '';
+  });
+
+  document.addEventListener('keydown', e => {
+    const line = e.target.closest('#journey-request .journey-request-line');
+    if (!line || e.key !== 'Escape') return;
+    const suggestions = $('.custody-suggestions',line);
+    if (!suggestions.hidden) {
+      suggestions.hidden = true;
+      $('input[name="item"]',line).focus();
+    }
   });
 
   document.addEventListener('submit', e => {
     if (e.target.id !== 'journey-request') return;
     e.preventDefault();
     if (currentRoleIsOfficer()) return;
-    const lines = $$('.journey-request-line',e.target).map(row => ({itemId:Number($('select',row).value),qty:Number($('input',row).value)}));
-    const quantities = new Map();
-    for (const ln of lines) quantities.set(ln.itemId, (quantities.get(ln.itemId) || 0) + ln.qty);
-    for (const [item, qty] of quantities) {
-      const stock = warehouseItem(item);
-      if (!stock || qty < 1 || qty > stock.total - stock.issued) {
-        showToast('العدد المتاح بالمستودع لا يكفي');
-        return;
+    const lines = $$('.journey-request-line',e.target).map(row => {
+      const field = $('input[name="item"]',row);
+      const name = field.value.trim();
+      if (!name) {
+        field.setCustomValidity('اسم الصنف مطلوب');
+        field.reportValidity();
+        field.addEventListener('input', () => field.setCustomValidity(''), {once:true});
+        return null;
       }
-    }
-    state.requests.unshift({id:1 + Math.max(0, ...state.requests.map(q => q.id)),branchId:getActiveBranchId(),status:'request',lines});
+      const category = $('select',row).value;
+      const item = state.warehouseItems.find(item => item.active && (!category || item.category === category) &&
+        requestNameKey(item.name) === requestNameKey(name));
+      return {name,category,itemId:item?.id ?? null,qty:Number($('input[name="qty"]',row).value)};
+    });
+    if (lines.includes(null)) return;
+    state.orders.push({id:1 + Math.max(0, ...state.orders.map(order => order.id)),branchId:getActiveBranchId(),lines});
     state.requestDraft = false;
     mark('request');
     render();
