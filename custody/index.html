@@ -6344,7 +6344,33 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
 .r107-form-table .form-field { display:grid;gap:4px;margin:0; }
 .r107-form-table :is(input,textarea) { min-width:0;width:100%; }
 .r107-form-table input { min-height:44px; }
-.r107-form-table textarea { font-size:14px; }
+.r107-form-table textarea {
+  box-sizing:border-box;
+  height:auto;
+  min-height:44px;
+  padding:8px 10px;
+  font-size:14px;
+  line-height:1.5;
+  overflow:hidden;
+  resize:none;
+}
+.r112-return-guide span { text-wrap:balance; }
+.r112-counts { display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;break-inside:avoid; }
+.r112-counts > div {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  flex:0 0 calc((100% - 32px)/5);min-width:0;padding:8px 4px;
+  box-sizing:border-box;border:1px solid #d7e4ed;border-radius:8px;background:#f5f8fb;text-align:center;
+}
+.r112-counts dt { font-size:12px;line-height:1.4;color:#526075; }
+.r112-counts dd { order:-1;margin:0;font-size:22px;font-weight:750;line-height:1.3;color:var(--navy); }
+@media screen and (max-width:767px) {
+  .r112-counts > div { flex-basis:calc((100% - 16px)/3); }
+  .r112-return-guide .r106-notice { font-size:13px;padding:8px;gap:6px; }
+}
+@media print {
+  .r112-counts > div { flex-basis:calc((100% - 32px)/5); }
+  .r112-counts dd { font-size:18px; }
+}
 .r107-form-table .form-field > .r107-field-label { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
 .r107-form-table [data-part-field] .r107-field-label { position:static;width:auto;height:auto;clip-path:none; }
 .r107-form-table td { vertical-align:middle; }
@@ -6355,11 +6381,14 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
 .r108-purchases th { white-space:nowrap; }
 .r108-purchases .btn-row { white-space:nowrap; }
 @media(min-width:1001px) {
-  .r107-form-table th:first-child { width:24%; }
-  .r107-form-table th:nth-child(2) { width:13%; }
-  .r107-form-table th:nth-child(3) { width:172px; }
-  .r107-form-table th:nth-child(n+4):nth-child(-n+7) { width:84px; }
+  .r107-form-table th:first-child { width:13%; }
+  .r107-form-table th:nth-child(2) { width:12%; }
+  .r107-form-table th:nth-child(3) { width:94px; }
+  .r107-form-table th:nth-child(n+4):nth-child(-n+8) { width:108px;white-space:nowrap; }
   .r107-form-table .r107-review-count { flex-direction:column;align-items:stretch;gap:2px; }
+}
+@media(min-width:1200px) {
+  .r107-form-table .r106-table { table-layout:fixed; }
 }
 .r107-form-table input[inputmode="numeric"] { width:min(100%,64px);padding-inline:6px; }
 .r107-form-table .r107-review-count .form-field { min-width:0; }
@@ -6384,7 +6413,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   [data-form="reconcile"] .r106-table { table-layout:fixed; }
   [data-form="reconcile"] th:nth-child(1),[data-form="reconcile"] th:nth-child(2) { width:17%; }
   [data-form="reconcile"] th:nth-child(3) { width:8%; }
-  [data-form="reconcile"] th:nth-child(8) { width:16%; }
+  [data-form="reconcile"] th:nth-child(9) { width:16%; }
   [data-form="reconcile"] .r106-table :is(th,td) { padding:4px; }
   [data-form="reconcile"] .r107-review-count { gap:4px; }
   [data-form="reconcile"] .r107-review-count small { font-size:11px; }
@@ -6399,7 +6428,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   #journey-guide:not(.r107-steps-open) #guide-content { display:none; }
   #journey-guide.r107-steps-open .journey-account-tools,#guide-mobile-more { display:flex;align-items:center; }
   #journey-guide #journey-steps { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  #journey-guide #journey-steps li::before { display:none; }
+  #journey-guide #journey-steps li:nth-child(n)::before { display:none; }
   #journey-guide #journey-steps li { padding:4px;border:1px solid #e2e8f0;border-radius:8px; }
   #journey-guide .journey-step-name { font-size:12px;min-height:44px; }
   .r106-table,.r106-table tbody,.r106-table tr { display:block; }
@@ -6410,6 +6439,9 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   .r106-table tbody td:last-child { border-bottom:0; }
   .r106-table tbody td .r106-actions { justify-content:flex-end; }
   .r107-form-table :is(input,textarea) { font-size:16px; }
+  .r107-form-table tbody td { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .r107-form-table tbody td::before { white-space:normal;overflow-wrap:anywhere; }
+  .r107-form-table .r107-review-count { min-width:0;flex-wrap:wrap; }
 }
 </style>
 </head>
@@ -6603,7 +6635,11 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     officer:['home','reviews','deliveries','purchases','returns','inventory','tracking','warehouse','settings'],
     manager:['home','requests','deliveries','purchases','custody','returns']
   };
-  const rowKinds = [['new','جديد'],['sound','سليم'],['damaged','تالف'],['missing','مفقود']];
+  const rowKinds = [['sound','صالح للاستخدام'],['maintenance','يحتاج صيانة'],['damaged','تالف'],['consumed','مستهلك'],['missing','مفقود']];
+  const physicalKinds = rowKinds.slice(0,3);
+  const returnGuide = () => '<div class="r112-return-guide">' + notice('كمية كل صنف توزَّع على حالاته. التالف والمفقود يحتاجان ملاحظة.') + '</div>';
+  const countsSummary = lines => `<dl class="r112-counts">${rowKinds.map(([key,label]) =>
+    `<div><dt>${esc(label)}</dt><dd>${bdi(sum(lines,l => l[key] || 0))}</dd></div>`).join('')}</dl>`;
   const blank = () => ({
     account:'', branch:'nada', page:'home', scope:{}, categories:['أدوات فنون','أدوات رياضية','أدوات طبخ','أدوات تعليمية','أجهزة وأثاث']
       .map((name, i) => ({id:i+1,name,active:true})), stock:[], requests:[], deliveries:[], purchases:[], returns:[], clearances:[]
@@ -6718,6 +6754,13 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     $('.r106-error',form).textContent = '';
   }
 
+  function growTableNote(field) {
+    if (!field.getClientRects().length) return;
+    field.style.height = '44px';
+    const borders = field.offsetHeight - field.clientHeight;
+    field.style.height = Math.max(44, field.scrollHeight + borders) + 'px';
+  }
+
   function openDialog(title, body, foot = '', trigger = document.activeElement) {
     closeDialog(false);
     restoreFocus = trigger;
@@ -6727,6 +6770,10 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     $('#r106-dialog-foot').hidden = !foot;
     dialog.classList.toggle('r107-wide-dialog',Boolean($('.r107-form-table',dialog)));
     dialog.showModal();
+    $$('.r107-form-table textarea',dialog).forEach(growTableNote);
+    document.fonts?.ready.then(() => {
+      if (dialog.open) $$('.r107-form-table textarea',dialog).forEach(growTableNote);
+    });
     $('#r106-dialog-title').focus();
   }
 
@@ -7480,7 +7527,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
         `<div data-part-field hidden>${qtyField('كمية الإرجاع','take'+i,priorReturn ? prior?.qty || 0 : line.qty,0,line.qty)}</div>`;
       const conditions = rowKinds.map(([key,label]) => {
         const count = review ? line[key] || 0 : priorReturn ? prior?.[key] || 0 : key === 'sound' ? line.qty : 0;
-        const field = qtyField(review ? 'المستلم ' + label : label,key+i,count,0,line.qty);
+        const field = qtyField(label,key+i,count,0,line.qty);
         return review ? `<div class="r107-review-count"><small>الفرع ${bdi(count)}</small>${field}</div>` : field;
       });
       return [`<strong>${esc(line.name)}</strong>${review && line.note ? `<small class="r107-secondary">${esc(line.note)}</small>` : ''}${!review ? additionNote(line) : ''}`,
@@ -7493,7 +7540,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
 
   function returnEditor(r) {
     formDialog(r ? 'تعديل سند الإرجاع' : 'إرجاع العهدة','return',
-      `${r?.reply ? notice(r.reply,true) : ''}<label class="r106-row r106-partial"><span>إرجاع جزء من العهدة</span><input type="checkbox" name="partial"></label>
+      `${r?.reply ? notice(r.reply,true) : ''}${returnGuide()}<label class="r106-row r106-partial"><span>إرجاع جزء من العهدة</span><input type="checkbox" name="partial"></label>
         ${conditionTable(holdings(state.account,!r || r.lines.every(line => line.parts)),r)}<strong>${esc(branch(state.account).manager)}</strong>${signatureBox()}`,
       'توقيع وإرسال سند الإرجاع',`data-id="${r?.id || ''}"`);
     if (r) {
@@ -7546,9 +7593,9 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const headings = ['الصنف','المصدر','الكمية',...rowKinds.map(([,label]) => label),'الملاحظة'];
     const rows = (lines,actual = false) => lines.map(l => [esc(l.name),esc(l.source) + '<br>' + bdi(l.reference),quantityWithAddition(l),
       ...rowKinds.map(([key]) => bdi(l[key] || 0)),esc((actual ? l.reason : l.note) || '—')]);
-    return `<div class="r106-stack"><strong>سند إرجاع الفرع</strong>${table(headings,rows(r.lines),print)}${signatureDetail(r.signature)}
-      ${r.actual ? '<strong>ما استلمه مسؤول العهد</strong>' + table([...headings.slice(0,-1),'سبب القبول'],
-        rows(r.actual.map((line,i) => ({...line,reason:acceptanceReason(r,line,i)})),true),print) : ''}
+    return `<div class="r106-stack"><strong>سند إرجاع الفرع</strong>${table(headings,rows(r.lines),print)}${countsSummary(r.lines)}${signatureDetail(r.signature)}
+      ${r.actual ? '<strong>نتيجة مطابقة مسؤول العهد</strong>' + table([...headings.slice(0,-1),'سبب القبول'],
+        rows(r.actual.map((line,i) => ({...line,reason:acceptanceReason(r,line,i)})),true),print) + countsSummary(r.actual) : ''}
       ${r.reply ? notice(r.reply,true) : ''}</div>`;
   }
 
@@ -7561,7 +7608,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
           r.status === 'returned' && !officer() ? button('تعديل وإعادة التوقيع','edit-return',r.id,true) : '',button('طباعة سند الإرجاع','print','return:'+r.id))}</div>`);
     const status = {pending:['بانتظار المطابقة','wait'],returned:['عاد للفرع','issue'],settled:['تمت التسوية','good']};
     return heading(pages.returns[0],scopePicker('returns')) + branchGroups(scoped('returns'),id => listFor(state.returns,id).length,b => card(b.name,
-      listing(listFor(state.returns,b.id),r => listLink(r.number,bdi(stampDate(r.date)) + ' · ' + bdi(sum(r.lines)) + ' قطعة','view-return',r.id,badge(...status[r.status])),
+      listing(listFor(state.returns,b.id),r => listLink(r.number,bdi(stampDate(r.date)) + ' · ' + bdi(sum(r.lines)) + ' قطعة · ' + rowKinds.filter(([key]) => sum(r.actual || r.lines,l => l[key] || 0)).map(([key,label]) => esc(label) + ' ' + bdi(sum(r.actual || r.lines,l => l[key] || 0))).join(' · '),'view-return',r.id,badge(...status[r.status])),
         'ما فيه سندات إرجاع.')));
   }
 
@@ -7571,7 +7618,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
         ${dl(docRefs(r.branch).filter(source => source.type !== 'سند إرجاع').map(source => [source.type,bdi(source.number)
           + (source.amount ? ' · ' + formatAmount(source.amount) : '')]))}
         ${holdingsBody(r.branch,true)}</details>
-      ${conditionTable(r.lines,null,true)}${notes('ملاحظة الإعادة للمدير','reason')}`,
+      ${returnGuide()}${conditionTable(r.lines,null,true)}${notes('ملاحظة الإعادة للمدير','reason')}`,
       'حفظ الجرد',`data-id="${r.id}"`,'<button type="submit" class="btn-row" form="r106-form" name="decision" value="return">إعادة للمدير</button>');
   }
 
@@ -7602,9 +7649,12 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       r.reply = reason;
       r.history.push({date:stamp(),note:reason,actual});
     } else {
-      for (const l of actual.filter(l => l.sound || l.new)) {
+      for (const l of actual) {
+        if (!physicalKinds.some(([key]) => l[key])) continue;
         const item = byId(state.stock,l.stock) || exactStock(l.name,l.category) || addStock(l.name,l.category,'قطعة','المستودع');
-        moveStock(item,l.sound+l.new,'سند إرجاع',r.number);
+        for (const [key] of physicalKinds) {
+          if (l[key]) moveStock(item,l[key],'سند إرجاع',r.number,key);
+        }
       }
       r.actual = actual;
       r.reply = '';
@@ -7612,7 +7662,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       r.settledAt = stamp();
     }
     closeDialog(false);
-    refresh(sendBack ? 'تمت إعادة الفرق لمدير الفرع.' : 'تم حفظ الجرد وإرجاع القطع الجديدة والسليمة للمستودع.');
+    refresh(sendBack ? 'تمت إعادة الفرق لمدير الفرع.' : 'تم حفظ الجرد وتحديث رصيد المستودع حسب حالة الإرجاع.');
   }
 
   function requestNameKey(name) {
@@ -7653,9 +7703,29 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       Number(b.item.category === category)-Number(a.item.category === category))[0]?.item;
   }
 
-  function moveStock(item,qty,source,ref = '') {
-    item.qty += qty;
-    item.movements.push({qty,source,ref,date:stamp()});
+  function moveStock(item,qty,source,ref = '',condition = 'sound',date = stamp()) {
+    if (condition === 'sound') item.qty += qty;
+    else item[condition] = (item[condition] || 0) + qty;
+    item.movements.push({qty,source,ref,date,condition});
+  }
+
+  function migrateReturnStates() {
+    for (const r of state.returns) {
+      const oldActual = (r.actual || []).filter(line => Object.hasOwn(line,'new'));
+      for (const line of oldActual) {
+        if (r.status !== 'settled' || !line.damaged) continue;
+        const item = byId(state.stock,line.stock) || exactStock(line.name,line.category) ||
+          addStock(line.name,line.category,'قطعة','المستودع');
+        moveStock(item,line.damaged,'سند إرجاع',r.number,'damaged',r.settledAt || r.date);
+      }
+      const lines = [...r.lines,...(r.actual || []),...(r.history || []).flatMap(h => h.actual || [])];
+      for (const line of lines) {
+        line.sound = (line.sound || 0) + (line.new || 0);
+        delete line.new;
+        line.maintenance ||= 0;
+        line.consumed ||= 0;
+      }
+    }
   }
 
   function addStock(name,category,unit,location) {
@@ -7709,11 +7779,11 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   function stockTable(print = false) {
     const cat = Number(state.scope.stockCategory);
     const rows = cat ? state.stock.filter(item => item.category === cat) : state.stock;
-    const headers = ['الصنف','التصنيف','الوحدة','مكان الحفظ','الرصيد'];
+    const headers = ['الصنف','التصنيف','الوحدة','مكان الحفظ','صالح للاستخدام','يحتاج صيانة','تالف','إجمالي المستودع'];
     return (rows.length ? table(print ? headers : [...headers,'الإجراءات'],rows.map(s => [
-      esc(s.name),esc(categoryName(s.category)),esc(s.unit),esc(s.location),bdi(s.qty),
+      esc(s.name),esc(categoryName(s.category)),esc(s.unit),esc(s.location),bdi(s.qty),bdi(s.maintenance || 0),bdi(s.damaged || 0),bdi(s.qty+(s.maintenance || 0)+(s.damaged || 0)),
       ...(!print ? [actions(button('إضافة كمية','add-stock-qty',s.id),button('الحركات','stock-movements',s.id))] : [])]),print)
-      : empty('تظهر الأصناف بعد إضافتها.')) + `<div class="r106-summary">القطع بالمستودع ${bdi(sum(rows))}</div>`;
+      : empty('تظهر الأصناف بعد إضافتها.')) + `<div class="r106-summary">إجمالي القطع بالمستودع ${bdi(sum(rows,s => s.qty+(s.maintenance || 0)+(s.damaged || 0)))} · المتاح للصرف ${bdi(sum(rows))}</div>`;
   }
 
   function warehouseView() {
@@ -7746,13 +7816,13 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   }
 
   function acceptanceReason(r,line,i) {
-    return line.reason ?? (requiresAcceptance(r.lines[i],{...line,new:line.new || 0}) ? r.reason : '');
+    return line.reason ?? (requiresAcceptance(r.lines[i],line) ? r.reason : '');
   }
 
   function settledBody(id, print) {
     const settled = listFor(state.returns,id).filter(r => r.status === 'settled').flatMap(settledDetails);
     return `<strong>العهدة التي تمت تسويتها</strong>${settled.length ? table(['الصنف','سند الإرجاع',...rowKinds.map(([,label]) => label),'سبب القبول'],
-      settled.map(l => [`<span>${esc(l.name)}</span>${additionNote(l)}`,bdi(l.reference),...rowKinds.map(([key]) => bdi(l[key] || 0)),esc(l.reason || '—')]),print) : empty('ما فيه عهدة تمت تسويتها.')}`;
+      settled.map(l => [`<span>${esc(l.name)}</span>${additionNote(l)}`,bdi(l.reference),...rowKinds.map(([key]) => bdi(l[key] || 0)),esc(l.reason || '—')]),print) + countsSummary(settled) : empty('ما فيه عهدة تمت تسويتها.')}`;
   }
 
   function inventoryBody(id, print = false) {
@@ -7801,7 +7871,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   }
 
   function clearanceBody(c) {
-    return `<p>أعاد مدير الفرع جميع العهد وسواها بتاريخ ${bdi(stampDate(c.date))}.</p>
+    return `<p>تمت تسوية جميع العهد على الفرع بتاريخ ${bdi(stampDate(c.date))}.</p>
       ${dl([['رقم إخلاء الطرف',bdi(c.number)],['الفرع',esc(branch(c.branch).name)],
       ['مدير الفرع',esc(branch(c.branch).manager)],['تاريخ الإصدار',bdi(stampDate(c.date))],...(c.note ? [['ملاحظة',esc(c.note)]] : [])])}
       ${signatureDetail(c.signature,'مسؤول العهد')}
@@ -7957,7 +8027,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     if (act === 'stock-movements' && officer()) {
       const s = byId(state.stock,value);
       openDialog('حركات الصنف',`<strong>${esc(s.name)}</strong>` + listing(s.movements,m =>
-        dl([['الحركة',esc(m.source)],['الكمية',bdi(m.qty)],['التاريخ',bdi(stampDate(m.date))],['مسؤول العهد',officerName],
+        dl([['الحركة',esc(m.source)],['الكمية',bdi(m.qty)],['الحالة',esc(rowKinds.find(([key]) => key === (m.condition || 'sound'))?.[1] || '')],['التاريخ',bdi(stampDate(m.date))],['مسؤول العهد',officerName],
           ...(m.ref ? [['رقم السند',bdi(m.ref)]] : [])]),'ما فيه حركات.'));
     }
     if (act === 'category' && officer()) {
@@ -8145,17 +8215,20 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   document.addEventListener('input', event => {
     const e = event.target;
     if (e.hasAttribute('aria-invalid') && e.name !== 'files') clearFieldError(e);
+    if (e.matches('.r107-form-table textarea')) growTableNote(e);
     if (e.form?.dataset.form === 'request') readRequestDraft(e.form);
     if (e.name?.startsWith('take') && e.form?.dataset.form === 'return') {
       const index = e.name.slice(4);
       e.form.elements['sound'+index].value = e.value;
-      for (const key of ['new','damaged','missing']) e.form.elements[key+index].value = 0;
+      for (const [key] of rowKinds.slice(1)) e.form.elements[key+index].value = 0;
     }
     if (e.form?.dataset.form === 'reconcile' && e.inputMode === 'numeric') {
       const index = Number(e.name.match(/\d+$/)?.[0]);
       const record = byId(state.returns,e.form.dataset.id);
       const exception = requiresAcceptance(record.lines[index],quantities(e.form,index));
-      $(`[data-accept-reason="${index}"]`,e.form).hidden = !exception;
+      const reason = $(`[data-accept-reason="${index}"]`,e.form);
+      reason.hidden = !exception;
+      if (exception) growTableNote($('textarea',reason));
       $(`[data-accept-empty="${index}"]`,e.form).hidden = Boolean(exception);
     }
   });
@@ -8168,6 +8241,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDialog();
   });
+  migrateReturnStates();
   render();
 })();
 </script>
