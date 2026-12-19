@@ -6908,7 +6908,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const ret = pendingReturn(id);
     const noticeRequest = listFor(state.requests,id).find(r => r.phase === 'issued' && r.lines.some((l,i) => shortage(r,i)));
     if (r) return [r.phase === 'new' ? 1 : 2,'officer','reviews',r.id];
-    if (d) return [3,id,'deliveries',d.id];
+    if (d) return [3,d.note ? 'officer' : id,'deliveries',d.id];
     if (p) return [5,p.status === 'returned' ? id : 'officer','purchases',p.id];
     if (noticeRequest) return [4,id,'requests',noticeRequest.id];
     if (ret) return ret.status === 'returned' ? [6,id,'returns',ret.id] : [7,'officer','returns',ret.id];
@@ -7189,7 +7189,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   }
 
   function deliveryBody(d, print = false) {
-    return deliveryTable(d,print) + (d.signature ? signatureDetail(d.signature) : badge('بانتظار التوقيع والاستلام','wait'))
+    return deliveryTable(d,print) + (d.signature ? signatureDetail(d.signature) : badge(d.note ? 'ملاحظة عند مسؤول العهد' : 'بانتظار التوقيع والاستلام','wait'))
       + (d.note ? notice(d.note,true) : '') + (d.resolvedNote ? notice(d.resolvedNote) : '');
   }
 
@@ -7203,7 +7203,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
           button('طباعة سند التسليم','print','delivery:'+d.id),button('طباعة جدول العهد فقط','print','delivery-table:'+d.id))}</div>`);
     return heading(pages.deliveries[0],scopePicker('deliveries')) + branchGroups(scoped('deliveries'),id => listFor(state.deliveries,id).length,b => card(b.name,
       listing(listFor(state.deliveries,b.id),d => listLink(d.number,bdi(stampDate(d.date)) + ' · ' + bdi(sum(d.lines)) + ' قطعة','view-delivery',d.id,
-        d.signature ? badge('تم التوقيع والاستلام','good') : badge(d.note ? 'عليه ملاحظة' : 'بانتظار التوقيع','wait')), 'ما فيه سندات تسليم.')));
+        d.signature ? badge('تم التوقيع والاستلام','good') : badge(d.note ? 'ملاحظة عند مسؤول العهد' : 'بانتظار التوقيع','wait')), 'ما فيه سندات تسليم.')));
   }
 
   function signDelivery(d) {
@@ -7976,7 +7976,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     }
     if (act === 'revise-delivery' && officer() && d?.note && !d.signature) {
       formDialog('تصحيح كميات السند','revise-delivery',notice(d.note,true) + `<div class="r106-grid">${d.lines.map((l,i) =>
-        qtyField(l.name,'qty'+i,l.qty,0)).join('')}</div>`,'حفظ التصحيح',`data-id="${d.id}"`);
+        l.added ? qtyField(l.name,'qty'+i,l.qty,0).replace('</span><input', '</span>'+badge('أضافه مسؤول العهد')+'<input') : qtyField(l.name,'qty'+i,l.qty,0)).join('')}</div>`,'حفظ التصحيح',`data-id="${d.id}"`);
     }
     if (act === 'dismiss-delivery-note' && officer() && d?.note && !d.signature) resolveDeliveryNote(d,'تم إلغاء الملاحظة.');
     if (act === 'erase-sign' && signedPad) {
