@@ -6423,6 +6423,21 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
 #journey-guide #journey-steps li:nth-child(4)::before { display:block; }
 #journey-guide .journey-step-name { min-height:24px;padding-block:0; }
 #guide-mobile-more { display:none; }
+#journey-steps [data-viewed="true"] .journey-step-mark {
+  outline:2px solid #9b2d8e; outline-offset:2px;
+}
+#journey-steps [data-viewed="true"] .journey-step-name {
+  color:#812575; text-decoration:underline; text-underline-offset:3px;
+}
+#guide-role { display:none; }
+.r129-guide-status { display:flex; align-items:center; justify-content:flex-start; gap:16px; flex-wrap:wrap; color:#526075; font-size:13px; padding:4px 0; }
+.r129-guide-status[hidden] { display:none; }
+.r129-guide-status a { color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:3px; display:inline-flex; align-items:center; min-height:32px; }
+@media(max-width:767px) {
+  #guide-role { display:block; color:#526075; font-size:12px; line-height:1.4; margin-top:2px; }
+  .r129-guide-status { justify-content:space-between; gap:0 8px; padding-block:2px; }
+  .r129-guide-status a { min-height:44px; }
+}
 .r107-guide-done .r107-guide-bar { grid-template-columns:auto minmax(0,1fr) auto; }
 @media(min-width:768px) and (max-width:1000px) {
   [data-form="reconcile"] .r106-table { table-layout:fixed; }
@@ -6513,6 +6528,23 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   #r106-form[data-form="purchase"] :is(input,select,textarea) { font-size:16px; }
 }
 
+/* Request lines: category first, then the registered item or its custom name. */
+.r130-request-row {
+  display:grid;grid-template-columns:var(--r130-columns,minmax(0,1fr) minmax(0,1.5fr) minmax(0,.55fr));
+  align-items:start;gap:12px;
+}
+.r130-request-row.r130-other { --r130-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.55fr); }
+.r130-request-row.r130-removable { --r130-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.55fr) auto; }
+.r130-request-row.r130-other.r130-removable { --r130-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.55fr) auto; }
+.r130-request-row .form-field { display:grid;gap:4px;line-height:22px;align-content:start; }
+.r130-request-row :is(input,select,button) { height:44px;min-height:44px;min-width:0; }
+.r130-request-row > button { margin-top:26px; }
+@media (max-width:767px) {
+  .r130-request-row { grid-template-columns:minmax(0,1fr); }
+  .r130-request-row > button { margin-top:0;width:100%; }
+  .r130-request-row :is(input,select) { font-size:16px; }
+}
+
 /* Shared printer-friendly custody documents, in colour or grayscale. */
 @media print {
   @page { size:A4 portrait; margin:12mm; }
@@ -6569,11 +6601,12 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
 <aside id="journey-guide" aria-label="دليل التجربة" hidden>
   <div class="journey-guide-inner">
     <div class="journey-guide-bar r107-guide-bar">
-      <strong id="guide-bar-summary"></strong>
+      <div class="r129-guide-summary"><strong id="guide-bar-summary"></strong><small id="guide-role"></small></div>
       <div class="journey-account-tools" id="guide-accounts"></div>
       <div class="journey-step-help" id="journey-help"></div>
       <button type="button" id="guide-mobile-more" class="journey-toggle" data-act="steps" aria-controls="guide-content" aria-expanded="false">كل الخطوات</button>
     </div>
+    <div id="guide-view-status" class="r129-guide-status" hidden aria-live="polite"></div>
     <div id="guide-content">
       <div class="journey-step-scroll"><ol id="journey-steps"></ol></div>
     </div>
@@ -6771,6 +6804,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     }
   }
   let stepsOpen = false;
+  let viewedStep = null;
   let paper = null;
   let restoreFocus;
   let invoicesDraft = [];
@@ -6942,6 +6976,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       if (officer()) state.scope[page] = 'all';
       if (page === 'purchases') delete state.scope['purchases:' + state.account];
     }
+    if (viewedStep && (viewedStep.page !== page || viewedStep.branch !== activeBranchId())) viewedStep = null;
     state.page = page;
     state.detail = id;
     $('#adm-shell').classList.remove('r106-nav-open');
@@ -6954,14 +6989,15 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     dialog.discard = callback;
   }
 
-  function setAccount(id, page = 'home', detail = '', skipDraft = false) {
+  function setAccount(id, page = 'home', detail = '', skipDraft = false, stepIndex = null) {
     if (id !== 'officer' && !branch(id)) return;
     if (!skipDraft && requestDraft?.some(row => row.name || row.category || row.qty)) {
-      confirmLeave(() => setAccount(id,page,detail,true));
+      confirmLeave(() => setAccount(id,page,detail,true,stepIndex));
       return;
     }
     state.account = id;
     if (id !== 'officer') state.branch = id;
+    viewedStep = stepIndex === null ? null : {index:stepIndex,page,branch:activeBranchId(),current:guideDestination(activeBranchId())[0]};
     navigate(page,detail,true);
   }
 
@@ -7092,25 +7128,43 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     return [0,id,'requests'];
   }
 
+  function browsingStep(current, destination) {
+    if (viewedStep && viewedStep.current === current && viewedStep.branch === activeBranchId() && viewedStep.page === state.page) return viewedStep.index;
+    viewedStep = null;
+    if (state.page === destination[2] && state.account === destination[1]) return current;
+    if (state.page === 'reviews') return byId(state.requests,state.detail)?.phase === 'review' ? 2 : 1;
+    if (state.page === 'purchases') return officer() || state.detail ? 5 : 4;
+    if (state.page === 'returns') return officer() ? 7 : 6;
+    if (state.page === 'clearance') return 7;
+    return steps.findIndex(step => step[2] === state.page);
+  }
+
   function paintGuide() {
     const id = activeBranchId();
-    const [current] = guideDestination(id);
+    const destination = guideDestination(id);
+    const [current] = destination;
+    const viewed = browsingStep(current,destination);
     const done = cleared(id);
     const guide = $('#journey-guide');
     guide.classList.toggle('r107-steps-open',stepsOpen);
     guide.classList.toggle('r107-guide-done',done);
     $('#guide-bar-summary').textContent = done ? 'اكتملت التجربة' : (current+1) + ' · ' + steps[current][0];
+    $('#guide-role').textContent = officer() ? 'مسؤول العهد' : 'مدير الفرع · ' + branch(id).name;
     $('#guide-content').hidden = done;
+    const status = $('#guide-view-status');
+    const browsing = !done && viewed >= 0 && viewed !== current;
+    status.hidden = !browsing;
+    status.innerHTML = browsing ? `<span>تتصفحين خطوة ${viewed+1} · الخطوة الحالية ${current+1}</span><a href="#journey-guide" data-act="guide" data-return-step>رجوع للخطوة الحالية</a>` : '';
     $('#guide-accounts').innerHTML = `<select class="ui-select guide-branch-pick" id="guide-branch" aria-label="فرع التجربة">${branchOptions(id)}</select>
       ${button(officer() ? 'دخول مدير الفرع' : 'دخول مسؤول العهد','account',officer() ? id : 'officer')}
       ${!done && !state.stock.length ? button('فتح المستودع','warehouse-guide') : ''}
       ${done ? '' : button('ابدأ من جديد','reset')}`;
     $('#journey-steps').classList.toggle('r106-expanded',stepsOpen);
-    $('#journey-steps').innerHTML = steps.map(([name,role],i) => `<li ${i === current ? 'aria-current="step"' : ''}>
+    $('#journey-steps').innerHTML = steps.map(([name,role],i) => `<li ${i === current ? 'aria-current="step"' : ''} ${i === viewed && viewed !== current ? 'data-viewed="true"' : ''}>
       <span class="journey-step-mark">${i+1}</span><button type="button" data-act="step" data-value="${i}" class="journey-step-name">${name}</button>
       </li>`).join('');
     $('#journey-help').innerHTML = done ? button('ابدأ من جديد','reset','',true)
-      : button('خذني للخطوة','guide','',true);
+      : browsing ? '' : button('خذني للخطوة','guide','',true);
     $('#guide-mobile-more').setAttribute('aria-expanded',String(stepsOpen));
     $('#guide-mobile-more').textContent = done ? 'الحسابات' : stepsOpen ? 'إخفاء الخطوات' : 'كل الخطوات';
   }
@@ -7209,12 +7263,66 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
         : listLink(task.title,task.meta,task.action,task.id,'',task), 'ما عليك إجراء حاليا.',task => task),'',waiting.length);
   }
 
+  const otherRequestItem = 'other';
+  const duplicateRequestItem = 'الصنف مضاف في بند سابق.';
+  const requestCategoryStock = category => state.stock.filter(item => String(item.category) === String(category));
+
+  function requestItemName(row) {
+    if (row.item === otherRequestItem) return (row.name || '').trim();
+    return byId(requestCategoryStock(row.category),row.item)?.name || '';
+  }
+
   function requestFields(row = {}, i) {
-    return `<div class="r106-line r106-stack" data-request-row><div class="r106-grid">
-      ${input('اسم الصنف','name'+i,row.name || '', 'required maxlength="100"','r106-wide')}
-      ${select('التصنيف','category'+i,categoryOptions(row.category))}
-      ${qtyField('الكمية','qty'+i,row.qty || '',1)}</div>
-      ${i ? actions(button('حذف البند','remove-request-line',i)) : ''}</div>`;
+    const category = byId(state.categories,row.category)?.active ? row.category : '';
+    const stock = category ? requestCategoryStock(category) : [];
+    const item = category && !stock.length ? otherRequestItem : (row.item || '');
+    const other = item === otherRequestItem;
+    const options = category ? [
+      ...(stock.length ? ['<option value="">اختيار الصنف</option>'] : []),
+      ...stock.map(s => `<option value="${esc(s.id)}" ${String(s.id) === String(item) ? 'selected' : ''}>${esc(s.name)}</option>`),
+      `<option value="${otherRequestItem}" ${other ? 'selected' : ''}>صنف غير موجود في القائمة</option>`
+    ].join('') : '<option value="">اختر التصنيف أولا</option>';
+    return `<div class="r106-line r130-request-row${other ? ' r130-other' : ''}${i ? ' r130-removable' : ''}" data-request-row>
+      ${select('التصنيف','category'+i,categoryOptions(category))}
+      <label class="form-field">الصنف<select class="ui-select" name="item${i}" ${category ? 'required' : 'disabled'}>${options}</select></label>
+      ${other ? input('اسم الصنف','name'+i,row.name || '', 'required maxlength="100"') : ''}
+      ${qtyField('الكمية','qty'+i,row.qty || '',1)}
+      ${i ? button('حذف البند','remove-request-line',i) : ''}</div>`;
+  }
+
+  function requestDuplicates(rows) {
+    const seen = new Set();
+    return rows.map(row => {
+      const key = requestNameKey(requestItemName(row));
+      if (!key) return false;
+      const duplicate = seen.has(key);
+      seen.add(key);
+      return duplicate;
+    });
+  }
+
+  function showRequestDuplicates(form) {
+    $$('[aria-invalid]',form).forEach(field => {
+      if (field.nextElementSibling?.textContent === duplicateRequestItem) clearFieldError(field);
+    });
+    requestDuplicates(requestDraft).forEach((duplicate,i) => {
+      if (!duplicate) return;
+      const field = form.elements[(requestDraft[i].item === otherRequestItem ? 'name' : 'item')+i];
+      if (!field.hasAttribute('aria-invalid')) setFieldError(field,duplicateRequestItem,'request-duplicate-'+i);
+    });
+  }
+
+  function changeRequestItem(field) {
+    const form = field.form;
+    const i = Number(field.name.match(/\d+$/)[0]);
+    readRequestDraft(form);
+    const row = requestDraft[i];
+    row.name = '';
+    if (field.name === 'category'+i) row.item = '';
+    field.closest('[data-request-row]').outerHTML = requestFields(row,i);
+    form.elements[field.name].focus();
+    readRequestDraft(form);
+    showRequestDuplicates(form);
   }
 
   function requestForm() {
@@ -7226,7 +7334,8 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   function readRequestDraft(form) {
     if (!form) return;
     requestDraft = $$('[data-request-row]',form).map((r,i) => ({
-      name:form.elements['name'+i].value, category:form.elements['category'+i].value, qty:form.elements['qty'+i].value
+      category:form.elements['category'+i].value, item:form.elements['item'+i].value,
+      name:form.elements['name'+i]?.value || '', qty:form.elements['qty'+i].value
     }));
   }
 
@@ -7336,8 +7445,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const missing = '<span>الصنف غير مسجل. تسجيل الأصناف من <a class="r125-stock-link" href="#warehouse" data-act="warehouse-guide">جرد المستودع</a>.</span>';
     const help = '<p class="r114-stock-help">أضيفي للسند أي صنف آخر من المستودع يحتاجه الفرع</p>';
     if (!items.length) {
-      openDialog('إضافة صنف من المستودع',help + notice(otherItems.length ?
-        'لا توجد أصناف أخرى متاحة للصرف' : 'لا توجد أصناف أخرى مسجلة في المستودع') + `<p class="r106-muted">${missing}</p>`, '');
+      openDialog('إضافة صنف من المستودع',`<p class="r106-notice">${ICONS.info}<span>${otherItems.length ? 'لا توجد أصناف أخرى متاحة للصرف. التسجيل وإدارة الرصيد من' : 'لا توجد أصناف أخرى مسجلة. التسجيل من'} <a class="r125-stock-link" href="#warehouse" data-act="warehouse-guide">جرد المستودع</a>.</span></p>`, '');
       restoreFocus = $('[data-act="add-request-stock"]',root);
       return;
     }
@@ -7536,18 +7644,12 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
         button('ابدأ من جديد','reset','',true));
       return;
     }
-    const needs = openPurchaseNeeds(state.account);
-    if (needs.length) {
-      openDialog('رفع المشتريات',purchaseNeedsList(needs),
-        button('احتياج آخر غير متوفر','other-purchase'));
-      return;
-    }
     purchaseEditor({});
   }
 
   function purchasesView() {
     const p = byId(state.purchases,state.detail);
-    if (p && allowed(p.branch)) return heading('مشتريات الفرع',actions(!officer() ? button('رفع المشتريات','new-purchase','',true) : '',back('purchases','كل المشتريات'))) + card(p.number,
+    if (p && allowed(p.branch)) return heading('مشتريات الفرع',actions(!officer() ? button('احتياج آخر غير متوفر','new-purchase','',true) : '',back('purchases','كل المشتريات'))) + card(p.number,
       `<div class="r106-pad r106-stack">${dl([['الفرع',esc(branch(p.branch).name)],['مدير الفرع',esc(p.manager || branch(p.branch).manager)],['الصنف',esc(p.name)],['التصنيف',esc(categoryName(p.category))],
         ['الكمية',bdi(p.qty)],['حالة الصنف',esc(purchaseConditions[p.condition] || '—')],['مكان الشراء',esc(p.place || '—')],['المبلغ',formatAmount(p.amount)],
         ['المصدر',purchaseSource(p)],['تاريخ الشراء',bdi(p.date)],['عام العمل',bdi(p.year || p.date.slice(-4))]])}
@@ -7562,7 +7664,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       ${select('حالة الشراء','status','<option value="">كل الحالات</option>' + Object.entries(purchaseStatus).map(([value,[label]]) =>
         `<option value="${value}" ${filter.status === value ? 'selected' : ''}>${label}</option>`).join(''),false)}
       ${submit('عرض')}${filter.search || filter.status ? button('مسح التصفية','clear-purchase-filter') : ''}</form>`;
-    return heading(pages.purchases[0],actions(!officer() ? button('رفع المشتريات','new-purchase','',true) : '',scopePicker('purchases')))
+    return heading(pages.purchases[0],actions(!officer() ? button('احتياج آخر غير متوفر','new-purchase','',true) : '',scopePicker('purchases')))
       + purchaseNeedsPanel() + filters + waitingGroups(groups,'purchases',filteredPurchases,(b,rows) => {
         return card(b.name,`<div class="r106-pad r106-stack">${rows.length ? `<div class="r108-purchases">${table(['الرقم','الصنف','الكمية','مكان الشراء','المبلغ','الفاتورة','الحالة','الإجراءات'],
           rows.map(p => [`${bdi(p.number)}`,esc(p.name),bdi(p.qty),esc(p.place || '—'),formatAmount(p.amount),invoiceButtons(p),
@@ -8292,7 +8394,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     if (act === 'account') { setAccount(value); return; }
     if (act === 'reset') { openDialog('ابدأ من جديد',notice('ترجع التجربة لبداية فارغة.'),button('ابدأ من جديد','do-reset','',true)); return; }
     if (act === 'do-reset') {
-      state = blank(); paper = null; requestDraft = undefined; stepsOpen = false; clearToast();
+      state = blank(); paper = null; requestDraft = undefined; stepsOpen = false; viewedStep = null; clearToast();
       closeDialog(false); render(); return;
     }
     if (!state.account) return;
@@ -8302,6 +8404,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       const id = activeBranchId();
       const destination = guideDestination(id);
       if (act === 'guide' || +value === destination[0]) {
+        event.preventDefault();
         setAccount(destination[1],destination[2],destination[3] || '');
         if (state.page === 'purchases' && !dialog.open) focusPurchaseAction(destination[0]);
         return;
@@ -8309,14 +8412,14 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       const index = +value;
       if (index === 4 || index === 5) {
         const pending = listFor(state.purchases,id).find(p => p.status !== 'entered');
-        if (index === 5 && pending) setAccount(pending.status === 'returned' ? id : 'officer','purchases',pending.id);
-        else setAccount(id,'purchases');
+        if (index === 5 && pending) setAccount(pending.status === 'returned' ? id : 'officer','purchases',pending.id,false,index);
+        else setAccount(id,'purchases','',false,index);
         if (state.page === 'purchases' && !dialog.open) focusPurchaseAction(index);
         return;
       }
       const step = steps[index];
       const asOfficer = [1,2,3,7].includes(index);
-      setAccount(asOfficer ? 'officer' : id,step[2]);
+      setAccount(asOfficer ? 'officer' : id,step[2],'',false,index);
       return;
     }
     if (act === 'view-clearance') {
@@ -8352,7 +8455,10 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       if (act === 'add-request-line' && requestDraft.length >= 30) return failed(form,'حد الطلب 30 صنفا.');
       if (act === 'add-request-line') requestDraft.push({});
       if (act === 'remove-request-line') requestDraft.splice(Number(value),1);
-      render(); return;
+      render();
+      readRequestDraft($('[data-form="request"]',root));
+      showRequestDuplicates($('[data-form="request"]',root));
+      return;
     }
     const request = requestByKey(value);
     const d = byId(state.deliveries,value);
@@ -8419,7 +8525,6 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     }
     if (act === 'dismiss-delivery-note' && officer() && d?.note && !d.approval) resolveDeliveryNote(d,'تم إلغاء الملاحظة.');
     if (act === 'new-purchase' && !officer()) purchaseStart();
-    if (act === 'other-purchase' && !officer() && !cleared(state.account)) purchaseEditor({});
     if (act === 'clear-purchase-filter') { delete state.scope['purchases:' + state.account]; clearToast(); render(); }
     if (act === 'buy-notice' && !cleared(state.account) && request.r?.branch === state.account && request.r.phase === 'issued' && request.l && shortage(request.r,request.i)) purchaseEditor(request);
     if (act === 'close-shortage' && request.r?.branch === state.account && shortage(request.r,request.i)) {
@@ -8488,10 +8593,15 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     if (type === 'request') {
       if (officer() || !state.account || cleared(state.account)) return failed(form,'رفع الطلب مقفل لهذا الحساب.');
       readRequestDraft(form);
-      const lines = requestDraft.map(l => ({name:l.name.trim(),category:Number(l.category),qty:numeric(l.qty)}));
+      const lines = requestDraft.map(l => ({name:requestItemName(l),category:Number(l.category),qty:numeric(l.qty)}));
+      const duplicates = requestDuplicates(requestDraft);
       for (const [i,l] of lines.entries()) {
-        if (!requestNameKey(l.name)) return failed(form,'اسم الصنف مطلوب.','name'+i);
         if (!byId(state.categories,l.category)?.active) return failed(form,'اختيار التصنيف مطلوب.','category'+i);
+        const other = requestDraft[i].item === otherRequestItem;
+        const itemField = (other ? 'name' : 'item')+i;
+        if (!requestNameKey(l.name)) return failed(form,other ? 'اسم الصنف مطلوب.' : 'اختيار الصنف مطلوب.',itemField);
+        if (other && l.name.length > 100) return failed(form,'اسم الصنف لا يتجاوز 100 حرف.',itemField);
+        if (duplicates[i]) return failed(form,duplicateRequestItem,itemField);
         if (!Number.isInteger(l.qty) || l.qty < 1 || l.qty > 9999) return failed(form,'الكمية عدد صحيح من 1 إلى 9999.','qty'+i);
       }
       const id = nextId(state.requests);
@@ -8580,6 +8690,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     }
     if (e.dataset.scope && officer()) { clearToast(); state.scope[e.dataset.scope] = e.value; render(); }
     if (e.name === 'files' && e.form?.dataset.form === 'purchase') pickFiles(e);
+    if (e.form?.dataset.form === 'request' && /^(category|item)\d+$/.test(e.name)) changeRequestItem(e);
     if (e.name === 'stock' && e.form?.dataset.form === 'request-stock') updateExtraStock(e.form);
     if (e.name === 'partial' && e.form?.dataset.form === 'return') {
       $$('[data-part-field]',e.form).forEach(el => { el.hidden = !e.checked; });
@@ -8594,7 +8705,10 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const e = event.target;
     if (e.hasAttribute('aria-invalid') && e.name !== 'files') clearFieldError(e);
     if (e.matches('.r107-form-table textarea')) growTableNote(e);
-    if (e.form?.dataset.form === 'request') readRequestDraft(e.form);
+    if (e.form?.dataset.form === 'request') {
+      readRequestDraft(e.form);
+      if (/^name\d+$/.test(e.name)) showRequestDuplicates(e.form);
+    }
     if (e.form?.dataset.form === 'request-stock') {
       if (e.name === 'stockSearch') updateExtraStock(e.form,true);
     }
