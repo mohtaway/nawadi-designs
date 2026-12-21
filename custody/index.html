@@ -6462,6 +6462,41 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   .r107-form-table tbody td::before { white-space:normal;overflow-wrap:anywhere; }
   .r107-form-table .r107-review-count { min-width:0;flex-wrap:wrap; }
 }
+/* التحقق من رصيد المستودع */
+.r118-review .r124-stock-state { display:block;font-size:13px;color:#75430a;line-height:1.6; }
+.r118-review .r106-actions [data-act="stock-for-request"] { color:var(--navy);border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:3px; }
+.r118-review .r106-actions [data-act="stock-for-request"]:hover { background:#eef2f7; }
+@media(min-width:1200px) {
+  .r118-review td[data-label="الإجراءات"] .r106-actions { flex-wrap:nowrap; }
+  .r118-review td[data-label="الإجراءات"] .r106-actions > button { white-space:nowrap;padding-inline:8px;flex-shrink:0; }
+}
+@media(max-width:767px) {
+  .r118-review td[data-label="الإجراءات"] .r106-actions { display:grid;grid-template-columns:minmax(0,1fr);gap:8px; }
+  .r118-review td[data-label="الإجراءات"] .r106-actions > button { width:100%;white-space:normal; }
+  .r124-review-hint { font-size:13px;line-height:1.6; }
+}
+/* تنبيهات الإجراءات المطلوبة */
+#sidebar-nav .sb-link { padding-inline-end:44px; }
+#sidebar-nav .sb-link > span:first-of-type { min-width:0; }
+.r123-count { display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 6px;border-radius:999px;background:#9b2d8e;color:#fff;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1; }
+#sidebar-nav .r123-count { position:absolute;inset-inline-end:10px; }
+#btn-toggle-sidebar { position:relative; }
+#btn-toggle-sidebar .r123-count { position:absolute;top:0;inset-inline-end:0;min-width:20px;height:20px;padding:0 4px;border:1px solid #fff; }
+@media(min-width:1001px) { #btn-toggle-sidebar .r123-count { display:none; } }
+.r123-waiting { background:#f3f6fb; }
+.r106-table tr.r123-waiting > td { background:#f3f6fb; }
+.r106-list > li.r123-waiting,.r106-table tr.r123-waiting > td:first-child,.section-card.r123-waiting { box-shadow:inset -3px 0 #9b2d8e; }
+.r123-label { display:inline-flex;align-items:center;vertical-align:middle;font-size:12px;font-weight:700;color:#74347d;line-height:20px;white-space:nowrap; }
+.r125-status { display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px; }
+.r125-home-title { display:inline-flex;align-items:center;gap:8px; }
+.r125-stock-link { color:#74347d;text-decoration:underline;cursor:pointer; }
+.r123-ref { display:flex;align-items:center;flex-wrap:wrap;gap:4px; }
+.r123-ref .r123-label { margin:0; }
+@media(max-width:600px) {
+  .r123-waiting > .r106-list-link .r123-label { display:flex;width:max-content;margin:4px 0; }
+  .r123-waiting > .r106-list-link > .r106-row { flex-wrap:nowrap;flex-shrink:0; }
+  .r125-status { flex-direction:column;align-items:flex-end;gap:2px; }
+}
 /* مشتريات الفرع */
 .r121-need > span { min-width:0;overflow-wrap:anywhere; }
 .r121-need .btn-primary { min-height:44px; }
@@ -6473,8 +6508,48 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   [data-form="purchase-filter"] button { min-height:44px; }
   .r121-need { align-items:stretch;flex-direction:column;gap:8px; }
   .r121-need .btn-primary { width:100%;justify-content:center; }
+  .r121-need .r106-actions > button { flex:1 1 100%;justify-content:center; }
   #r106-form[data-form="purchase"] .r106-grid { grid-template-columns:minmax(0,1fr); }
   #r106-form[data-form="purchase"] :is(input,select,textarea) { font-size:16px; }
+}
+
+/* Shared printer-friendly custody documents, in colour or grayscale. */
+@media print {
+  @page { size:A4 portrait; margin:12mm; }
+  .pdf-paper, .pdf-paper * {
+    background:transparent !important;
+    background-image:none !important;
+    color:#182b40 !important;
+    box-shadow:none !important;
+    text-shadow:none !important;
+  }
+  .pdf-paper { background:#fff !important; display:block !important; }
+  .pdf-paper > * + * { margin-block-start:12px; }
+  .pdf-paper .pdf-head { border-bottom:2px solid #1a3a5c !important; break-inside:avoid; }
+  .pdf-paper :is(.pdf-section-head,.journey-section-title,.pdf-sec-head,h3,h4) {
+    font-weight:700; border-bottom:1px solid #334155 !important; break-after:avoid;
+  }
+  .pdf-paper .pdf-table { width:100%; table-layout:fixed; }
+  .pdf-paper .pdf-table thead { display:table-header-group; }
+  .pdf-paper .pdf-table th { font-weight:700; border:1px solid #aab2bd !important; border-bottom:2px solid #334155 !important; }
+  .pdf-paper .pdf-table td { border:1px solid #aab2bd !important; }
+  .pdf-paper .pdf-table tr { break-inside:avoid; page-break-inside:avoid; }
+  .pdf-paper :is(.r106-badge,.status-pill) { border:1px solid #526075 !important; }
+  .pdf-paper :is(.r106-summary,.journey-total,.r112-counts > div,.r106-notice) { border:1px solid #aab2bd !important; break-inside:avoid; }
+  .pdf-paper :is(.r116-approval,.pdf-signature,.pdf-footer) { break-inside:avoid; }
+  .pdf-paper :is(button,.r106-actions,.pdf-actions-bar) { display:none !important; }
+  .pdf-paper :is(h2,h3,h4) { color:#1a3a5c !important; }
+  .adm-sidebar,.adm-navbar,#journey-guide,.proto-bar,.pdf-actions-bar,dialog,dialog::backdrop { display:none !important; }
+  html,body { height:auto !important; overflow:visible !important; }
+  body.r127-browser-print #site-stage { display:none !important; }
+  .pdf-paper :is(table,tbody,section) { break-inside:auto; }
+  .pdf-paper :is(td,th,bdi) { white-space:normal !important; overflow-wrap:anywhere; }
+  .pdf-paper :is(.section-card,.r106-list) { overflow:visible; border-radius:0; }
+  .pdf-paper .r106-list-link { display:block; }
+  .pdf-paper img { max-width:100%; }
+}
+@media screen {
+  #r127-browser-paper { display:none !important; }
 }
 </style>
 </head>
@@ -6702,6 +6777,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   let purchaseDraftVersion = 0;
   let filesLoading = false;
   let requestDraft;
+  let waiting = [];
   const stage = $('#site-stage');
   const root = $('#screen-root');
   const dialog = $('#custody-dialog');
@@ -6739,14 +6815,15 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   const error = '<p class="r106-error" role="alert"></p>';
   const badge = (title, tone = '') => `<span class="r106-badge ${tone}">${esc(title)}</span>`;
   const notice = (title, warn = false) => `<p class="r106-notice ${warn ? 'r106-warn' : ''}">${ICONS.info}<span>${esc(title)}</span></p>`;
-  const heading = (title, aside = '') => `<div class="r106-main-title"><h1>${esc(title)}</h1>${aside}</div>`;
-  const card = (label, body) => `<section class="section-card journey-card"><div class="journey-section-title">${ICONS.list}<h2>${/^(REQ|DLV|RET|PUR|CLR)-/.test(label) ? bdi(label) : esc(label)}</h2></div>${body}</section>`;
+  const heading = (title, aside = '') => `<div class="r106-main-title"><h1>${esc(title)}</h1>${
+    aside.includes('data-act="print"') ? aside : actions(aside,button('طباعة','print-current'))}</div>`;
+  const card = (label, body, attrs = '', total = null) => `<section class="section-card journey-card${attrs ? ' r123-waiting' : ''}"${attrs ? ' ' + attrs : ''}><div class="journey-section-title">${ICONS.list}<h2>${total === null ? (/^(REQ|DLV|RET|PUR|CLR)-/.test(label) ? bdi(label) : esc(label)) : `<span class="r125-home-title">${esc(label)} <span class="r123-count">${total}</span></span>`}</h2></div>${body}</section>`;
   const empty = label => `<p class="empty-state r106-pad">${esc(label)}</p>`;
   const dl = rows => `<dl class="r106-data">${rows.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
-  const listing = (rows, item, fallback) => rows.length
-    ? `<ul class="r106-list">${rows.map(r => `<li>${item(r)}</li>`).join('')}</ul>` : empty(fallback);
-  const listLink = (label, meta, action, id, last = '') =>
-    `<button type="button" class="r106-list-link" data-act="${action}" data-value="${esc(id)}"><span><strong>${esc(label)}</strong>${meta ? `<small>${meta}</small>` : ''}</span><span class="r106-row">${last}${ICONS.chevLeft}</span></button>`;
+  const listing = (rows, item, fallback, taskFor = () => null) => rows.length
+    ? `<ul class="r106-list">${rows.map(r => `<li${taskFor(r) ? ' ' + waitingAttrs(taskFor(r)) : ''}>${item(r)}</li>`).join('')}</ul>` : empty(fallback);
+  const listLink = (label, meta, action, id, last = '', task = null) =>
+    `<button type="button" class="r106-list-link" data-act="${action}" data-value="${esc(id)}"><span><strong>${esc(label)}</strong>${meta ? `<small>${meta}</small>` : ''}</span><span class="r106-row">${last || task ? `<span class="r125-status">${last}${waitingLabel(task)}</span>` : ''}${ICONS.chevLeft}</span></button>`;
   const input = (label, name, value = '', attrs = 'required', wide = '') =>
     `<label class="form-field ${wide}"><span class="r107-field-label">${esc(label)}</span><input class="ui-input" name="${name}" value="${esc(value)}" ${attrs}></label>`;
   const select = (label, name, options, required = true) => `<label class="form-field">${esc(label)}<select class="ui-select" name="${name}" ${required ? 'required' : ''}>${options}</select></label>`;
@@ -6754,8 +6831,8 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     `<label class="form-field"><span class="r107-field-label">${esc(label)}</span><textarea class="ui-input" name="${name}" rows="2" maxlength="300">${esc(value)}</textarea></label>`;
   const qtyField = (label, name, value, min = 0, max = 9999) =>
     input(label,name,value,`type="text" inputmode="numeric" data-min="${min}" data-max="${max}" required`);
-  const table = (heads, rows, print = false) => `<table class="${print ? 'pdf-table' : 'admin-table r106-table'}"><thead><tr>${heads
-    .map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row
+  const table = (heads, rows, print = false, tasks = []) => `<table class="${print ? 'pdf-table' : 'admin-table r106-table'}"><thead><tr>${heads
+    .map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((row,index) => `<tr${tasks[index] ? ' ' + waitingAttrs(tasks[index]) : ''}>${row
     .map((cell,i) => `<td data-label="${esc(heads[i])}">${print ? cell : `<div>${cell}</div>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
   function persist() {
@@ -6851,16 +6928,20 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       `<button type="submit" class="btn-primary" form="r106-form">${esc(label)}</button>${secondary}`);
   }
 
-  function navigate(page, id = '', skipDraft = false) {
+  function navigate(page, id = '', skipDraft = false, showWaiting = false) {
     if (!menus[officer() ? 'officer' : 'manager'].includes(page)) return;
     if (requestDraft?.some(row => row.name || row.category || row.qty) && !skipDraft) {
-      confirmLeave(() => navigate(page,id,true));
+      confirmLeave(() => navigate(page,id,true,showWaiting));
       return;
     }
     requestDraft = undefined;
     clearToast();
     closeDialog(false);
     paper = null;
+    if (showWaiting && waiting.some(task => task.page === page)) {
+      if (officer()) state.scope[page] = 'all';
+      if (page === 'purchases') delete state.scope['purchases:' + state.account];
+    }
     state.page = page;
     state.detail = id;
     $('#adm-shell').classList.remove('r106-nav-open');
@@ -7051,45 +7132,81 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const name = isOfficer ? officerName : branch(state.account).manager;
     $('#nav-user-name').textContent = name;
     $('#nav-role-pill').textContent = isOfficer ? 'مسؤول العهد' : 'مدير الفرع';
-    $('#sidebar-nav').innerHTML = menus[isOfficer ? 'officer' : 'manager'].map(key => `<button class="sb-link ${key === state.page ? 'is-active' : ''}" type="button" data-act="page" data-value="${key}" ${key === state.page ? 'aria-current="page"' : ''}>
-      ${ICONS[pages[key][1]]}<span>${pages[key][0]}</span></button>`).join('');
+    waiting = waitingActions();
+    $('#sidebar-nav').innerHTML = menus[isOfficer ? 'officer' : 'manager'].map(key => {
+      const count = waitingCount(key);
+      return `<button class="sb-link ${key === state.page ? 'is-active' : ''}" type="button" data-act="page" data-value="${key}" ${key === state.page ? 'aria-current="page"' : ''} aria-label="${pages[key][0]}${count ? '، ' + count + ' بانتظارك' : ''}">
+        ${ICONS[pages[key][1]]}<span>${pages[key][0]}</span>${countBadge(count)}</button>`;
+    }).join('');
+    const toggle = $('#btn-toggle-sidebar');
+    $('.r123-count',toggle)?.remove();
+    toggle.insertAdjacentHTML('beforeend',countBadge(waiting.length));
+    toggle.setAttribute('aria-label','تبديل القائمة الجانبية' + (waiting.length ? '، ' + waiting.length + ' بانتظارك' : ''));
     paintGuide();
     stage.classList.toggle('r106-paper-mode',Boolean(paper));
     $('#pdf-stage-wrap').hidden = !paper;
     if (paper) {
       $('#pdf-actions-bar').innerHTML = actions(button('رجوع','close-paper'),button('طباعة','print-now','',true));
-      $('#pdf-paper').innerHTML = papers(paper.page,paper.id);
+      $('#pdf-paper').innerHTML = paper.html ?? papers(paper.page,paper.id);
     } else {
       const standard = views[state.page] || views.home;
       root.innerHTML = standard();
     }
   }
 
-  function homeView() {
+  function waitingActions() {
     const groups = officer() ? branches : [branch(state.account)];
-    const todo = groups.flatMap(b => {
+    return groups.flatMap(b => {
       const orders = listFor(state.requests,b.id);
       const deliveries = listFor(state.deliveries,b.id);
       const purchases = listFor(state.purchases,b.id);
       const returns = listFor(state.returns,b.id);
+      const task = (page,id,title,meta,action) => ({page,id:String(id),branch:b.id,title,meta,action});
+      const reference = record => esc(b.name) + ' · ' + bdi(record.number);
       if (officer()) return [
-        ...orders.filter(r => r.phase !== 'issued').map(r => listLink('طلب عهدة للمراجعة',esc(b.name) + ' · ' + bdi(r.number),'view-review',r.id)),
-        ...purchases.filter(p => p.status === 'pending').map(p => listLink('شراء ينتظر الإدخال',esc(b.name) + ' · ' + bdi(p.number),'view-purchase',p.id)),
-        ...returns.filter(r => r.status === 'pending').map(r => listLink('سند إرجاع ينتظر المطابقة',esc(b.name) + ' · ' + bdi(r.number),'view-return',r.id)),
-        ...deliveries.filter(d => !d.approval && d.note).map(d => listLink('ملاحظة على سند التسليم',esc(b.name) + ' · ' + bdi(d.number),'view-delivery',d.id)),
-        ...(canClear(b.id) ? [listLink('جاهز لإخلاء الطرف',esc(b.name),'branch-inventory',b.id)] : [])
+        ...orders.filter(r => r.phase !== 'issued').map(r => task('reviews',r.id,'طلب عهدة للمراجعة',reference(r),'view-review')),
+        ...deliveries.filter(d => !d.approval && d.note).map(d => task('deliveries',d.id,'ملاحظة على سند التسليم',reference(d),'view-delivery')),
+        ...purchases.filter(p => p.status === 'pending').map(p => task('purchases',p.id,'شراء ينتظر الإدخال',reference(p),'view-purchase')),
+        ...returns.filter(r => r.status === 'pending').map(r => task('returns',r.id,'سند إرجاع ينتظر المطابقة',reference(r),'view-return')),
+        ...(canClear(b.id) ? [task('inventory',b.id,'جاهز لإخلاء الطرف',esc(b.name),'branch-inventory')] : [])
       ];
       return [
-        ...deliveries.filter(d => !d.approval).map(d => listLink('اعتماد الاستلام',bdi(d.number),'view-delivery',d.id)),
-        ...orders.filter(r => r.phase === 'issued' && r.lines.some((l,i) => shortage(r,i))).map(r =>
-          `<strong>غير متوفر بالمستودع ${bdi(r.number)}</strong>${unavailableRows(r)}`),
-        ...purchases.filter(p => p.status === 'returned').map(p => listLink('فاتورة تحتاج تعديل',esc(p.name),'view-purchase',p.id)),
-        ...returns.filter(r => r.status === 'returned').map(r => listLink('فرق في سند الإرجاع',bdi(r.number),'view-return',r.id))
+        ...deliveries.filter(d => !d.approval && !d.note).map(d => task('deliveries',d.id,'اعتماد الاستلام',bdi(d.number),'view-delivery')),
+        ...(!cleared(b.id) ? openPurchaseNeeds(b.id).map(({r,i,line,qty}) => ({
+          ...task('purchases',r.id + ':' + i,'غير متوفر بالمستودع',bdi(r.number),'buy-notice'),need:{r,i,line,qty}
+        })) : []),
+        ...purchases.filter(p => p.status === 'returned').map(p => task('purchases',p.id,'فاتورة تحتاج تعديل',esc(p.name) + ' · ' + bdi(p.number),'view-purchase')),
+        ...returns.filter(r => r.status === 'returned').map(r => task('returns',r.id,'فرق في سند الإرجاع',bdi(r.number),'view-return'))
       ];
     });
+  }
+
+  const waitingTask = (page,id) => waiting.find(task => task.page === page && task.id === String(id));
+  const waitingCount = page => page === 'home' ? waiting.length : waiting.filter(task => task.page === page).length;
+  const waitingLabel = task => task ? '<span class="r123-label">بانتظارك</span>' : '';
+  const waitingAttrs = task => task ? `class="r123-waiting" data-waiting-page="${task.page}" data-waiting-id="${esc(task.id)}"` : '';
+  const countBadge = count => count ? `<span class="r123-count" aria-hidden="true">${count}</span>` : '';
+
+  // Each branch is rendered once, with actionable branches and rows first.
+  function waitingGroups(groups,page,rowsFor,view) {
+    const grouped = groups.map(b => ({b,rows:rowsFor(b.id)}));
+    const hasTask = row => Boolean(waitingTask(page,row.id));
+    const nonempty = grouped.filter(g => g.rows.length);
+    const emptyGroups = grouped.filter(g => !g.rows.length);
+    const emptyMessage = groups.length > 1 && emptyGroups.length ? `<p class="r106-empty-branches">لا توجد سجلات في ${emptyGroups.map(({b}) => esc(b.name)).join('، ')}</p>` : '';
+    const ordered = nonempty.sort((a,b) => Number(b.rows.some(hasTask)) - Number(a.rows.some(hasTask)));
+    if (grouped.length === 1) ordered.push(...emptyGroups);
+    return ordered.map(({b,rows}) => view(b,[...rows.filter(hasTask),...rows.filter(row => !hasTask(row))])).join('') + emptyMessage;
+  }
+
+  function homeView() {
     return heading(pages.home[0], officer() ? back('tracking','متابعة الفروع') : button('طلب عهدة جديد','new-request','',true))
-      + (!officer() ? managerClearanceSummary(state.account) : '')
-      + card('مطلوب منك الآن',listing(todo, x => x, 'ما عليك إجراء حاليا.'));
+      + (officer() && !state.stock.length
+        ? `<div class="r106-stack">${notice('سجل أصناف المستودع من جرد المستودع قبل استقبال الطلبات.')}${actions(button('جرد المستودع','warehouse-guide'))}</div>`
+        : !officer() ? managerClearanceSummary(state.account) : '')
+      + card('مطلوب منك الآن',listing(waiting, task => task.need
+        ? purchaseNeedRow(task.need,task)
+        : listLink(task.title,task.meta,task.action,task.id,'',task), 'ما عليك إجراء حاليا.',task => task),'',waiting.length);
   }
 
   function requestFields(row = {}, i) {
@@ -7136,7 +7253,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       `<div class="r106-pad r106-stack"><div class="r106-row">${requestBadge(r)}${bdi(stampDate(r.date))}</div>${requestSummary(r)}
         ${r.lines.some(l => l.unavailable) ? notice('غير متوفر بالمستودع',true) + unavailableRows(r) : ''}
         ${r.delivery ? actions(button('سند التسليم','view-delivery',r.delivery)) : ''}</div>`);
-    return heading(pages.requests[0],button('طلب عهدة جديد','new-request','',true)) + card('طلبات عهدة الفرع',
+    return heading(pages.requests[0],actions(button('طلب عهدة جديد','new-request','',true),button('طباعة','print','requests'))) + card('طلبات عهدة الفرع',
       listing(list,r => listLink(r.number,bdi(stampDate(r.date)) + ' · ' + bdi(sum(r.lines)) + ' قطعة','view-request',r.id,
         requestBadge(r)), 'ما فيه طلبات عهدة.'));
   }
@@ -7145,8 +7262,8 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     return badge({new:'بانتظار المراجعة',review:'قيد المراجعة',issued:'تمت المراجعة'}[r.phase],r.phase === 'issued' ? 'good' : 'wait');
   }
 
-  function requestSummary(r) {
-    return table(['الصنف','التصنيف','الكمية المطلوبة'],r.lines.map(l => [esc(l.name),esc(categoryName(l.category)),bdi(l.qty)]));
+  function requestSummary(r, print = false) {
+    return table(['الصنف','التصنيف','الكمية المطلوبة'],r.lines.map(l => [esc(l.name),esc(categoryName(l.category)),bdi(l.qty)]),print);
   }
 
   function availability(r) {
@@ -7167,9 +7284,9 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   function reviewsView() {
     const r = byId(state.requests,state.detail);
     const groups = scoped('reviews');
-    if (!r) return heading(pages.reviews[0],scopePicker('reviews',false)) + branchGroups(groups,id => listFor(state.requests,id).length,b => card(b.name,
-      listing(listFor(state.requests,b.id),r => listLink(r.number,bdi(stampDate(r.date)) + ' · ' + bdi(sum(r.lines)) + ' قطعة','view-review',r.id,
-        requestBadge(r)), 'ما فيه طلبات عهدة.')));
+    if (!r) return heading(pages.reviews[0],scopePicker('reviews')) + waitingGroups(groups,'reviews',id => listFor(state.requests,id),(b,rows) => card(b.name,
+      listing(rows,r => listLink(r.number,bdi(stampDate(r.date)) + ' · ' + bdi(sum(r.lines)) + ' قطعة','view-review',r.id,
+        requestBadge(r),waitingTask('reviews',r.id)), 'ما فيه طلبات عهدة.',r => waitingTask('reviews',r.id))));
     if (r.phase !== 'review') return heading('استقبال الطلب',back('reviews','كل الطلبات')) + card(r.number,
       `<div class="r106-pad r106-stack"><strong>${esc(branch(r.branch).name)}</strong>${requestSummary(r)}
         ${r.phase === 'new' ? actions(button('التحقق من التوفر','start-review',r.id,true)) :
@@ -7180,17 +7297,20 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const missing = sum(availabilityRows,a => a.missing);
     const label = available && missing ? 'إصدار سند التسليم وإشعار المدير بغير المتوفر' : available ? 'إصدار سند التسليم' : 'إشعار المدير بغير المتوفر';
     return heading('التحقق من التوفر',back('reviews','كل الطلبات')) + card(r.number,
-      `<div class="r106-pad r106-stack r118-review">${table(['الصنف','التصنيف','المطلوب','رصيد المستودع','يسلم الآن','غير متوفر','الإجراءات'],availabilityRows.map((a,i) => {
+      `<div class="r106-pad r106-stack r118-review">${availabilityRows.some(a => !a.stock)
+        ? notice('التسجيل من جرد المستودع. هنا يسجل المتوفر الذي سقط من الجرد.').replace('r106-notice','r106-notice r124-review-hint') : ''}${table(['الصنف','التصنيف','المطلوب','رصيد المستودع','يسلم الآن','غير متوفر','الإجراءات'],availabilityRows.map((a,i) => {
         const {l,added} = a;
         const key = r.id + ':' + i;
         return [`<strong>${esc(l.name)}</strong>${added ? badge('أضافه مسؤول العهد') :
-          a.stock && l.name !== a.stock.name ? `<small class="r107-secondary">${esc(a.stock.name)}</small>` : ''}`,
+          a.stock && l.name !== a.stock.name ? `<small class="r107-secondary">${esc(a.stock.name)}</small>` : ''}${!a.stock && !added
+          ? `<small class="r124-stock-state">${exactStock(l.name,l.category) ? 'لم تتم مطابقة الصنف' : 'غير مسجل في جرد المستودع'}</small>` : ''}`,
           esc(categoryName(l.category)),bdi(l.qty),bdi(a.stock?.qty || 0),bdi(a.available),bdi(a.missing),
           added ? actions(button('حذف الإضافة','remove-request-stock',r.id+':'+(i-r.lines.length))) :
             (a.suggestion ? `<small class="r107-secondary">اسم قريب في المستودع · ${esc(a.suggestion.name)}</small>` : '') + actions(
               a.suggestion ? button('نفس الصنف','match',key+':'+a.suggestion.id) + button('صنف مختلف','match',key+':different') : '',
-              !a.stock ? button('إضافته للمستودع','stock-for-request',key) : '',button('موجود باسم ثاني','stock-picker',key),
+              button('موجود باسم ثاني','stock-picker',key),
               button('غير متوفر','mark-unavailable',key),
+              !a.stock ? button('سقط من الجرد؟ سجله','stock-for-request',key) : '',
               l.manualUnavailable ? button('تراجع عن غير متوفر','undo-unavailable',key) : '',
               l.match !== undefined ? button('تراجع عن المطابقة','match',key+':undo') : '')];
       }))}${actions(button('إضافة صنف من المستودع','add-request-stock',r.id),
@@ -7213,20 +7333,20 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const otherItems = otherRequestStock(r);
     const items = otherItems.filter(item => item.qty > 0);
     const chosen = byId(items,selected);
-    const register = button('تسجيل صنف في المستودع','register-extra-stock',r.id);
+    const missing = '<span>الصنف غير مسجل. تسجيل الأصناف من <a class="r125-stock-link" href="#warehouse" data-act="warehouse-guide">جرد المستودع</a>.</span>';
     const help = '<p class="r114-stock-help">أضيفي للسند أي صنف آخر من المستودع يحتاجه الفرع</p>';
     if (!items.length) {
       openDialog('إضافة صنف من المستودع',help + notice(otherItems.length ?
-        'لا توجد أصناف أخرى متاحة للصرف' : 'لا توجد أصناف أخرى مسجلة في المستودع'),register);
+        'لا توجد أصناف أخرى متاحة للصرف' : 'لا توجد أصناف أخرى مسجلة في المستودع') + `<p class="r106-muted">${missing}</p>`, '');
       restoreFocus = $('[data-act="add-request-stock"]',root);
       return;
     }
     formDialog('إضافة صنف من المستودع','request-stock',help +
       input('البحث باسم الصنف','stockSearch','','type="search" autocomplete="off"') +
       select('الصنف','stock',extraStockOptions(items,selected)) +
-      '<p class="r106-muted" data-extra-stock-empty hidden>لا توجد أصناف مطابقة للبحث</p>' +
+      `<p class="r106-muted" data-extra-stock-empty hidden>${missing}</p>` +
       `<label class="form-field r114-stock-quantity"><span class="r107-field-label">الكمية المضافة <small data-extra-stock-balance aria-live="polite">${chosen ? 'المتاح '+chosen.qty : ''}</small></span><input class="ui-input" name="qty" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" required></label>` +
-      actions(register),'إضافة للسند',`data-id="${r.id}"`);
+      '','إضافة للسند',`data-id="${r.id}"`);
     restoreFocus = $('[data-act="add-request-stock"]',root);
   }
 
@@ -7304,9 +7424,9 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
           button('ملاحظة على السند','note-delivery',d.id) : '',
           officer() && d.note ? button('تصحيح الكميات','revise-delivery',d.id,true) + button('إلغاء الملاحظة','dismiss-delivery-note',d.id) : '',
           button('طباعة سند التسليم','print','delivery:'+d.id),button('طباعة جدول العهد فقط','print','delivery-table:'+d.id))}</div>`);
-    return heading(pages.deliveries[0],scopePicker('deliveries')) + branchGroups(scoped('deliveries'),id => listFor(state.deliveries,id).length,b => card(b.name,
-      listing(listFor(state.deliveries,b.id),d => listLink(d.number,bdi(stampDate(d.date)) + ' · ' + bdi(sum(d.lines)) + ' قطعة' + approvalMark(d.approval),'view-delivery',d.id,
-        d.approval ? '' : badge(d.note ? 'ملاحظة عند مسؤول العهد' : 'بانتظار اعتماد الاستلام','wait')), 'ما فيه سندات تسليم.')));
+    return heading(pages.deliveries[0],scopePicker('deliveries')) + waitingGroups(scoped('deliveries'),'deliveries',id => listFor(state.deliveries,id),(b,rows) => card(b.name,
+      listing(rows,d => listLink(d.number,bdi(stampDate(d.date)) + ' · ' + bdi(sum(d.lines)) + ' قطعة' + approvalMark(d.approval),'view-delivery',d.id,
+        d.approval ? '' : badge(d.note ? 'ملاحظة عند مسؤول العهد' : 'بانتظار اعتماد الاستلام','wait'),waitingTask('deliveries',d.id)), 'ما فيه سندات تسليم.',d => waitingTask('deliveries',d.id))));
   }
 
   function approveDelivery(d) {
@@ -7382,11 +7502,17 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       r.lines.flatMap((line,i) => shortage(r,i) ? [{r,i,line,qty:shortage(r,i)}] : []));
   }
 
-  function purchaseNeedsList(needs) {
-    return listing(needs,({r,i,line,qty}) => `<div class="r106-row r121-need">
-      <span><strong>${esc(line.name)}</strong><small class="r107-secondary">${bdi(r.number)} · الكمية المتبقية ${bdi(qty)}</small></span>
-      ${button('رفع المشتريات','buy-notice',r.id + ':' + i,true)}
-    </div>`, 'ما فيه احتياجات مفتوحة.');
+  function purchaseNeedRow({r,i,line,qty},task = null) {
+    return `<div class="r106-row r121-need">
+      <span><strong>${esc(line.name)}</strong><small class="r107-secondary">غير متوفر بالمستودع · ${bdi(r.number)} · الكمية المتبقية ${bdi(qty)}</small></span>
+      ${task ? actions(waitingLabel(task),button('رفع المشتريات','buy-notice',r.id + ':' + i,true),button('ما عاد نحتاجه','close-shortage',r.id + ':' + i))
+        : button('رفع المشتريات','buy-notice',r.id + ':' + i,true)}
+    </div>`;
+  }
+
+  function purchaseNeedsList(needs, mark = false) {
+    const taskFor = ({r,i}) => mark ? waitingTask('purchases',r.id + ':' + i) : null;
+    return listing(needs,need => purchaseNeedRow(need,taskFor(need)), 'ما فيه احتياجات مفتوحة.',taskFor);
   }
 
   const purchaseClosedNotice = 'تم إخلاء طرف الفرع. يبدأ رفع مشتريات جديدة مع تجربة جديدة.';
@@ -7394,8 +7520,8 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   function purchaseNeedsPanel() {
     if (officer()) return '';
     if (cleared(state.account)) return notice(purchaseClosedNotice);
-    const needs = openPurchaseNeeds(state.account);
-    return needs.length ? card('الاحتياجات غير المتوفرة',purchaseNeedsList(needs)) :
+    const needs = waiting.filter(task => task.need).map(task => task.need);
+    return needs.length ? card('الاحتياجات غير المتوفرة',purchaseNeedsList(needs,true)) :
       notice('يمكن رفع مشتريات لاحتياجات الفرع غير المتوفرة في المستودع أثناء الموسم.');
   }
 
@@ -7437,11 +7563,10 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
         `<option value="${value}" ${filter.status === value ? 'selected' : ''}>${label}</option>`).join(''),false)}
       ${submit('عرض')}${filter.search || filter.status ? button('مسح التصفية','clear-purchase-filter') : ''}</form>`;
     return heading(pages.purchases[0],actions(!officer() ? button('رفع المشتريات','new-purchase','',true) : '',scopePicker('purchases')))
-      + purchaseNeedsPanel() + filters + branchGroups(groups,id => filteredPurchases(id).length,b => {
-        const rows = filteredPurchases(b.id);
+      + purchaseNeedsPanel() + filters + waitingGroups(groups,'purchases',filteredPurchases,(b,rows) => {
         return card(b.name,`<div class="r106-pad r106-stack">${rows.length ? `<div class="r108-purchases">${table(['الرقم','الصنف','الكمية','مكان الشراء','المبلغ','الفاتورة','الحالة','الإجراءات'],
-          rows.map(p => [bdi(p.number),esc(p.name),bdi(p.qty),esc(p.place || '—'),formatAmount(p.amount),invoiceButtons(p),
-            badge(...purchaseStatus[p.status]),button('عرض','view-purchase',p.id)]))}</div>` :
+          rows.map(p => [`${bdi(p.number)}`,esc(p.name),bdi(p.qty),esc(p.place || '—'),formatAmount(p.amount),invoiceButtons(p),
+            `<span class="r125-status">${badge(...purchaseStatus[p.status])}${waitingLabel(waitingTask('purchases',p.id))}</span>`,button('عرض','view-purchase',p.id)]),false,rows.map(p => waitingTask('purchases',p.id)))}</div>` :
           empty('ما فيه مشتريات.')}${rows.length ? `<div class="r106-summary">الإجمالي ${formatAmount(sum(rows,p => p.amount))}</div>` : ''}</div>`);
       }) + (groups.length > 1 && total ? `<div class="r106-pad r106-summary">إجمالي كافة الفروع ${formatAmount(total)}</div>` : '');
   }
@@ -7708,9 +7833,9 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
           r.status === 'returned' && !officer() ? button('تعديل وإعادة الاعتماد','edit-return',r.id,true) : '',button('طباعة سند الإرجاع','print','return:'+r.id))}</div>`);
     const status = {pending:['بانتظار المطابقة','wait'],returned:['عاد للفرع','issue'],settled:['تمت التسوية','good']};
     return heading(pages.returns[0],scopePicker('returns'))
-      + (!officer() ? managerClearanceSummary(state.account) : '') + branchGroups(scoped('returns'),id => listFor(state.returns,id).length,b => card(b.name,
-      listing(listFor(state.returns,b.id),r => listLink(r.number,bdi(stampDate(r.date)) + ' · ' + bdi(sum(r.lines)) + ' قطعة · ' + rowKinds.filter(([key]) => sum(r.actual || r.lines,l => l[key] || 0)).map(([key,label]) => esc(label) + ' ' + bdi(sum(r.actual || r.lines,l => l[key] || 0))).join(' · ') + approvalMark(r.approval) + reconciliationMark(r),'view-return',r.id,badge(...status[r.status])),
-        'ما فيه سندات إرجاع.')));
+      + (!officer() ? managerClearanceSummary(state.account) : '') + waitingGroups(scoped('returns'),'returns',id => listFor(state.returns,id),(b,rows) => card(b.name,
+      listing(rows,r => listLink(r.number,bdi(stampDate(r.date)) + ' · ' + bdi(sum(r.lines)) + ' قطعة · ' + rowKinds.filter(([key]) => sum(r.actual || r.lines,l => l[key] || 0)).map(([key,label]) => esc(label) + ' ' + bdi(sum(r.actual || r.lines,l => l[key] || 0))).join(' · ') + approvalMark(r.approval) + reconciliationMark(r),'view-return',r.id,badge(...status[r.status]),waitingTask('returns',r.id)),
+        'ما فيه سندات إرجاع.',r => waitingTask('returns',r.id))));
   }
 
   function reconcileEditor(r) {
@@ -7836,15 +7961,14 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     return item;
   }
 
-  function editStock(item, line = null, key = '', extraRequest = '') {
-    formDialog(item ? 'إضافة كمية' : 'إضافة صنف','stock',
-      `${item ? dl([['الصنف',esc(item.name)],['الرصيد المتاح',bdi(item.qty)]]) : `<div class="r106-grid">
+  function editStock(item, line = null, key = '') {
+    formDialog(item ? 'إضافة كمية' : line ? 'تسجيل الصنف في جرد المستودع' : 'إضافة صنف','stock',
+      `${line ? notice('يسجل الصنف المتوفر مرة واحدة، ويطابق الطلبات القادمة باسمه المسجل.') : ''}${item ? dl([['الصنف',esc(item.name)],['الرصيد المتاح',bdi(item.qty)]]) : `<div class="r106-grid">
         ${input('اسم الصنف','name',line?.name || '','maxlength="100" required')}${select('التصنيف','category',categoryOptions(line?.category))}
         ${select('الوحدة','unit',['قطعة','علبة','مجموعة','جهاز'].map(v => `<option>${v}</option>`).join(''))}
         ${input('مكان الحفظ','location','','maxlength="100" required')}</div>`}
-        ${qtyField('الكمية','qty',line?.qty || '',1)}`,item ? 'إضافة الكمية' : 'حفظ الصنف',
-      `data-id="${item?.id || ''}" data-line-key="${key}" data-extra-request="${extraRequest}"`,
-      extraRequest ? button('رجوع','add-request-stock',extraRequest) : '');
+        ${qtyField(line ? 'الكمية الموجودة بالمستودع' : 'الكمية','qty','',1)}`,item ? 'إضافة الكمية' : line ? 'تسجيل الصنف' : 'حفظ الصنف',
+      `data-id="${item?.id || ''}" data-line-key="${key}"`);
   }
 
   function saveStock(form) {
@@ -7852,7 +7976,6 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const f = new FormData(form);
     const qty = numeric(f.get('qty'));
     const errors = [];
-    const extra = byId(state.requests,form.dataset.extraRequest);
     const addQuantityError = () => {
       if (!Number.isInteger(qty) || qty < 1 || qty > 9999) errors.push(['qty','الكمية من 1 إلى 9999.']);
     };
@@ -7863,8 +7986,6 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       const location = String(f.get('location') || '').trim();
       if (!requestNameKey(name)) errors.push(['name','اسم الصنف مطلوب.']);
       else if (exactStock(name,category)) errors.push(['name','الصنف موجود في المستودع. أضيفي الكمية من رصيده.']);
-      else if (extra && [...extra.lines,...(extra.additions || [])].some(line => requestNameKey(line.name) === requestNameKey(name)))
-        errors.push(['name','الصنف ضمن الطلب. عدّلي كميته من صف الصنف.']);
       if (!byId(state.categories,category)?.active) errors.push(['category','اختيار التصنيف مطلوب.']);
       if (!location) errors.push(['location','مكان الحفظ مطلوب.']);
       addQuantityError();
@@ -7880,7 +8001,6 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     if (r?.phase === 'review' && r.lines[index]) r.lines[index].match = item.id;
     closeDialog(false);
     refresh('تم حفظ كمية الصنف بالمستودع.');
-    if (extra?.phase === 'review') requestStockEditor(extra,item.id);
   }
 
   function stockTable(print = false) {
@@ -7900,7 +8020,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       `<option value="${c.id}" ${c.id === Number(selected) ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
     const categoryPicker = `<label class="journey-scope">التصنيف<select class="ui-select" data-scope="stockCategory">${options}</select></label>`;
     return heading(pages.warehouse[0],actions(scopePicker('warehouse',true,'stock'),scope === 'stock' ? categoryPicker : ''))
-      + (scope === 'stock' ? card('رصيد المستودع',`<div class="r106-pad r106-stack">${actions(button('إضافة صنف','add-stock','',true))}${stockTable()}</div>`)
+      + (scope === 'stock' ? card('رصيد المستودع',`<div class="r106-pad r106-stack">${!state.stock.length ? notice('هنا تسجيل أصناف المستودع قبل استقبال الطلبات.') : ''}${actions(button('إضافة صنف','add-stock','',true))}${stockTable()}</div>`)
         : branchGroups(scoped('warehouse'),id => holdings(id).length,b => card(b.name,`<div class="r106-pad">${holdingsBody(b.id)}</div>`)));
   }
 
@@ -7958,7 +8078,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     if (names.length) return notice('باقي على الفرع: ' + names.join('، '),true);
     if (!hasBranchRecords(id)) return notice('ما فيه عهدة مسجلة على الفرع.');
     if (!officer()) return notice('تمت تسوية العهد. إخلاء الطرف بانتظار الإصدار من مسؤول العهد.');
-    return actions(badge('جاهز لإخلاء الطرف','good'),button('إصدار إخلاء الطرف','clearance',id,true));
+    return actions(badge('جاهز لإخلاء الطرف','good'),waitingLabel(waitingTask('inventory',id)),button('إصدار إخلاء الطرف','clearance',id,true));
   }
 
   function managerClearanceCard(id, showBranch = true) {
@@ -7974,9 +8094,9 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   }
 
   function inventoryView() {
-    return heading(pages.inventory[0],actions(scopePicker('inventory'),button('طباعة كشف نهاية الفترة','print','period'))) + branchGroups(scoped('inventory'),id =>
+    return heading(pages.inventory[0],actions(scopePicker('inventory'),button('طباعة كشف نهاية الفترة','print','period'))) + branchGroups(scoped('inventory').sort((a,b) => Number(Boolean(waitingTask('inventory',b.id))) - Number(Boolean(waitingTask('inventory',a.id)))),id =>
       hasBranchRecords(id) || outstandingFor(id).length,b => card(b.name,
-      `<div class="r106-pad r106-stack">${clearanceStatus(b.id)}${inventoryBody(b.id)}</div>`));
+      `<div class="r106-pad r106-stack">${clearanceStatus(b.id)}${inventoryBody(b.id)}</div>`,waitingTask('inventory',b.id) ? `data-waiting-page="inventory" data-waiting-id="${b.id}"` : ''));
   }
 
   function branchApprovals(id) {
@@ -8039,13 +8159,14 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       const stockOnly = page === 'warehouse' && (!state.scope.warehouse || state.scope.warehouse === 'stock');
       if (stockOnly && state.scope.stockCategory) subtitle = esc(categoryName(state.scope.stockCategory));
       const groups = scoped(page === 'period' ? 'inventory' : page);
-      const records = {purchases:state.purchases,deliveries:state.deliveries,returns:state.returns};
+      const records = {requests:state.requests,reviews:state.requests,purchases:state.purchases,deliveries:state.deliveries,returns:state.returns};
       const hasRows = branchId => page === 'purchases' ? filteredPurchases(branchId).length : records[page] ? listFor(records[page],branchId).length
         : page === 'custody' || page === 'warehouse' ? holdings(branchId).length
           : page === 'tracking' ? branchState(branchId) !== 'ما عليه عهدة' || hasBranchRecords(branchId) : hasBranchRecords(branchId);
       if (page === 'period') title = 'كشف نهاية الفترة';
       body = stockOnly ? stockTable(true) : branchGroups(groups,hasRows,b => {
         let content = '';
+        if (page === 'requests' || page === 'reviews') content = listFor(state.requests,b.id).map(r => `<h4>${bdi(r.number)} · ${bdi(stampDate(r.date))}</h4>${requestBadge(r)}${requestSummary(r,true)}`).join('');
         if (page === 'inventory') content = inventoryBody(b.id,true);
         if (page === 'period') content = inventoryBody(b.id,true) + table(['المستند','رقم المستند','التاريخ'],
           docRefs(b.id).map(record => [esc(record.type),bdi(record.number),bdi(record.date)]),true) + branchApprovals(b.id);
@@ -8075,6 +8196,75 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const r = byId(state.requests,rid);
     return {r,l:r?.lines[Number(index)],i:Number(index),choice};
   }
+
+  // The browser's print command uses the very same document builders as the preview.
+  // For screens without a prescribed report, preserve their visible information in the paper.
+  function screenPaper(title, source, subtitle = '') {
+    const copy = source.cloneNode(true);
+    const fields = $$('input,select,textarea',source);
+    $$('input,select,textarea',copy).forEach((field,index) => {
+      const original = fields[index];
+      const value = original.type === 'hidden' ? '' :
+        original.type === 'checkbox' || original.type === 'radio' ? (original.checked ? '✓' : '') :
+        original.tagName === 'SELECT' ? (original.selectedOptions[0]?.textContent || '') : original.value;
+      field.replaceWith(document.createTextNode(value));
+    });
+    $$('button.r106-list-link',copy).forEach(link => {
+      const item = document.createElement('div');
+      item.className = 'r106-list-link';
+      item.append(...link.childNodes);
+      link.replaceWith(item);
+    });
+    $$('[hidden],button,.r106-main-title,.r106-actions,.r106-error,iframe,svg',copy).forEach(node => node.remove());
+    $$('table',copy).forEach(node => { node.className = 'pdf-table'; });
+    $$('details:not([open])',copy).forEach(node => node.remove());
+    $$('[id]',copy).forEach(node => node.removeAttribute('id'));
+    return officialPaperHeader(title,subtitle) + copy.innerHTML + officialPaperFooter(false);
+  }
+
+  function currentPaper() {
+    if (!state.account) return officialPaperHeader('نظام العهد','نوادي الأجيال')
+      + '<p>اختر الحساب للدخول</p>' + officialPaperFooter(false);
+    if (dialog.open) {
+      const documentButton = $('[data-act="print"]',dialog);
+      if (documentButton) {
+        const [kind,id] = documentButton.dataset.value.split(':');
+        const html = papers(kind,id);
+        if (html) return html;
+      }
+      return screenPaper($('#r106-dialog-title').textContent,$('#r106-dialog-body'));
+    }
+    const {page,detail} = state;
+    const documentKind = {deliveries:'delivery',returns:'return',purchases:'purchase'}[page];
+    if (detail && documentKind) {
+      const html = papers(documentKind,detail);
+      if (html) return html;
+    }
+    if (page === 'clearance') {
+      const record = listFor(state.clearances,state.account)[0];
+      if (record) return papers('clearance',record.id);
+    }
+    if (!detail && !requestDraft && ['requests','reviews','deliveries','returns','purchases','custody','inventory','tracking','warehouse'].includes(page)) {
+      return papers(page,'');
+    }
+    return screenPaper($('h1',root)?.textContent || pages[page][0],root);
+  }
+
+  let browserPaper = null;
+  window.addEventListener('beforeprint', () => {
+    if (paper || browserPaper) return;
+    browserPaper = document.createElement('article');
+    browserPaper.className = 'pdf-paper';
+    browserPaper.id = 'r127-browser-paper';
+    browserPaper.innerHTML = currentPaper();
+    document.body.append(browserPaper);
+    document.body.classList.add('r127-browser-print');
+  });
+  window.addEventListener('afterprint', () => {
+    browserPaper?.remove();
+    browserPaper = null;
+    document.body.classList.remove('r127-browser-print');
+  });
 
   function openPaper(value) {
     const [page,id] = value.split(':');
@@ -8106,7 +8296,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       closeDialog(false); render(); return;
     }
     if (!state.account) return;
-    if (act === 'page') { navigate(value); return; }
+    if (act === 'page') { navigate(value,'',false,Boolean(control.closest('#sidebar-nav'))); return; }
     if (act === 'steps') { stepsOpen = !stepsOpen; paintGuide(); return; }
     if (act === 'guide' || act === 'step') {
       const id = activeBranchId();
@@ -8138,6 +8328,15 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       return;
     }
     if (act === 'print') { openPaper(value); return; }
+    if (act === 'print-current') {
+      const html = currentPaper();
+      clearToast();
+      closeDialog(false);
+      paper = {html};
+      render();
+      window.scrollTo(0,0);
+      return;
+    }
     if (act === 'print-now') { if (paper) window.print(); return; }
     if (act === 'close-paper') { paper = null; render(); return; }
     if (act === 'new-request' && !officer() && !cleared(state.account)) {
@@ -8166,7 +8365,6 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     }
     if (act === 'issue' && officer() && request.r?.phase === 'review') issue(request.r);
     if (act === 'add-request-stock' && officer() && request.r?.phase === 'review') requestStockEditor(request.r);
-    if (act === 'register-extra-stock' && officer() && request.r?.phase === 'review') editStock(null,null,'',request.r.id);
     if (act === 'remove-request-stock' && officer() && request.r?.phase === 'review' && request.r.additions?.[request.i]) {
       request.r.additions.splice(request.i,1);
       refresh();
@@ -8192,7 +8390,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     if (act === 'stock-picker' && officer() && request.r?.phase === 'review') openDialog('صنف من المستودع',
       listing(state.stock,s => listLink(s.name,esc(categoryName(s.category)) + ' · الرصيد ' + bdi(s.qty),'match',value+':'+s.id), 'ما فيه أصناف بالمستودع.'));
     if (act === 'stock-for-request' && officer() && request.r?.phase === 'review') editStock(null,request.l,value);
-    if (act === 'warehouse-guide') { state.scope.warehouse = 'stock'; setAccount('officer','warehouse'); }
+    if (act === 'warehouse-guide') { event.preventDefault(); state.scope.warehouse = 'stock'; setAccount('officer','warehouse'); }
     if (act === 'add-stock' && officer()) editStock(null);
     if (act === 'add-stock-qty' && officer()) editStock(byId(state.stock,value));
     if (act === 'stock-movements' && officer()) {
