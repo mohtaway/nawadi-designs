@@ -6528,21 +6528,69 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   #r106-form[data-form="purchase"] :is(input,select,textarea) { font-size:16px; }
 }
 
-/* Request lines: category first, then the registered item or its custom name. */
+/* Request lines: category, typed name, quantity. */
 .r130-request-row {
-  display:grid;grid-template-columns:var(--r130-columns,minmax(0,1fr) minmax(0,1.5fr) minmax(0,.55fr));
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.55fr) 100px;
   align-items:start;gap:12px;
 }
-.r130-request-row.r130-other { --r130-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.55fr); }
-.r130-request-row.r130-removable { --r130-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.55fr) auto; }
-.r130-request-row.r130-other.r130-removable { --r130-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.55fr) auto; }
 .r130-request-row .form-field { display:grid;gap:4px;line-height:22px;align-content:start; }
 .r130-request-row :is(input,select,button) { height:44px;min-height:44px;min-width:0; }
 .r130-request-row > button { margin-top:26px; }
 @media (max-width:767px) {
   .r130-request-row { grid-template-columns:minmax(0,1fr); }
   .r130-request-row > button { margin-top:0;width:100%; }
+  .r130-request-row:first-child > button { display:none; }
   .r130-request-row :is(input,select) { font-size:16px; }
+}
+
+/* Availability decisions and the request detail filter. */
+.r131-choice-group { display:flex;align-items:center;gap:6px; }
+@media(min-width:768px) {
+  .r118-review .r106-table tbody td { padding:8px 6px;border-bottom:1px solid #e2e8f0;vertical-align:middle; }
+  .r118-review .r106-table thead th { padding:6px; }
+}
+.r131-choice-group > button { min-height:36px;white-space:nowrap;padding-inline:10px;flex:1 0 auto; }
+.r131-choice-group > button[aria-pressed="true"] { background:#e9f0f7;color:#1a3a5c;border-color:#1a3a5c;font-weight:700; }
+.r131-choice-group > button:disabled { opacity:.55;cursor:not-allowed; }
+.r131-choice-hint { display:block;font-size:13px;color:#526075;line-height:1.5;margin-top:4px; }
+.r131-secondary-actions { display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:4px; }
+.r131-secondary-actions > button { color:var(--navy);border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding-inline:4px;font-size:13px; }
+.r131-secondary-actions > button:hover { background:#eef2f7; }
+.r131-request-filter { display:flex;align-items:flex-end;gap:12px; }
+.r131-request-filter .form-field { width:min(260px,100%); }
+.r131-request-filter select { height:44px;min-height:44px; }
+.r131-request-filter [data-request-count] { display:flex;align-items:center;min-height:44px;white-space:nowrap;font-size:13px; }
+.r131-request-lines tr[hidden] { display:none !important; }
+.r132-choice-details:empty { display:none; }
+.r132-request-toolbar { display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px; }
+.r132-request-date { white-space:nowrap; }
+@media(min-width:768px) {
+  .r132-request-toolbar .r131-request-filter { align-items:center; }
+  .r132-request-toolbar .form-field { display:flex;flex-direction:row;align-items:center;gap:8px;width:auto; }
+  .r132-request-toolbar .form-field select { width:min(260px,32vw); }
+}
+@media(min-width:1280px) {
+  .r118-review .r106-table th { white-space:nowrap;overflow-wrap:normal; }
+  .r118-review .r106-table td:nth-child(2) { min-width:100px; }
+  .r132-choice-details { display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:4px;white-space:nowrap;text-align:start; }
+  .r132-choice-details .r131-choice-hint { margin:0;white-space:nowrap; }
+  .r132-choice-details .r131-secondary-actions { flex-wrap:nowrap;margin:0;gap:8px; }
+  .r132-choice-details .r131-secondary-actions > button { white-space:nowrap;min-height:32px;padding-inline:0; }
+}
+@media(max-width:1000px) and (min-width:768px) {
+  .r131-choice-group { flex-wrap:wrap; }
+}
+@media(max-width:767px) {
+  .r131-choice-group { display:grid;grid-template-columns:minmax(max-content,1fr) minmax(max-content,1.2fr) minmax(max-content,1.7fr);gap:6px; }
+  .r131-choice-group > button { min-width:0;height:48px;min-height:48px;white-space:nowrap;padding:4px;font-size:13px;line-height:1.4;justify-content:center; }
+  .r131-secondary-actions > button { min-height:44px; }
+  .r132-request-toolbar { grid-template-columns:1fr auto;gap:12px; }
+  .r132-request-toolbar > .r106-badge { justify-self:start; }
+  .r132-request-toolbar .r131-request-filter { grid-column:1/-1;grid-row:2; }
+  .r131-request-filter { display:grid;gap:4px; }
+  .r131-request-filter .form-field { width:100%; }
+  .r131-request-filter select { min-height:44px;font-size:16px; }
+  .r131-request-filter [data-request-count] { min-height:0; }
 }
 
 /* Shared printer-friendly custody documents, in colour or grayscale. */
@@ -6789,6 +6837,15 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   });
   let state = blank();
   try { state = JSON.parse(localStorage.getItem(storageKey)) || state; } catch {}
+  // Earlier sessions may store a selected warehouse ID instead of a typed name.
+  for (const request of state.requests) {
+    for (const line of request.lines) {
+      if (!line.name) {
+        const item = state.stock.find(item => String(item.id) === String(line.item || line.stock));
+        if (item) line.name = item.name;
+      }
+    }
+  }
   for (const record of [...state.deliveries,...state.returns,...state.clearances]) {
     if (record.signature) {
       record.approval ||= {name:record.signature.name,date:record.signature.date};
@@ -6811,6 +6868,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   let purchaseDraftVersion = 0;
   let filesLoading = false;
   let requestDraft;
+  let requestCategoryFilter = "";
   let waiting = [];
   const stage = $('#site-stage');
   const root = $('#screen-root');
@@ -6969,6 +7027,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       return;
     }
     requestDraft = undefined;
+    requestCategoryFilter = "";
     clearToast();
     closeDialog(false);
     paper = null;
@@ -7205,6 +7264,8 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     } else {
       const standard = views[state.page] || views.home;
       root.innerHTML = standard();
+      const requestCategory = $('[name="requestCategory"]',root);
+      if (requestCategory) filterRequestSummary(requestCategory);
     }
   }
 
@@ -7263,38 +7324,26 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
         : listLink(task.title,task.meta,task.action,task.id,'',task), 'ما عليك إجراء حاليا.',task => task),'',waiting.length);
   }
 
-  const otherRequestItem = 'other';
   const duplicateRequestItem = 'الصنف مضاف في بند سابق.';
-  const requestCategoryStock = category => state.stock.filter(item => String(item.category) === String(category));
 
   function requestItemName(row) {
-    if (row.item === otherRequestItem) return (row.name || '').trim();
-    return byId(requestCategoryStock(row.category),row.item)?.name || '';
+    return (row.name || byId(state.stock,row.item)?.name || '').trim();
   }
 
   function requestFields(row = {}, i) {
-    const category = byId(state.categories,row.category)?.active ? row.category : '';
-    const stock = category ? requestCategoryStock(category) : [];
-    const item = category && !stock.length ? otherRequestItem : (row.item || '');
-    const other = item === otherRequestItem;
-    const options = category ? [
-      ...(stock.length ? ['<option value="">اختيار الصنف</option>'] : []),
-      ...stock.map(s => `<option value="${esc(s.id)}" ${String(s.id) === String(item) ? 'selected' : ''}>${esc(s.name)}</option>`),
-      `<option value="${otherRequestItem}" ${other ? 'selected' : ''}>صنف غير موجود في القائمة</option>`
-    ].join('') : '<option value="">اختر التصنيف أولا</option>';
-    return `<div class="r106-line r130-request-row${other ? ' r130-other' : ''}${i ? ' r130-removable' : ''}" data-request-row>
-      ${select('التصنيف','category'+i,categoryOptions(category))}
-      <label class="form-field">الصنف<select class="ui-select" name="item${i}" ${category ? 'required' : 'disabled'}>${options}</select></label>
-      ${other ? input('اسم الصنف','name'+i,row.name || '', 'required maxlength="100"') : ''}
+    return `<div class="r106-line r130-request-row" data-request-row>
+      ${select('التصنيف','category'+i,categoryOptions(row.category))}
+      ${input('اسم الصنف','name'+i,requestItemName(row),'required maxlength="100" autocomplete="off"')}
       ${qtyField('الكمية','qty'+i,row.qty || '',1)}
-      ${i ? button('حذف البند','remove-request-line',i) : ''}</div>`;
+      ${requestDraft.length > 1 ? button('حذف البند','remove-request-line',i) : ''}</div>`;
   }
 
   function requestDuplicates(rows) {
     const seen = new Set();
     return rows.map(row => {
-      const key = requestNameKey(requestItemName(row));
-      if (!key) return false;
+      const name = requestNameKey(requestItemName(row));
+      if (!name || !row.category) return false;
+      const key = JSON.stringify([Number(row.category),name]);
       const duplicate = seen.has(key);
       seen.add(key);
       return duplicate;
@@ -7307,22 +7356,9 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     });
     requestDuplicates(requestDraft).forEach((duplicate,i) => {
       if (!duplicate) return;
-      const field = form.elements[(requestDraft[i].item === otherRequestItem ? 'name' : 'item')+i];
+      const field = form.elements['name'+i];
       if (!field.hasAttribute('aria-invalid')) setFieldError(field,duplicateRequestItem,'request-duplicate-'+i);
     });
-  }
-
-  function changeRequestItem(field) {
-    const form = field.form;
-    const i = Number(field.name.match(/\d+$/)[0]);
-    readRequestDraft(form);
-    const row = requestDraft[i];
-    row.name = '';
-    if (field.name === 'category'+i) row.item = '';
-    field.closest('[data-request-row]').outerHTML = requestFields(row,i);
-    form.elements[field.name].focus();
-    readRequestDraft(form);
-    showRequestDuplicates(form);
   }
 
   function requestForm() {
@@ -7334,8 +7370,8 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   function readRequestDraft(form) {
     if (!form) return;
     requestDraft = $$('[data-request-row]',form).map((r,i) => ({
-      category:form.elements['category'+i].value, item:form.elements['item'+i].value,
-      name:form.elements['name'+i]?.value || '', qty:form.elements['qty'+i].value
+      category:form.elements['category'+i].value,
+      name:form.elements['name'+i].value, qty:form.elements['qty'+i].value
     }));
   }
 
@@ -7359,7 +7395,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const list = listFor(state.requests,state.account);
     const r = byId(list,state.detail);
     if (r) return heading('طلب العهدة',back('requests','كل الطلبات')) + card(r.number,
-      `<div class="r106-pad r106-stack"><div class="r106-row">${requestBadge(r)}${bdi(stampDate(r.date))}</div>${requestSummary(r)}
+      `<div class="r106-pad r106-stack">${filterableRequestSummary(r)}
         ${r.lines.some(l => l.unavailable) ? notice('غير متوفر بالمستودع',true) + unavailableRows(r) : ''}
         ${r.delivery ? actions(button('سند التسليم','view-delivery',r.delivery)) : ''}</div>`);
     return heading(pages.requests[0],actions(button('طلب عهدة جديد','new-request','',true),button('طباعة','print','requests'))) + card('طلبات عهدة الفرع',
@@ -7375,6 +7411,35 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     return table(['الصنف','التصنيف','الكمية المطلوبة'],r.lines.map(l => [esc(l.name),esc(categoryName(l.category)),bdi(l.qty)]),print);
   }
 
+  function filterableRequestSummary(r) {
+    const categories = [...new Set(r.lines.map(line => String(line.category)))];
+    const options = '<option value="">كل التصنيفات</option>' + categories.map(id =>
+      `<option value="${esc(id)}" ${requestCategoryFilter === id ? 'selected' : ''}>${esc(categoryName(id))}</option>`).join('');
+    return `<div class="r106-stack r131-request-lines" data-request-summary data-request-categories="${esc(JSON.stringify(r.lines.map(line => String(line.category))))}">
+      <div class="r132-request-toolbar">
+        ${requestBadge(r)}
+        <div class="r131-request-filter" data-request-filter-toolbar>
+          <label class="form-field"><span>التصنيف</span><select class="ui-select" name="requestCategory">${options}</select></label>
+          <span class="r106-muted" data-request-count role="status">${r.lines.length} من ${r.lines.length}</span>
+        </div>
+        <span class="r132-request-date">${bdi(stampDate(r.date))}</span>
+      </div>
+      ${requestSummary(r)}
+    </div>`;
+  }
+
+  function filterRequestSummary(field) {
+    const summary = field.closest('[data-request-summary]');
+    const categories = JSON.parse(summary.dataset.requestCategories);
+    requestCategoryFilter = field.value;
+    let visible = 0;
+    $$('tbody tr',summary).forEach((row,i) => {
+      row.hidden = Boolean(field.value && categories[i] !== field.value);
+      if (!row.hidden) visible++;
+    });
+    $('[data-request-count]',summary).textContent = visible + ' من ' + categories.length;
+  }
+
   function availability(r) {
     const balances = new Map(state.stock.map(item => [item.id,item.qty]));
     return [...r.lines,...(r.additions || [])].map((l,i) => {
@@ -7383,11 +7448,33 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
         : l.match ? byId(state.stock,l.match) : l.match === null ? null : exactStock(l.name,l.category);
       // A manual shortage limits delivery without changing the warehouse balance.
       const deliverable = l.qty - (added ? 0 : l.manualUnavailable || 0);
-      const suggestion = !added && deliverable > 0 && l.match === undefined && !stock ? closeStock(l.name,l.category) : null;
+      const suggestion = !added && deliverable > 0 && !l.manualUnavailable && l.match === undefined && !stock ? closeStock(l.name,l.category) : null;
       const available = stock ? Math.min(deliverable,balances.get(stock.id)) : 0;
       if (stock) balances.set(stock.id,balances.get(stock.id) - available);
       return {l,added,stock,suggestion,available,missing:l.qty - available};
     });
+  }
+
+  function availabilityActions(a,key) {
+    const {l,stock,suggestion} = a;
+    const exact = exactStock(l.name,l.category);
+    const selected = l.manualUnavailable || l.match === null ? 'mark-unavailable'
+      : stock ? (stock.id === exact?.id ? 'mark-available' : 'stock-picker') : '';
+    const choice = (label,act,disabled = false) =>
+      `<button type="button" class="btn-row" data-act="${act}" data-value="${esc(key)}" aria-pressed="${selected === act}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+    const secondary = [
+      !stock ? button('سقط من الجرد؟ سجله','stock-for-request',key) : '',
+      l.manualUnavailable ? button('تراجع عن غير متوفر','undo-unavailable',key) : '',
+      l.match !== undefined ? button('تراجع عن المطابقة','match',key+':undo') : ''
+    ].filter(Boolean);
+    return `<div class="r131-choice-group" role="group" aria-label="توفر ${esc(l.name)}">
+      ${choice('متوفر','mark-available',!exact)}
+      ${choice('غير متوفر','mark-unavailable')}
+      ${choice('موجود باسم ثاني','stock-picker')}
+    </div>
+    ${!exact || suggestion || secondary.length ? `<div class="r132-choice-details">${!exact ? '<small class="r131-choice-hint">لا يوجد صنف بهذا الاسم في المستودع</small>' : ''}
+    ${suggestion ? `<small class="r131-choice-hint">اسم قريب في المستودع · ${esc(suggestion.name)}</small>` : ''}
+    ${secondary.length ? `<div class="r131-secondary-actions">${secondary.join('')}</div>` : ''}</div>` : ''}`;
   }
 
   function reviewsView() {
@@ -7415,13 +7502,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
           ? `<small class="r124-stock-state">${exactStock(l.name,l.category) ? 'لم تتم مطابقة الصنف' : 'غير مسجل في جرد المستودع'}</small>` : ''}`,
           esc(categoryName(l.category)),bdi(l.qty),bdi(a.stock?.qty || 0),bdi(a.available),bdi(a.missing),
           added ? actions(button('حذف الإضافة','remove-request-stock',r.id+':'+(i-r.lines.length))) :
-            (a.suggestion ? `<small class="r107-secondary">اسم قريب في المستودع · ${esc(a.suggestion.name)}</small>` : '') + actions(
-              a.suggestion ? button('نفس الصنف','match',key+':'+a.suggestion.id) + button('صنف مختلف','match',key+':different') : '',
-              button('موجود باسم ثاني','stock-picker',key),
-              button('غير متوفر','mark-unavailable',key),
-              !a.stock ? button('سقط من الجرد؟ سجله','stock-for-request',key) : '',
-              l.manualUnavailable ? button('تراجع عن غير متوفر','undo-unavailable',key) : '',
-              l.match !== undefined ? button('تراجع عن المطابقة','match',key+':undo') : '')];
+            availabilityActions(a,key)];
       }))}${actions(button('إضافة صنف من المستودع','add-request-stock',r.id),
         unresolved ? '' : button(label,'issue',r.id,true))}
         ${unresolved ? notice('راجعي الأصناف المتشابهة ورصيد الأصناف المضافة قبل إصدار السند.',true) : ''}</div>`);
@@ -8317,6 +8398,8 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       item.append(...link.childNodes);
       link.replaceWith(item);
     });
+    $$('[data-request-summary] tbody tr[hidden]',copy).forEach(row => { row.hidden = false; });
+    $$('[data-request-filter-toolbar]',copy).forEach(node => node.remove());
     $$('[hidden],button,.r106-main-title,.r106-actions,.r106-error,iframe,svg',copy).forEach(node => node.remove());
     $$('table',copy).forEach(node => { node.className = 'pdf-table'; });
     $$('details:not([open])',copy).forEach(node => node.remove());
@@ -8475,10 +8558,24 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       request.r.additions.splice(request.i,1);
       refresh();
     }
+    if (act === 'mark-available' && officer() && request.r?.phase === 'review' && request.l) {
+      const item = exactStock(request.l.name,request.l.category);
+      if (!item) return;
+      request.l.match = item.id;
+      delete request.l.manualUnavailable;
+      refresh();
+      $(`[data-act="mark-available"][data-value="${value}"]`,root)?.focus();
+    }
     if (act === 'match' && officer() && request.r?.phase === 'review' && request.l) {
       if (request.choice === 'undo') delete request.l.match;
-      else request.l.match = request.choice === 'different' ? null : Number(request.choice);
+      else {
+        const item = byId(state.stock,request.choice);
+        if (!item) return;
+        request.l.match = item.id;
+        delete request.l.manualUnavailable;
+      }
       closeDialog(false); refresh();
+      $(`[data-act="stock-picker"][data-value="${request.r.id}:${request.i}"]`,root)?.focus();
     }
     if (act === 'mark-unavailable' && officer() && request.r?.phase === 'review' && request.l) {
       const l = request.l;
@@ -8493,7 +8590,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       refresh();
       $(`[data-act="mark-unavailable"][data-value="${value}"]`,root)?.focus();
     }
-    if (act === 'stock-picker' && officer() && request.r?.phase === 'review') openDialog('صنف من المستودع',
+    if (act === 'stock-picker' && officer() && request.r?.phase === 'review' && request.l) openDialog('صنف من المستودع',
       listing(state.stock,s => listLink(s.name,esc(categoryName(s.category)) + ' · الرصيد ' + bdi(s.qty),'match',value+':'+s.id), 'ما فيه أصناف بالمستودع.'));
     if (act === 'stock-for-request' && officer() && request.r?.phase === 'review') editStock(null,request.l,value);
     if (act === 'warehouse-guide') { event.preventDefault(); state.scope.warehouse = 'stock'; setAccount('officer','warehouse'); }
@@ -8597,10 +8694,9 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       const duplicates = requestDuplicates(requestDraft);
       for (const [i,l] of lines.entries()) {
         if (!byId(state.categories,l.category)?.active) return failed(form,'اختيار التصنيف مطلوب.','category'+i);
-        const other = requestDraft[i].item === otherRequestItem;
-        const itemField = (other ? 'name' : 'item')+i;
-        if (!requestNameKey(l.name)) return failed(form,other ? 'اسم الصنف مطلوب.' : 'اختيار الصنف مطلوب.',itemField);
-        if (other && l.name.length > 100) return failed(form,'اسم الصنف لا يتجاوز 100 حرف.',itemField);
+        const itemField = 'name'+i;
+        if (!requestNameKey(l.name)) return failed(form,'اسم الصنف مطلوب.',itemField);
+        if (l.name.length > 100) return failed(form,'اسم الصنف لا يتجاوز 100 حرف.',itemField);
         if (duplicates[i]) return failed(form,duplicateRequestItem,itemField);
         if (!Number.isInteger(l.qty) || l.qty < 1 || l.qty > 9999) return failed(form,'الكمية عدد صحيح من 1 إلى 9999.','qty'+i);
       }
@@ -8689,8 +8785,12 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       else setAccount(e.value);
     }
     if (e.dataset.scope && officer()) { clearToast(); state.scope[e.dataset.scope] = e.value; render(); }
+    if (e.name === 'requestCategory' && e.closest('[data-request-summary]')) filterRequestSummary(e);
     if (e.name === 'files' && e.form?.dataset.form === 'purchase') pickFiles(e);
-    if (e.form?.dataset.form === 'request' && /^(category|item)\d+$/.test(e.name)) changeRequestItem(e);
+    if (e.form?.dataset.form === 'request' && /^category\d+$/.test(e.name)) {
+      readRequestDraft(e.form);
+      showRequestDuplicates(e.form);
+    }
     if (e.name === 'stock' && e.form?.dataset.form === 'request-stock') updateExtraStock(e.form);
     if (e.name === 'partial' && e.form?.dataset.form === 'return') {
       $$('[data-part-field]',e.form).forEach(el => { el.hidden = !e.checked; });
@@ -8707,7 +8807,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     if (e.matches('.r107-form-table textarea')) growTableNote(e);
     if (e.form?.dataset.form === 'request') {
       readRequestDraft(e.form);
-      if (/^name\d+$/.test(e.name)) showRequestDuplicates(e.form);
+      if (/^(name|category)\d+$/.test(e.name)) showRequestDuplicates(e.form);
     }
     if (e.form?.dataset.form === 'request-stock') {
       if (e.name === 'stockSearch') updateExtraStock(e.form,true);
