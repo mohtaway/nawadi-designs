@@ -6680,6 +6680,50 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
 @media screen {
   #r127-browser-paper { display:none !important; }
 }
+
+.r137-stock-filters { display:flex;align-items:end;flex-wrap:wrap;gap:12px; }
+.r137-stock-filters .form-field { margin:0;min-width:0; }
+.r137-stock-search { flex:1 1 240px; }
+.r137-stock-category { flex:0 1 190px; }
+.r137-stock-category { font-size:13px;font-weight:700;color:var(--navy);line-height:19.5px;gap:5.5px; } /* claude 23 Dec: same label style as the search field */
+.r137-stock-category select { font-weight:400; }
+.r137-stock-filters :is(input,select,button) { height:44px;min-height:44px;box-sizing:border-box; }
+.r137-stock-input { position:relative; }
+.r137-stock-input input { width:100%;appearance:none;-webkit-appearance:none;padding-inline-end:48px; }
+.r137-stock-input input::-webkit-search-cancel-button { display:none; }
+.r137-stock-input input:focus { box-shadow:0 0 0 2px var(--teal); }
+.r137-stock-input button { position:absolute;inset-inline-end:0;top:0;width:44px;background:transparent;border:0;color:var(--navy);font:700 22px/1 Cairo,sans-serif;cursor:pointer; }
+.r137-stock-filters > button { white-space:nowrap; }
+.r137-stock-link { border:0;background:transparent;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font:inherit;min-height:44px;cursor:pointer; }
+.r137-stock-empty { text-align:center; }
+.r137-stock-empty .empty-state { margin-bottom:0;padding-bottom:0; }
+.r137-stock-summary { display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px; }
+.r137-stock-summary > span { white-space:nowrap; }
+@media (min-width:601px) {
+  .r137-stock-card .r106-table :is(th,td) { overflow-wrap:normal;word-break:normal; }
+  .r137-stock-card .r106-table th { padding-inline:6px; }
+}
+.r137-stock-fade table tbody tr { animation:r137-stock-fade 140ms ease-out; }
+.r137-stock-filters button,.r137-stock-link { transition:transform 140ms ease-out; }
+.r137-stock-filters button:active,.r137-stock-link:active { transform:scale(.97); }
+@keyframes r137-stock-fade { from {opacity:.55;} to {opacity:1;} }
+@media (max-width:767px) {
+  .r137-stock-search { flex:1 0 100%; }
+  .r137-stock-category { flex:1 0 100%; }
+  .r137-stock-filters :is(input,select) { font-size:16px; }
+  .r137-stock-filters > button { flex:1; }
+  .r137-stock-summary > span[aria-hidden] { display:none; }
+  .r137-stock-summary { display:grid;gap:4px; }
+  .r137-stock-card .r106-table td[data-label="الإجراءات"] { grid-template-columns:1fr; }
+  .r137-stock-card .r106-table td[data-label="الإجراءات"]::before { display:none; }
+  .r137-stock-card .r106-table td[data-label="الإجراءات"] .r106-actions { display:grid;grid-template-columns:1fr 1fr; }
+  .r137-stock-card .r106-table td[data-label="الإجراءات"] button { white-space:nowrap; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .r137-stock-fade table tbody tr { animation:none; }
+  .r137-stock-filters button,.r137-stock-link { transition:none; }
+  .r137-stock-filters button:active,.r137-stock-link:active { transform:none; }
+}
 </style>
 </head>
 <body>
@@ -6693,13 +6737,13 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     </header>
     <div id="entry-accounts"></div>
     <button type="button" class="entry-reset" data-act="reset">ابدأ من جديد</button>
-    <small class="r133-build">تحديث 22 ديسمبر · 133</small>
+    <small class="r133-build">تحديث 23 ديسمبر · 134</small>
   </section>
 </main>
 <aside id="journey-guide" aria-label="دليل التجربة" hidden>
   <div class="journey-guide-inner">
     <div class="journey-guide-bar r107-guide-bar">
-      <div class="r129-guide-summary"><strong id="guide-bar-summary"></strong><small id="guide-role"></small><small class="r133-build">تحديث 22 ديسمبر · 133</small></div>
+      <div class="r129-guide-summary"><strong id="guide-bar-summary"></strong><small id="guide-role"></small><small class="r133-build">تحديث 23 ديسمبر · 134</small></div>
       <div class="journey-account-tools" id="guide-accounts"></div>
       <div class="journey-step-help" id="journey-help"></div>
       <button type="button" class="btn-row r133-demo" id="guide-demo" data-act="demo-fill" hidden>تعبئة تجريبية</button>
@@ -6850,7 +6894,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   }
 
   const storageKey = 'nawadi-custody-club-chain-v106';
-  const BUILD = 133;
+  const BUILD = 135;
   const ALLOW_OFFICER_ITEM_NAME_EDIT = false;
 
   async function checkBuild() {
@@ -6906,7 +6950,17 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       .map((name, i) => ({id:i+1,name,active:true})), stock:[], requests:[], deliveries:[], purchases:[], returns:[], clearances:[]
   });
   let state = blank();
-  try { state = JSON.parse(localStorage.getItem(storageKey)) || state; } catch {}
+  let savedState;
+  try { savedState = JSON.parse(localStorage.getItem(storageKey)); state = savedState || state; } catch {}
+  const demoStockPlaces = ['رف 12','رف 44','رف 44','خزانة 3'];
+  // claude 23 Dec: data saved before BUILD 134 kept every demo item on «رف المستودع», so a shelf search found nothing.
+  state.stock.forEach((item, i) => { if (item.location === 'رف المستودع') item.location = demoStockPlaces[i % demoStockPlaces.length]; });
+  let warehouseSearch = '';
+  // claude 23 Dec: one button fills an empty warehouse with demo items on shelves (Anwar's rule: demo fill everywhere).
+  function seedDemoStock() {
+    [['ألوان خشبية',1,'علبة',24],['مضرب بادل',2,'قطعة',20],['أوراق رسم',1,'علبة',16],['صندوق أدوات تعليمية',4,'مجموعة',8]]
+      .forEach(([name,category,unit,qty],index) => moveStock(addStock(name,category,unit,demoStockPlaces[index]),qty,'إضافة للمستودع'));
+  }
   // Earlier sessions may store a selected warehouse ID instead of a typed name.
   for (const request of state.requests) {
     for (const line of request.lines) {
@@ -7109,6 +7163,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       if (page === 'purchases') delete state.scope['purchases:' + state.account];
     }
     if (viewedStep && (viewedStep.page !== page || viewedStep.branch !== activeBranchId())) viewedStep = null;
+    if (page !== 'warehouse') warehouseSearch = '';
     state.page = page;
     state.detail = id;
     $('#adm-shell').classList.remove('r106-nav-open');
@@ -7449,7 +7504,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
         set('name',uniqueName(l?.name || 'مضرب بادل',taken));
         set('category',byId(state.categories,l?.category)?.active ? l.category : category?.id);
       }
-      set('location','رف المستودع');
+      set('location',demoStockPlaces[state.stock.length % demoStockPlaces.length]);
       set('qty',20);
     }
     if (type === 'purchase') {
@@ -8423,14 +8478,47 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     refresh('تم حفظ كمية الصنف بالمستودع.');
   }
 
-  function stockTable(print = false) {
+  function warehouseSearchKey(value) {
+    return String(value ?? '').normalize('NFKD').replace(/[\p{M}ـ]/gu,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+      .replace(/[٠-٩۰-۹]/g,digit => String(digit.charCodeAt(0) & 15))
+      .trim().replace(/\s+/g,' ').toLowerCase();
+  }
+
+  const stockFiltersActive = () => Boolean(warehouseSearch.trim() || state.scope.stockCategory);
+
+  function filteredStock() {
     const cat = Number(state.scope.stockCategory);
-    const rows = cat ? state.stock.filter(item => item.category === cat) : state.stock;
+    const query = warehouseSearchKey(warehouseSearch);
+    const pattern = query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+      .replace(/\d+/g,number => `(?<![0-9])${number}(?![0-9])`);
+    const match = new RegExp(pattern);
+    return state.stock.filter(item => (!cat || item.category === cat) &&
+      (!query || [item.name,categoryName(item.category),item.location].some(value => match.test(warehouseSearchKey(value)))));
+  }
+
+  function updateStockFilter() {
+    const results = $('#warehouse-stock-results',root);
+    if (!results) return;
+    results.innerHTML = stockTable();
+    results.classList.remove('r137-stock-fade');
+    void results.offsetWidth;
+    results.classList.add('r137-stock-fade');
+    $('[data-act="clear-stock-search"]',root).hidden = !warehouseSearch;
+    $('[data-act="clear-stock-filters"]',root).hidden = !stockFiltersActive();
+  }
+
+  function stockTable(print = false) {
+    const rows = filteredStock();
+    const active = stockFiltersActive();
+    const count = rows.length;
+    const countLabel = count === 2 ? 'صنفان' : `${count} ${count === 0 || (count >= 3 && count <= 10) ? 'أصناف' : 'صنف'}`;
     const headers = ['الصنف','التصنيف','الوحدة','مكان الحفظ','صالح للاستخدام','يحتاج صيانة','تالف','إجمالي المستودع'];
     return (rows.length ? table(print ? headers : [...headers,'الإجراءات'],rows.map(s => [
       esc(s.name),esc(categoryName(s.category)),esc(s.unit),esc(s.location),bdi(s.qty),bdi(s.maintenance || 0),bdi(s.damaged || 0),bdi(s.qty+(s.maintenance || 0)+(s.damaged || 0)),
       ...(!print ? [actions(button('إضافة كمية','add-stock-qty',s.id),button('الحركات','stock-movements',s.id))] : [])]),print)
-      : empty('تظهر الأصناف بعد إضافتها.')) + `<div class="r106-summary">إجمالي القطع بالمستودع ${bdi(sum(rows,s => s.qty+(s.maintenance || 0)+(s.damaged || 0)))} · المتاح للصرف ${bdi(sum(rows))}</div>`;
+      : active ? `<div class="r137-stock-empty">${empty(state.stock.length ? 'ما فيه أصناف مطابقة للبحث.' : 'المستودع ما فيه أصناف بعد. اضغطي «تعبئة تجريبية» أو «إضافة صنف».')}${!print && warehouseSearch.trim() ? '<button type="button" class="r137-stock-link" data-act="clear-stock-search">مسح البحث</button>' : ''}</div>`
+        : empty('تظهر الأصناف بعد إضافتها.')) + `<div class="r106-summary r137-stock-summary">${active ? `<span>${countLabel}</span><span aria-hidden="true">·</span>` : ''}<span>إجمالي القطع بالمستودع ${bdi(sum(rows,s => s.qty+(s.maintenance || 0)+(s.damaged || 0)))}</span><span aria-hidden="true">·</span><span>المتاح للصرف ${bdi(sum(rows))}</span></div>`;
   }
 
   function warehouseView() {
@@ -8438,9 +8526,15 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     const selected = state.scope.stockCategory;
     const options = '<option value="">كافة التصنيفات</option>' + state.categories.map(c =>
       `<option value="${c.id}" ${c.id === Number(selected) ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
-    const categoryPicker = `<label class="journey-scope">التصنيف<select class="ui-select" data-scope="stockCategory">${options}</select></label>`;
-    return heading(pages.warehouse[0],actions(scopePicker('warehouse',true,'stock'),scope === 'stock' ? categoryPicker : ''))
-      + (scope === 'stock' ? card('رصيد المستودع',`<div class="r106-pad r106-stack">${!state.stock.length ? notice('هنا تسجيل أصناف المستودع قبل استقبال الطلبات.') : ''}${actions(button('إضافة صنف','add-stock','',true))}${stockTable()}</div>`)
+    const filters = `<div class="r137-stock-filters">
+      <div class="form-field r137-stock-search"><label for="warehouse-stock-search">بحث بالصنف أو مكان الحفظ</label>
+        <div class="r137-stock-input"><input id="warehouse-stock-search" class="ui-input" type="search" value="${esc(warehouseSearch)}" autocomplete="off" aria-controls="warehouse-stock-results">
+        <button type="button" data-act="clear-stock-search" aria-label="مسح البحث" ${warehouseSearch ? '' : 'hidden'}>×</button></div></div>
+      <label class="form-field r137-stock-category">التصنيف<select class="ui-select" data-scope="stockCategory">${options}</select></label>
+      <button type="button" class="btn-row" data-act="clear-stock-filters" ${stockFiltersActive() ? '' : 'hidden'}>مسح الفلاتر</button>
+      ${!state.stock.length ? button('تعبئة تجريبية','demo-stock') : ''}${button('إضافة صنف','add-stock','',true)}</div>`;
+    return heading(pages.warehouse[0],scopePicker('warehouse',true,'stock'))
+      + (scope === 'stock' ? card('رصيد المستودع',`<div class="r106-pad r106-stack r137-stock-card">${!state.stock.length ? notice('هنا تسجيل أصناف المستودع قبل استقبال الطلبات.') : ''}${filters}<div id="warehouse-stock-results" class="r106-stack">${stockTable()}</div></div>`)
         : branchGroups(scoped('warehouse'),id => holdings(id).length,b => card(b.name,`<div class="r106-pad">${holdingsBody(b.id)}</div>`)));
   }
 
@@ -8577,7 +8671,8 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       }
     } else {
       const stockOnly = page === 'warehouse' && (!state.scope.warehouse || state.scope.warehouse === 'stock');
-      if (stockOnly && state.scope.stockCategory) subtitle = esc(categoryName(state.scope.stockCategory));
+      if (stockOnly) subtitle = [state.scope.stockCategory ? 'التصنيف: ' + esc(categoryName(Number(state.scope.stockCategory))) : '',
+        warehouseSearch.trim() ? (filteredStock().length && filteredStock().every(item => warehouseSearchKey(item.location).includes(warehouseSearchKey(warehouseSearch))) ? 'مكان الحفظ: ' : 'البحث: ') + esc(warehouseSearch.trim().replace(/\s+/g,' ').replace(/[٠-٩۰-۹]/g,digit => String(digit.charCodeAt(0) & 15))) : ''].filter(Boolean).join(' · ');
       const groups = scoped(page === 'period' ? 'inventory' : page);
       const records = {requests:state.requests,reviews:state.requests,purchases:state.purchases,deliveries:state.deliveries,returns:state.returns};
       const hasRows = branchId => page === 'purchases' ? filteredPurchases(branchId).length : records[page] ? listFor(records[page],branchId).length
@@ -8715,7 +8810,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     if (act === 'account') { setAccount(value); return; }
     if (act === 'reset') { openDialog('ابدأ من جديد',notice('ترجع التجربة لبداية فارغة.'),button('ابدأ من جديد','do-reset','',true)); return; }
     if (act === 'do-reset') {
-      state = blank(); paper = null; requestDraft = undefined; stepsOpen = false; viewedStep = null; clearToast();
+      state = blank(); warehouseSearch = ''; paper = null; requestDraft = undefined; stepsOpen = false; viewedStep = null; clearToast();
       closeDialog(false); render(); return;
     }
     if (!state.account) return;
@@ -8840,6 +8935,19 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       listing(state.stock,s => listLink(s.name,esc(categoryName(s.category)) + ' · الرصيد ' + bdi(s.qty),'match',value+':'+s.id), 'ما فيه أصناف بالمستودع.'));
     if (act === 'stock-for-request' && officer() && request.r?.phase === 'review') editStock(null,request.l,value);
     if (act === 'warehouse-guide') { event.preventDefault(); state.scope.warehouse = 'stock'; setAccount('officer','warehouse'); }
+    if (['clear-stock-search','clear-stock-filters'].includes(act) && officer()) {
+      warehouseSearch = '';
+      $('#warehouse-stock-search',root).value = '';
+      if (act === 'clear-stock-filters') {
+        delete state.scope.stockCategory;
+        $('[data-scope="stockCategory"]',root).value = '';
+        persist();
+      }
+      updateStockFilter();
+      $('#warehouse-stock-search',root).focus();
+      return;
+    }
+    if (act === 'demo-stock' && officer() && !state.stock.length) { seedDemoStock(); persist(); render(); return; }
     if (act === 'add-stock' && officer()) editStock(null);
     if (act === 'add-stock-qty' && officer()) editStock(byId(state.stock,value));
     if (act === 'stock-movements' && officer()) {
@@ -9031,7 +9139,12 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
       if (officer()) { clearToast(); state.branch = e.value; state.detail = ''; render(); }
       else setAccount(e.value);
     }
-    if (e.dataset.scope && officer()) { clearToast(); state.scope[e.dataset.scope] = e.value; render(); }
+    if (e.dataset.scope && officer()) {
+      clearToast(); state.scope[e.dataset.scope] = e.value;
+      if (e.dataset.scope === 'warehouse' && e.value !== 'stock') warehouseSearch = '';
+      if (e.dataset.scope === 'stockCategory') { persist(); updateStockFilter(); }
+      else render();
+    }
     if (e.name === 'requestCategory' && e.closest('[data-request-summary]')) filterRequestSummary(e);
     if (e.name === 'files' && e.form?.dataset.form === 'purchase') pickFiles(e);
     if (e.form?.dataset.form === 'request' && /^category\d+$/.test(e.name)) {
@@ -9050,6 +9163,10 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
   });
   document.addEventListener('input', event => {
     const e = event.target;
+    if (e.id === 'warehouse-stock-search') {
+      warehouseSearch = e.value;
+      updateStockFilter();
+    }
     if (e.hasAttribute('aria-invalid') && e.name !== 'files') clearFieldError(e);
     if (e.matches('.r107-form-table textarea')) growTableNote(e);
     if (e.form?.dataset.form === 'request') {
@@ -9087,6 +9204,7 @@ body:has(.r106-dialog[open]) { overflow:hidden; }
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDialog();
   });
   migrateReturnStates();
+  if (!savedState) seedDemoStock();
   render();
   checkBuild();
 })();
